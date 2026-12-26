@@ -1,0 +1,21 @@
+{
+  "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+  "config_sha256": "f81286e3c60f9c8eee847f0f0a47e349a435b8d97cbe905ef6c11dc387c868f3",
+  "sides": {
+    "S": {
+      "diagnosis_sha256": "ffbd528affae8f65c94f4206d99a14d1211646bc111afc19206845751b7217af",
+      "historical_paths": [
+        "hooks/hooks.json",
+        "hooks/verify_gate.sh"
+      ],
+      "historical_choice": "H"
+    },
+    "L": {
+      "diagnosis_sha256": "080f8de0ecd9de3c2ad9a094d0e99d09df5e69fe7f56ccfc308bc2dda3f03579",
+      "historical_paths": [
+        "CLAUDE.md"
+      ],
+      "historical_choice": "P"
+    }
+  }
+}

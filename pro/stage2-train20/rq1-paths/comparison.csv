@@ -1,0 +1,31 @@
+﻿diagnosis,proposer,sample,order,detailed,detailed_status,detailed_error,detailed_seconds,paths,paths_status,paths_error,paths_seconds
+S,DeepSeek,1,prompt / skill / hook / tool / agent,hook / prompt / skill / tool / agent,ok,,103.907,hook / prompt / skill / tool / agent,ok,,166.032
+S,DeepSeek,2,skill / hook / tool / agent / prompt,hook / prompt / tool / skill / agent,ok,,129.089,hook / skill / agent / tool / prompt,ok,,103.761
+S,DeepSeek,3,hook / tool / agent / prompt / skill,hook / tool / prompt / agent / skill,ok,,61.011,hook / prompt / skill / tool / agent,ok,,139.264
+S,DeepSeek,4,tool / agent / prompt / skill / hook,hook / prompt / tool / skill / agent,ok,,173.723,hook / prompt / skill / tool / agent,ok,,105.791
+S,DeepSeek,5,agent / prompt / skill / hook / tool,hook / prompt / tool / skill / agent,ok,,96.882,hook / prompt / skill / tool / agent,ok,,113.824
+S,Flash,1,prompt / skill / hook / tool / agent,hook / tool / prompt / skill / agent,ok,,49.018,hook / skill / tool / prompt / agent,ok,,42.072
+S,Flash,2,skill / hook / tool / agent / prompt,hook / tool / skill / prompt / agent,ok,,44.225,hook / skill / tool / agent / prompt,ok,,42.199
+S,Flash,3,hook / tool / agent / prompt / skill,hook / prompt / tool / skill / agent,ok,,32.534,hook / tool / skill / agent / prompt,ok,,45.712
+S,Flash,4,tool / agent / prompt / skill / hook,hook / tool / prompt / skill / agent,ok,,46.763,hook / skill / tool / agent / prompt,ok,,53.845
+S,Flash,5,agent / prompt / skill / hook / tool,hook / tool / agent / skill / prompt,ok,,39.54,,invalid_output,"Invalid why_not_others keys: ['agent', 'skill', 'tool', 'prompt', 'component_5']",33.252
+S,Plus,1,prompt / skill / hook / tool / agent,hook / prompt / tool / skill / agent,ok,,88.408,hook / agent / prompt / tool / skill,ok,,71.538
+S,Plus,2,skill / hook / tool / agent / prompt,hook / prompt / tool / skill / agent,ok,,109.342,hook / prompt / tool / skill / agent,ok,,103.084
+S,Plus,3,hook / tool / agent / prompt / skill,hook / tool / agent / prompt / skill,ok,,97.412,hook / prompt / tool / skill / agent,ok,,73.095
+S,Plus,4,tool / agent / prompt / skill / hook,hook / tool / prompt / skill / agent,ok,,89.898,agent / hook / skill / prompt / tool,ok,,88.347
+S,Plus,5,agent / prompt / skill / hook / tool,hook / tool / prompt / skill / agent,ok,,81.943,hook / prompt / skill / tool / agent,ok,,69.525
+L,DeepSeek,1,prompt / skill / hook / tool / agent,hook / prompt / skill / tool / agent,ok,,85.304,hook / prompt / skill / tool / agent,ok,,108.398
+L,DeepSeek,2,skill / hook / tool / agent / prompt,hook / prompt / skill / tool / agent,ok,,123.949,hook / prompt / skill / agent / tool,ok,,91.296
+L,DeepSeek,3,hook / tool / agent / prompt / skill,hook / prompt / tool / agent / skill,ok,,124.532,hook / prompt / skill / tool / agent,ok,,147.558
+L,DeepSeek,4,tool / agent / prompt / skill / hook,hook / prompt / tool / skill / agent,ok,,86.729,hook / prompt / skill / tool / agent,ok,,113.266
+L,DeepSeek,5,agent / prompt / skill / hook / tool,hook / prompt / skill / tool / agent,ok,,119.711,prompt / hook / skill / tool / agent,ok,,143.726
+L,Flash,1,prompt / skill / hook / tool / agent,hook / tool / skill / prompt / agent,ok,,45.768,hook / skill / tool / agent / prompt,ok,,58.586
+L,Flash,2,skill / hook / tool / agent / prompt,hook / tool / prompt / skill / agent,ok,,41.521,hook / skill / agent / tool / prompt,ok,,47.167
+L,Flash,3,hook / tool / agent / prompt / skill,hook / tool / agent / skill / prompt,ok,,40.804,hook / prompt / tool / skill / agent,ok,,48.374
+L,Flash,4,tool / agent / prompt / skill / hook,,invalid_output,"Invalid why_not_others keys: ['prompt', 'tool']",42.408,hook / prompt / skill / agent / tool,ok,,51.555
+L,Flash,5,agent / prompt / skill / hook / tool,hook / tool / prompt / skill / agent,ok,,35.017,prompt / skill / hook / tool / agent,ok,,59.022
+L,Plus,1,prompt / skill / hook / tool / agent,hook / prompt / tool / skill / agent,ok,,86.556,hook / prompt / tool / skill / agent,ok,,95.675
+L,Plus,2,skill / hook / tool / agent / prompt,hook / prompt / tool / agent / skill,ok,,87.316,prompt / hook / skill / tool / agent,ok,,122.547
+L,Plus,3,hook / tool / agent / prompt / skill,hook / prompt / tool / skill / agent,ok,,85.23,prompt / hook / skill / agent / tool,ok,,119.98
+L,Plus,4,tool / agent / prompt / skill / hook,hook / prompt / skill / agent / tool,ok,,126.046,hook / prompt / skill / agent / tool,ok,,114.821
+L,Plus,5,agent / prompt / skill / hook / tool,hook / prompt / skill / tool / agent,ok,,99.118,hook / prompt / skill / tool / agent,ok,,78.743

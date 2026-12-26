@@ -1,0 +1,619 @@
+{
+  "models": {
+    "flash": {
+      "model_name": "qwen3.5-flash",
+      "train2": {
+        "planned_runs": 30,
+        "completed_runs": 30,
+        "reused_r1_runs": 10,
+        "resolved_runs": 18,
+        "by_rep": {
+          "r1": {
+            "completed": 10,
+            "resolved": 6,
+            "rate": 0.6
+          },
+          "r2": {
+            "completed": 10,
+            "resolved": 7,
+            "rate": 0.7
+          },
+          "r3": {
+            "completed": 10,
+            "resolved": 5,
+            "rate": 0.5
+          }
+        },
+        "complete_3rep_mean_rate": 0.6,
+        "complete_3rep_std_rate": 0.1,
+        "tasks_with_3_reps": 10,
+        "pass_per_3_dist": {
+          "0/3": 2,
+          "1/3": 2,
+          "2/3": 2,
+          "3/3": 4
+        },
+        "mean_turns": 51.7333,
+        "mean_cache_hit_ratio": 0.9615,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 22,
+          "max_turns": 8
+        },
+        "known_fee_cny": 3.5342,
+        "fee_missing_runs": 0
+      },
+      "train3": {
+        "planned_runs": 30,
+        "completed_runs": 30,
+        "reused_r1_runs": 0,
+        "resolved_runs": 15,
+        "by_rep": {
+          "r1": {
+            "completed": 10,
+            "resolved": 6,
+            "rate": 0.6
+          },
+          "r2": {
+            "completed": 10,
+            "resolved": 3,
+            "rate": 0.3
+          },
+          "r3": {
+            "completed": 10,
+            "resolved": 6,
+            "rate": 0.6
+          }
+        },
+        "complete_3rep_mean_rate": 0.5,
+        "complete_3rep_std_rate": 0.1732,
+        "tasks_with_3_reps": 10,
+        "pass_per_3_dist": {
+          "0/3": 4,
+          "1/3": 0,
+          "2/3": 3,
+          "3/3": 3
+        },
+        "mean_turns": 52.5667,
+        "mean_cache_hit_ratio": 0.9633,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 25,
+          "max_turns": 5
+        },
+        "known_fee_cny": 3.5378,
+        "fee_missing_runs": 0
+      },
+      "train20": {
+        "planned_runs": 60,
+        "completed_runs": 60,
+        "reused_r1_runs": 10,
+        "resolved_runs": 33,
+        "by_rep": {
+          "r1": {
+            "completed": 20,
+            "resolved": 12,
+            "rate": 0.6
+          },
+          "r2": {
+            "completed": 20,
+            "resolved": 10,
+            "rate": 0.5
+          },
+          "r3": {
+            "completed": 20,
+            "resolved": 11,
+            "rate": 0.55
+          }
+        },
+        "complete_3rep_mean_rate": 0.55,
+        "complete_3rep_std_rate": 0.05,
+        "tasks_with_3_reps": 20,
+        "pass_per_3_dist": {
+          "0/3": 6,
+          "1/3": 2,
+          "2/3": 5,
+          "3/3": 7
+        },
+        "mean_turns": 52.15,
+        "mean_cache_hit_ratio": 0.9624,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 47,
+          "max_turns": 13
+        },
+        "known_fee_cny": 7.072,
+        "fee_missing_runs": 0
+      },
+      "per_task": [
+        {
+          "split": "train2",
+          "index": 1,
+          "task": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+          "hard51": true,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 2,
+          "task": "instance_navidrome__navidrome-55bff343cdaad1f04496f724eda4b55d422d7f17",
+          "hard51": false,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 3,
+          "task": "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12",
+          "hard51": true,
+          "verdicts": "FPF",
+          "passes": 1,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 4,
+          "task": "instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 5,
+          "task": "instance_internetarchive__openlibrary-d8162c226a9d576f094dc1830c4c1ffd0be2dd17-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 6,
+          "task": "instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+          "hard51": false,
+          "verdicts": "PFP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 7,
+          "task": "instance_flipt-io__flipt-756f00f79ba8abf9fe53f3c6c818123b42eb7355",
+          "hard51": false,
+          "verdicts": "PPF",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 8,
+          "task": "instance_future-architect__vuls-7e91f5ef7e5712b1a3d7d5066ad6607e9debc21c",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 9,
+          "task": "instance_internetarchive__openlibrary-2abe28b472ffed563a87cfe83685b161b35263b0-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 10,
+          "task": "instance_element-hq__element-web-a692fe21811f88d92e8f7047fc615e4f1f986b0f-vnan",
+          "hard51": false,
+          "verdicts": "FPF",
+          "passes": 1,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 1,
+          "task": "instance_flipt-io__flipt-ebb3f84c74d61eee4d8c6875140b990eee62e146",
+          "hard51": false,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 2,
+          "task": "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3",
+          "hard51": true,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 3,
+          "task": "instance_protonmail__webclients-944adbfe06644be0789f59b78395bdd8567d8547",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 4,
+          "task": "instance_future-architect__vuls-edb324c3d9ec3b107bf947f00e38af99d05b3e16",
+          "hard51": false,
+          "verdicts": "PFP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 5,
+          "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+          "hard51": false,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 6,
+          "task": "instance_gravitational__teleport-1b08e7d0dbe68fe530a0f08ad408ec198b7c53fc-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 7,
+          "task": "instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+          "hard51": false,
+          "verdicts": "PFP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 8,
+          "task": "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f",
+          "hard51": false,
+          "verdicts": "PFP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 9,
+          "task": "instance_internetarchive__openlibrary-3c48b4bb782189e0858e6c3fc7956046cf3e1cfb-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 10,
+          "task": "instance_NodeBB__NodeBB-3c85b944e30a0ba8b3ec9e1f441c74f383625a15-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed",
+          "hard51": false,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        }
+      ]
+    },
+    "plus": {
+      "model_name": "qwen3.5-plus-2026-04-20",
+      "train2": {
+        "planned_runs": 30,
+        "completed_runs": 30,
+        "reused_r1_runs": 10,
+        "resolved_runs": 25,
+        "by_rep": {
+          "r1": {
+            "completed": 10,
+            "resolved": 8,
+            "rate": 0.8
+          },
+          "r2": {
+            "completed": 10,
+            "resolved": 9,
+            "rate": 0.9
+          },
+          "r3": {
+            "completed": 10,
+            "resolved": 8,
+            "rate": 0.8
+          }
+        },
+        "complete_3rep_mean_rate": 0.8333,
+        "complete_3rep_std_rate": 0.0577,
+        "tasks_with_3_reps": 10,
+        "pass_per_3_dist": {
+          "0/3": 1,
+          "1/3": 1,
+          "2/3": 0,
+          "3/3": 8
+        },
+        "mean_turns": 38.8333,
+        "mean_cache_hit_ratio": 0.9226,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 30
+        },
+        "known_fee_cny": 8.665,
+        "fee_missing_runs": 0
+      },
+      "train3": {
+        "planned_runs": 30,
+        "completed_runs": 30,
+        "reused_r1_runs": 0,
+        "resolved_runs": 24,
+        "by_rep": {
+          "r1": {
+            "completed": 10,
+            "resolved": 7,
+            "rate": 0.7
+          },
+          "r2": {
+            "completed": 10,
+            "resolved": 9,
+            "rate": 0.9
+          },
+          "r3": {
+            "completed": 10,
+            "resolved": 8,
+            "rate": 0.8
+          }
+        },
+        "complete_3rep_mean_rate": 0.8,
+        "complete_3rep_std_rate": 0.1,
+        "tasks_with_3_reps": 10,
+        "pass_per_3_dist": {
+          "0/3": 1,
+          "1/3": 0,
+          "2/3": 3,
+          "3/3": 6
+        },
+        "mean_turns": 40.7333,
+        "mean_cache_hit_ratio": 0.9224,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 27,
+          "max_turns": 3
+        },
+        "known_fee_cny": 11.4359,
+        "fee_missing_runs": 0
+      },
+      "train20": {
+        "planned_runs": 60,
+        "completed_runs": 60,
+        "reused_r1_runs": 10,
+        "resolved_runs": 49,
+        "by_rep": {
+          "r1": {
+            "completed": 20,
+            "resolved": 15,
+            "rate": 0.75
+          },
+          "r2": {
+            "completed": 20,
+            "resolved": 18,
+            "rate": 0.9
+          },
+          "r3": {
+            "completed": 20,
+            "resolved": 16,
+            "rate": 0.8
+          }
+        },
+        "complete_3rep_mean_rate": 0.8167,
+        "complete_3rep_std_rate": 0.0764,
+        "tasks_with_3_reps": 20,
+        "pass_per_3_dist": {
+          "0/3": 2,
+          "1/3": 1,
+          "2/3": 3,
+          "3/3": 14
+        },
+        "mean_turns": 39.7833,
+        "mean_cache_hit_ratio": 0.9225,
+        "rate_limit_hits": 0,
+        "terminations": {
+          "completed": 57,
+          "max_turns": 3
+        },
+        "known_fee_cny": 20.1009,
+        "fee_missing_runs": 0
+      },
+      "per_task": [
+        {
+          "split": "train2",
+          "index": 1,
+          "task": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+          "hard51": true,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 2,
+          "task": "instance_navidrome__navidrome-55bff343cdaad1f04496f724eda4b55d422d7f17",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 3,
+          "task": "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12",
+          "hard51": true,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 4,
+          "task": "instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 5,
+          "task": "instance_internetarchive__openlibrary-d8162c226a9d576f094dc1830c4c1ffd0be2dd17-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 6,
+          "task": "instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 7,
+          "task": "instance_flipt-io__flipt-756f00f79ba8abf9fe53f3c6c818123b42eb7355",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 8,
+          "task": "instance_future-architect__vuls-7e91f5ef7e5712b1a3d7d5066ad6607e9debc21c",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 9,
+          "task": "instance_internetarchive__openlibrary-2abe28b472ffed563a87cfe83685b161b35263b0-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+          "hard51": false,
+          "verdicts": "FPF",
+          "passes": 1,
+          "completed": 3
+        },
+        {
+          "split": "train2",
+          "index": 10,
+          "task": "instance_element-hq__element-web-a692fe21811f88d92e8f7047fc615e4f1f986b0f-vnan",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 1,
+          "task": "instance_flipt-io__flipt-ebb3f84c74d61eee4d8c6875140b990eee62e146",
+          "hard51": false,
+          "verdicts": "PPF",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 2,
+          "task": "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3",
+          "hard51": true,
+          "verdicts": "FFF",
+          "passes": 0,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 3,
+          "task": "instance_protonmail__webclients-944adbfe06644be0789f59b78395bdd8567d8547",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 4,
+          "task": "instance_future-architect__vuls-edb324c3d9ec3b107bf947f00e38af99d05b3e16",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 5,
+          "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+          "hard51": false,
+          "verdicts": "FPP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 6,
+          "task": "instance_gravitational__teleport-1b08e7d0dbe68fe530a0f08ad408ec198b7c53fc-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 7,
+          "task": "instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 8,
+          "task": "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 9,
+          "task": "instance_internetarchive__openlibrary-3c48b4bb782189e0858e6c3fc7956046cf3e1cfb-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+          "hard51": false,
+          "verdicts": "FPP",
+          "passes": 2,
+          "completed": 3
+        },
+        {
+          "split": "train3",
+          "index": 10,
+          "task": "instance_NodeBB__NodeBB-3c85b944e30a0ba8b3ec9e1f441c74f383625a15-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed",
+          "hard51": false,
+          "verdicts": "PPP",
+          "passes": 3,
+          "completed": 3
+        }
+      ]
+    }
+  }
+}

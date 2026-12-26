@@ -1,0 +1,20 @@
+{
+  "status": "finished",
+  "requests": [
+    {
+      "model": "qwen3.5-9b",
+      "stream": true,
+      "max_tokens": 32000
+    }
+  ],
+  "sdk": [
+    "RunConfig",
+    "RunInput",
+    "SystemMessage",
+    "AssistantMessage",
+    "ResultMessage",
+    "MCPStatus",
+    "SWEBenchPatch"
+  ],
+  "error": null
+}

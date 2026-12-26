@@ -1,0 +1,581 @@
+{
+  "model": "qwen3.5-plus-2026-04-20",
+  "planned": 10,
+  "completed": 10,
+  "resolved": 8,
+  "score": 0.8,
+  "hard51_resolved": 1,
+  "hard51_total": 2,
+  "turns": 36.2,
+  "mean_cache_hit_ratio": 0.925,
+  "seconds": 14881.93,
+  "terminations": {
+    "completed": 10
+  },
+  "rate_limit_hits": 0,
+  "known_fee_cny": 2.4696,
+  "fee_missing_runs": 0,
+  "rows": [
+    {
+      "role": "01",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 0.0,
+      "official_resolved": false,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 0,
+        "total": 3
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 11417,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 60,
+      "thinking_progress_events": 4287,
+      "tools": {
+        "Agent": 1,
+        "TaskStop": 2,
+        "Bash": 6,
+        "Glob": 3,
+        "Read": 26,
+        "Grep": 15,
+        "Write": 3,
+        "Edit": 3
+      },
+      "tool_error_results": 1,
+      "seconds": 881.83,
+      "usage": {
+        "input_tokens": 1167976,
+        "output_tokens": 20779,
+        "cache_read_tokens": 1117683,
+        "cache_write_tokens": 47836,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 19994,
+      "estimated_api_cny": 0.238955,
+      "native_run": "pro/h0-train2-qwen35plus/runs/01/evaluation-claude_code-swe_bench_pro-20261221-184904-196197",
+      "index": 1,
+      "hard51": true,
+      "cache_hit_ratio": 0.9569,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "02",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_navidrome__navidrome-55bff343cdaad1f04496f724eda4b55d422d7f17",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 12066,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 54,
+      "thinking_progress_events": 9994,
+      "tools": {
+        "Agent": 1,
+        "TaskStop": 1,
+        "Read": 18,
+        "Glob": 2,
+        "Bash": 10,
+        "Grep": 4,
+        "Edit": 14,
+        "Write": 3
+      },
+      "tool_error_results": 4,
+      "seconds": 1035.36,
+      "usage": {
+        "input_tokens": 1846426,
+        "output_tokens": 44978,
+        "cache_read_tokens": 1777926,
+        "cache_write_tokens": 66544,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 19528,
+      "estimated_api_cny": 0.426237,
+      "native_run": "pro/h0-train2-qwen35plus/runs/02/evaluation-claude_code-swe_bench_pro-20261221-190345-738857",
+      "index": 2,
+      "hard51": false,
+      "cache_hit_ratio": 0.9629,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "03",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "error",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 2,
+        "total": 2
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 25842,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 56,
+      "thinking_progress_events": 1509,
+      "tools": {
+        "Agent": 1,
+        "TaskOutput": 1,
+        "Bash": 9,
+        "Grep": 33,
+        "Glob": 3,
+        "Read": 15,
+        "Write": 3,
+        "Edit": 13
+      },
+      "tool_error_results": 5,
+      "seconds": 3068.12,
+      "usage": {
+        "input_tokens": 3018030,
+        "output_tokens": 25593,
+        "cache_read_tokens": 2882017,
+        "cache_write_tokens": 132898,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 24544,
+      "estimated_api_cny": 0.488798,
+      "native_run": "pro/h0-train2-qwen35plus/runs/03/evaluation-claude_code-swe_bench_pro-20261221-192101-191989",
+      "index": 3,
+      "hard51": true,
+      "cache_hit_ratio": 0.9549,
+      "rate_limit": false,
+      "error": "Claude Code timed out after 2970s\nClaude Code stderr (tail):\n[claude-code:unrecognized_model] {\"model\":\"qwen3.5-plus-2026-04-20\",\"query_source\":\"generate_session_title\"}"
+    },
+    {
+      "role": "04",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 3,
+        "total": 3
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 1522,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 11,
+      "thinking_progress_events": 547,
+      "tools": {
+        "Glob": 2,
+        "Read": 4,
+        "Edit": 2,
+        "Bash": 2
+      },
+      "tool_error_results": 0,
+      "seconds": 159.38,
+      "usage": {
+        "input_tokens": 253837,
+        "output_tokens": 3776,
+        "cache_read_tokens": 220573,
+        "cache_write_tokens": 31912,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 18031,
+      "estimated_api_cny": 0.068764,
+      "native_run": "pro/h0-train2-qwen35plus/runs/04/evaluation-claude_code-swe_bench_pro-20261221-201209-356168",
+      "index": 4,
+      "hard51": false,
+      "cache_hit_ratio": 0.869,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "05",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_internetarchive__openlibrary-d8162c226a9d576f094dc1830c4c1ffd0be2dd17-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 18,
+        "total": 18
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 5825,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 15,
+      "thinking_progress_events": 176,
+      "tools": {
+        "Read": 4,
+        "Glob": 3,
+        "Grep": 3,
+        "Edit": 3,
+        "Bash": 1
+      },
+      "tool_error_results": 0,
+      "seconds": 132.05,
+      "usage": {
+        "input_tokens": 338888,
+        "output_tokens": 3842,
+        "cache_read_tokens": 318078,
+        "cache_write_tokens": 19303,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 18174,
+      "estimated_api_cny": 0.064396,
+      "native_run": "pro/h0-train2-qwen35plus/runs/05/evaluation-claude_code-swe_bench_pro-20261221-201448-765869",
+      "index": 5,
+      "hard51": false,
+      "cache_hit_ratio": 0.9386,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "06",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 27,
+        "total": 27
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 1912,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 10,
+      "thinking_progress_events": 512,
+      "tools": {
+        "Grep": 2,
+        "Read": 3,
+        "Edit": 3,
+        "Bash": 1
+      },
+      "tool_error_results": 1,
+      "seconds": 117.8,
+      "usage": {
+        "input_tokens": 209047,
+        "output_tokens": 3081,
+        "cache_read_tokens": 192415,
+        "cache_write_tokens": 15349,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 18051,
+      "estimated_api_cny": 0.046557,
+      "native_run": "pro/h0-train2-qwen35plus/runs/06/evaluation-claude_code-swe_bench_pro-20261221-201700-830040",
+      "index": 6,
+      "hard51": false,
+      "cache_hit_ratio": 0.9204,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "07",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_flipt-io__flipt-756f00f79ba8abf9fe53f3c6c818123b42eb7355",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "error",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 6,
+        "total": 6
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 12839,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 78,
+      "thinking_progress_events": 4765,
+      "tools": {
+        "Agent": 1,
+        "TaskOutput": 2,
+        "Glob": 2,
+        "Grep": 15,
+        "Read": 55,
+        "Edit": 23,
+        "Bash": 11
+      },
+      "tool_error_results": 4,
+      "seconds": 3138.64,
+      "usage": {
+        "input_tokens": 4361909,
+        "output_tokens": 33805,
+        "cache_read_tokens": 4252432,
+        "cache_write_tokens": 107682,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 22957,
+      "estimated_api_cny": 0.611577,
+      "native_run": "pro/h0-train2-qwen35plus/runs/07/evaluation-claude_code-swe_bench_pro-20261221-201858-663449",
+      "index": 7,
+      "hard51": false,
+      "cache_hit_ratio": 0.9749,
+      "rate_limit": false,
+      "error": "Claude Code timed out after 2970s\nClaude Code stderr (tail):\n[claude-code:unrecognized_model] {\"model\":\"qwen3.5-plus-2026-04-20\",\"query_source\":\"generate_session_title\"}"
+    },
+    {
+      "role": "08",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_future-architect__vuls-7e91f5ef7e5712b1a3d7d5066ad6607e9debc21c",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "error",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 1,
+        "total": 1
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 2022,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 34,
+      "thinking_progress_events": 583,
+      "tools": {
+        "Agent": 1,
+        "Glob": 4,
+        "Read": 18,
+        "Grep": 11,
+        "Bash": 12,
+        "Edit": 2
+      },
+      "tool_error_results": 2,
+      "seconds": 3113.54,
+      "usage": {
+        "input_tokens": 964720,
+        "output_tokens": 11172,
+        "cache_read_tokens": 849400,
+        "cache_write_tokens": 113538,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 21542,
+      "estimated_api_cny": 0.236541,
+      "native_run": "pro/h0-train2-qwen35plus/runs/08/evaluation-claude_code-swe_bench_pro-20261221-211117-386551",
+      "index": 8,
+      "hard51": false,
+      "cache_hit_ratio": 0.8805,
+      "rate_limit": false,
+      "error": "Claude Code timed out after 2970s\nClaude Code stderr (tail):\n[claude-code:unrecognized_model] {\"model\":\"qwen3.5-plus-2026-04-20\",\"query_source\":\"generate_session_title\"}"
+    },
+    {
+      "role": "09",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_internetarchive__openlibrary-2abe28b472ffed563a87cfe83685b161b35263b0-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 0.0,
+      "official_resolved": false,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 23,
+        "total": 24
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 1000,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 11,
+      "thinking_progress_events": 689,
+      "tools": {
+        "Read": 3,
+        "Glob": 2,
+        "Edit": 3,
+        "Bash": 2
+      },
+      "tool_error_results": 0,
+      "seconds": 133.24,
+      "usage": {
+        "input_tokens": 265386,
+        "output_tokens": 3877,
+        "cache_read_tokens": 229013,
+        "cache_write_tokens": 35087,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 17980,
+      "estimated_api_cny": 0.073046,
+      "native_run": "pro/h0-train2-qwen35plus/runs/09/evaluation-claude_code-swe_bench_pro-20261221-220310-940190",
+      "index": 9,
+      "hard51": false,
+      "cache_hit_ratio": 0.8629,
+      "rate_limit": false,
+      "error": ""
+    },
+    {
+      "role": "10",
+      "model": "qwen3.5-plus-2026-04-20",
+      "task": "swebench-pro/instance_element-hq__element-web-a692fe21811f88d92e8f7047fc615e4f1f986b0f-vnan",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "error",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 117,
+        "total": 117
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 11250,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-plus-2026-04-20": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 33,
+      "thinking_progress_events": 1237,
+      "tools": {
+        "Agent": 1,
+        "Read": 22,
+        "Glob": 5,
+        "Bash": 6,
+        "Grep": 5,
+        "Write": 2,
+        "Edit": 9
+      },
+      "tool_error_results": 2,
+      "seconds": 3101.97,
+      "usage": {
+        "input_tokens": 1052362,
+        "output_tokens": 12948,
+        "cache_read_tokens": 977474,
+        "cache_write_tokens": 72293,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 21641,
+      "estimated_api_cny": 0.214717,
+      "native_run": "pro/h0-train2-qwen35plus/runs/10/evaluation-claude_code-swe_bench_pro-20261221-220524-171128",
+      "index": 10,
+      "hard51": false,
+      "cache_hit_ratio": 0.9288,
+      "rate_limit": false,
+      "error": "Claude Code timed out after 2970s\nClaude Code stderr (tail):\n[claude-code:unrecognized_model] {\"model\":\"qwen3.5-plus-2026-04-20\",\"query_source\":\"generate_session_title\"}"
+    }
+  ]
+}

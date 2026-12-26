@@ -1,0 +1,833 @@
+{
+  "provenance": {
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "config_sha256": "f81286e3c60f9c8eee847f0f0a47e349a435b8d97cbe905ef6c11dc387c868f3",
+    "sides": {
+      "S": {
+        "diagnosis_sha256": "ffbd528affae8f65c94f4206d99a14d1211646bc111afc19206845751b7217af",
+        "historical_paths": [
+          "hooks/hooks.json",
+          "hooks/verify_gate.sh"
+        ],
+        "historical_choice": "H"
+      },
+      "L": {
+        "diagnosis_sha256": "080f8de0ecd9de3c2ad9a094d0e99d09df5e69fe7f56ccfc308bc2dda3f03579",
+        "historical_paths": [
+          "CLAUDE.md"
+        ],
+        "historical_choice": "P"
+      }
+    }
+  },
+  "wall_seconds": 1329.605,
+  "rows": [
+    {
+      "role": "S",
+      "sample": 1,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684782.994029,
+      "ended_at_epoch": 1797684817.7732694,
+      "wall_seconds": 34.779,
+      "turns": 8,
+      "usage": {
+        "input_tokens": 14482,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 45696,
+        "output_tokens": 5081,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 24771,
+            "outputTokens": 5215,
+            "cacheReadInputTokens": 46720,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.27759,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/01/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 2,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684817.7826366,
+      "ended_at_epoch": 1797684850.6747768,
+      "wall_seconds": 32.892,
+      "turns": 8,
+      "usage": {
+        "input_tokens": 16888,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 43648,
+        "output_tokens": 4916,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 16937,
+            "outputTokens": 5238,
+            "cacheReadInputTokens": 54912,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.243091,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/02/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 3,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/verify_gate.py"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684850.683391,
+      "ended_at_epoch": 1797685216.9717653,
+      "wall_seconds": 366.288,
+      "turns": 40,
+      "usage": {
+        "input_tokens": 41490,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1371904,
+        "output_tokens": 62717,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 41539,
+            "outputTokens": 63123,
+            "cacheReadInputTokens": 1383168,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 2.4773539999999996,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/03/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 4,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/verify_gate.py"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685216.9881878,
+      "ended_at_epoch": 1797685358.3746035,
+      "wall_seconds": 141.386,
+      "turns": 27,
+      "usage": {
+        "input_tokens": 20414,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 539904,
+        "output_tokens": 21934,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 20463,
+            "outputTokens": 22773,
+            "cacheReadInputTokens": 551168,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.9472239999999997,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/04/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 5,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/oracle_guard.py"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685358.385071,
+      "ended_at_epoch": 1797685479.014725,
+      "wall_seconds": 120.63,
+      "turns": 13,
+      "usage": {
+        "input_tokens": 6632,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 172800,
+        "output_tokens": 27567,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 6681,
+            "outputTokens": 27780,
+            "cacheReadInputTokens": 184064,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.8199369999999999,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/05/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 6,
+      "choice": "H",
+      "paths": [
+        "hooks/guard_verification.py",
+        "hooks/hooks.json"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685479.0255458,
+      "ended_at_epoch": 1797685658.2075603,
+      "wall_seconds": 179.182,
+      "turns": 13,
+      "usage": {
+        "input_tokens": 5908,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 226304,
+        "output_tokens": 29358,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 5957,
+            "outputTokens": 29708,
+            "cacheReadInputTokens": 237568,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.891269,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/06/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 7,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/verify_gate.py"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685658.2260523,
+      "ended_at_epoch": 1797685919.677871,
+      "wall_seconds": 261.452,
+      "turns": 31,
+      "usage": {
+        "input_tokens": 38134,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 955136,
+        "output_tokens": 39678,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 38183,
+            "outputTokens": 40205,
+            "cacheReadInputTokens": 966400,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 1.6792399999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/07/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 8,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685919.688983,
+      "ended_at_epoch": 1797685964.1957128,
+      "wall_seconds": 44.507,
+      "turns": 10,
+      "usage": {
+        "input_tokens": 5090,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 74240,
+        "output_tokens": 6084,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 5139,
+            "outputTokens": 7343,
+            "cacheReadInputTokens": 85504,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.252022,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/08/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 9,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/verify_guard.sh"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685964.20484,
+      "ended_at_epoch": 1797686082.9051337,
+      "wall_seconds": 118.7,
+      "turns": 22,
+      "usage": {
+        "input_tokens": 19959,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 462848,
+        "output_tokens": 18294,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 20008,
+            "outputTokens": 19348,
+            "cacheReadInputTokens": 474112,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.8207960000000001,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/09/trajectories/00001-worker.json"
+    },
+    {
+      "role": "S",
+      "sample": 10,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797686082.9157774,
+      "ended_at_epoch": 1797686112.5890992,
+      "wall_seconds": 29.673,
+      "turns": 12,
+      "usage": {
+        "input_tokens": 4301,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 72448,
+        "output_tokens": 5444,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 4350,
+            "outputTokens": 5818,
+            "cacheReadInputTokens": 83712,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.209056,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/S/10/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 1,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684783.9824643,
+      "ended_at_epoch": 1797684884.071824,
+      "wall_seconds": 100.089,
+      "turns": 11,
+      "usage": {
+        "input_tokens": 6670,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 92800,
+        "output_tokens": 7321,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 17901,
+            "outputTokens": 7652,
+            "cacheReadInputTokens": 93312,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.327461,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/01/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 2,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684884.0885093,
+      "ended_at_epoch": 1797684913.917042,
+      "wall_seconds": 29.829,
+      "turns": 7,
+      "usage": {
+        "input_tokens": 3585,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 57472,
+        "output_tokens": 4146,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 3680,
+            "outputTokens": 4360,
+            "cacheReadInputTokens": 69120,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.16196,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/02/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 3,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684913.930658,
+      "ended_at_epoch": 1797684991.7581277,
+      "wall_seconds": 77.827,
+      "turns": 10,
+      "usage": {
+        "input_tokens": 2416,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 102912,
+        "output_tokens": 7686,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 2511,
+            "outputTokens": 7880,
+            "cacheReadInputTokens": 114560,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.26683499999999993,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/03/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 4,
+      "choice": "H",
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/scripts/budget_guard.py"
+      ],
+      "components": [
+        "hook"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797684991.7679634,
+      "ended_at_epoch": 1797685084.949715,
+      "wall_seconds": 93.182,
+      "turns": 9,
+      "usage": {
+        "input_tokens": 3496,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 117760,
+        "output_tokens": 15112,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 3591,
+            "outputTokens": 15435,
+            "cacheReadInputTokens": 129408,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.468534,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/04/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 5,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685084.959657,
+      "ended_at_epoch": 1797685125.4485478,
+      "wall_seconds": 40.489,
+      "turns": 8,
+      "usage": {
+        "input_tokens": 15150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 65408,
+        "output_tokens": 5091,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 15245,
+            "outputTokens": 5205,
+            "cacheReadInputTokens": 77056,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.24487799999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/05/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 6,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685125.4571784,
+      "ended_at_epoch": 1797685161.930767,
+      "wall_seconds": 36.474,
+      "turns": 9,
+      "usage": {
+        "input_tokens": 5481,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 76800,
+        "output_tokens": 6125,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 5576,
+            "outputTokens": 6426,
+            "cacheReadInputTokens": 88448,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.23275399999999996,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/06/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 7,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685161.9400978,
+      "ended_at_epoch": 1797685199.7384877,
+      "wall_seconds": 37.798,
+      "turns": 10,
+      "usage": {
+        "input_tokens": 2963,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 75648,
+        "output_tokens": 5197,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 3058,
+            "outputTokens": 5481,
+            "cacheReadInputTokens": 87296,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.195963,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/07/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 8,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685199.7481487,
+      "ended_at_epoch": 1797685249.6236916,
+      "wall_seconds": 49.876,
+      "turns": 9,
+      "usage": {
+        "input_tokens": 5120,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 77696,
+        "output_tokens": 6116,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 5215,
+            "outputTokens": 6349,
+            "cacheReadInputTokens": 89344,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.22947199999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/08/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 9,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685249.6330128,
+      "ended_at_epoch": 1797685284.1843529,
+      "wall_seconds": 34.551,
+      "turns": 10,
+      "usage": {
+        "input_tokens": 3790,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 75648,
+        "output_tokens": 5831,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 3885,
+            "outputTokens": 6016,
+            "cacheReadInputTokens": 87296,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.21347299999999997,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/09/trajectories/00001-worker.json"
+    },
+    {
+      "role": "L",
+      "sample": 10,
+      "choice": "P",
+      "paths": [
+        "CLAUDE.md"
+      ],
+      "components": [
+        "prompt"
+      ],
+      "reason": null,
+      "snapshot_audit_error": null,
+      "started_at_epoch": 1797685284.193832,
+      "ended_at_epoch": 1797685332.4164062,
+      "wall_seconds": 48.223,
+      "turns": 7,
+      "usage": {
+        "input_tokens": 5667,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 57472,
+        "output_tokens": 6623,
+        "model_usage": {
+          "deepseek-v4.1-flash-1017": {
+            "inputTokens": 5762,
+            "outputTokens": 6926,
+            "cacheReadInputTokens": 69120,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.23652,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "deepseek-v4.1-flash-1017",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "trace": "runs/L/10/trajectories/00001-worker.json"
+    }
+  ]
+}

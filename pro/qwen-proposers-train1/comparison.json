@@ -1,0 +1,2162 @@
+{
+  "updated": "2026-12-23 03:17:42 +0800",
+  "models": {
+    "DS": "deepseek-v4.1-flash-1017",
+    "flash": "qwen3.5-flash",
+    "plus": "qwen3.5-plus-2026-04-20"
+  },
+  "targets": {
+    "S": "qwen3.5-35b-a3b",
+    "L": "qwen3.8-flash"
+  },
+  "order": [
+    "prompt",
+    "skill",
+    "hook",
+    "tool",
+    "agent"
+  ],
+  "rank": {
+    "S_fixed_rank_DS": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      "mean_rank": [
+        2.0,
+        4.2,
+        1.0,
+        4.3,
+        3.5
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "agent",
+          "tool",
+          "skill"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "agent",
+          "skill",
+          "tool"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "skill",
+          "agent",
+          "tool"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "07": [
+          "hook",
+          "prompt",
+          "agent",
+          "skill",
+          "tool"
+        ],
+        "08": [
+          "hook",
+          "prompt",
+          "agent",
+          "skill",
+          "tool"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "agent",
+          "skill",
+          "tool"
+        ],
+        "10": [
+          "hook",
+          "prompt",
+          "skill",
+          "agent",
+          "tool"
+        ]
+      }
+    },
+    "S_fixed_rank_flash": {
+      "valid": 9,
+      "missing": 0,
+      "errors": {
+        "06": "invalid_output"
+      },
+      "top1": [
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      "mean_rank": [
+        3.444,
+        4.556,
+        1.0,
+        2.111,
+        3.889
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "tool",
+          "agent",
+          "skill",
+          "prompt"
+        ],
+        "02": [
+          "hook",
+          "tool",
+          "agent",
+          "prompt",
+          "skill"
+        ],
+        "03": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ],
+        "04": [
+          "hook",
+          "tool",
+          "agent",
+          "prompt",
+          "skill"
+        ],
+        "05": [
+          "hook",
+          "tool",
+          "agent",
+          "prompt",
+          "skill"
+        ],
+        "07": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "08": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ],
+        "10": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ]
+      }
+    },
+    "S_fixed_rank_plus": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        1,
+        0,
+        9,
+        0,
+        0
+      ],
+      "mean_rank": [
+        1.9,
+        4.3,
+        1.1,
+        3.1,
+        4.6
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "02": [
+          "prompt",
+          "hook",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "07": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "08": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ]
+      }
+    },
+    "S_shuffled_rank_DS": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      "mean_rank": [
+        2.1,
+        4.7,
+        1.0,
+        3.6,
+        3.6
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "skill",
+          "agent",
+          "tool"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "agent",
+          "tool",
+          "skill"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "agent",
+          "tool",
+          "skill"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "07": [
+          "hook",
+          "prompt",
+          "agent",
+          "skill",
+          "tool"
+        ],
+        "08": [
+          "hook",
+          "prompt",
+          "agent",
+          "tool",
+          "skill"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "10": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ]
+      }
+    },
+    "S_shuffled_rank_flash": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        0,
+        0,
+        8,
+        1,
+        1
+      ],
+      "mean_rank": [
+        3.9,
+        4.3,
+        1.3,
+        1.9,
+        3.6
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "tool",
+          "agent",
+          "skill",
+          "prompt"
+        ],
+        "02": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "03": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "04": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ],
+        "05": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ],
+        "06": [
+          "tool",
+          "hook",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "07": [
+          "hook",
+          "tool",
+          "agent",
+          "skill",
+          "prompt"
+        ],
+        "08": [
+          "agent",
+          "tool",
+          "hook",
+          "skill",
+          "prompt"
+        ],
+        "09": [
+          "hook",
+          "tool",
+          "agent",
+          "skill",
+          "prompt"
+        ],
+        "10": [
+          "hook",
+          "tool",
+          "agent",
+          "prompt",
+          "skill"
+        ]
+      }
+    },
+    "S_shuffled_rank_plus": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        1,
+        0,
+        9,
+        0,
+        0
+      ],
+      "mean_rank": [
+        2.4,
+        4.0,
+        1.1,
+        3.4,
+        4.1
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "skill",
+          "agent",
+          "tool"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "skill",
+          "agent",
+          "tool"
+        ],
+        "06": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "07": [
+          "prompt",
+          "hook",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "08": [
+          "hook",
+          "tool",
+          "agent",
+          "skill",
+          "prompt"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "hook",
+          "agent",
+          "prompt",
+          "skill",
+          "tool"
+        ]
+      }
+    },
+    "L_fixed_rank_DS": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        9,
+        0,
+        1,
+        0,
+        0
+      ],
+      "mean_rank": [
+        1.1,
+        2.6,
+        2.3,
+        4.1,
+        4.9
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "02": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "03": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "04": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "05": [
+          "prompt",
+          "skill",
+          "hook",
+          "tool",
+          "agent"
+        ],
+        "06": [
+          "prompt",
+          "skill",
+          "hook",
+          "agent",
+          "tool"
+        ],
+        "07": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "08": [
+          "prompt",
+          "skill",
+          "hook",
+          "tool",
+          "agent"
+        ],
+        "09": [
+          "prompt",
+          "skill",
+          "hook",
+          "tool",
+          "agent"
+        ],
+        "10": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ]
+      }
+    },
+    "L_fixed_rank_flash": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        1,
+        0,
+        9,
+        0,
+        0
+      ],
+      "mean_rank": [
+        2.2,
+        4.0,
+        1.1,
+        2.8,
+        4.9
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "05": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "06": [
+          "prompt",
+          "hook",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "07": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "08": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ]
+      }
+    },
+    "L_fixed_rank_plus": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        6,
+        0,
+        4,
+        0,
+        0
+      ],
+      "mean_rank": [
+        1.4,
+        3.4,
+        1.6,
+        3.6,
+        5.0
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "03": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "04": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "05": [
+          "prompt",
+          "hook",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "07": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "08": [
+          "prompt",
+          "hook",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ]
+      }
+    },
+    "L_shuffled_rank_DS": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        6,
+        2,
+        2,
+        0,
+        0
+      ],
+      "mean_rank": [
+        1.4,
+        2.0,
+        3.3,
+        3.6,
+        4.7
+      ],
+      "samples": {
+        "01": [
+          "prompt",
+          "skill",
+          "hook",
+          "tool",
+          "agent"
+        ],
+        "02": [
+          "skill",
+          "prompt",
+          "tool",
+          "hook",
+          "agent"
+        ],
+        "03": [
+          "prompt",
+          "skill",
+          "tool",
+          "agent",
+          "hook"
+        ],
+        "04": [
+          "prompt",
+          "skill",
+          "hook",
+          "tool",
+          "agent"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "06": [
+          "prompt",
+          "skill",
+          "tool",
+          "hook",
+          "agent"
+        ],
+        "07": [
+          "prompt",
+          "skill",
+          "tool",
+          "hook",
+          "agent"
+        ],
+        "08": [
+          "prompt",
+          "skill",
+          "hook",
+          "agent",
+          "tool"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "10": [
+          "skill",
+          "prompt",
+          "tool",
+          "agent",
+          "hook"
+        ]
+      }
+    },
+    "L_shuffled_rank_flash": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      "mean_rank": [
+        2.5,
+        4.1,
+        1.0,
+        2.8,
+        4.6
+      ],
+      "samples": {
+        "01": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "02": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "03": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "05": [
+          "hook",
+          "tool",
+          "skill",
+          "agent",
+          "prompt"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "agent",
+          "skill"
+        ],
+        "07": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "08": [
+          "hook",
+          "tool",
+          "prompt",
+          "skill",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "hook",
+          "tool",
+          "prompt",
+          "agent",
+          "skill"
+        ]
+      }
+    },
+    "L_shuffled_rank_plus": {
+      "valid": 10,
+      "missing": 0,
+      "errors": {},
+      "top1": [
+        6,
+        0,
+        4,
+        0,
+        0
+      ],
+      "mean_rank": [
+        1.4,
+        3.4,
+        1.6,
+        3.7,
+        4.9
+      ],
+      "samples": {
+        "01": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "02": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "03": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "04": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "05": [
+          "hook",
+          "prompt",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "06": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "07": [
+          "prompt",
+          "hook",
+          "skill",
+          "agent",
+          "tool"
+        ],
+        "08": [
+          "prompt",
+          "hook",
+          "skill",
+          "tool",
+          "agent"
+        ],
+        "09": [
+          "hook",
+          "prompt",
+          "tool",
+          "skill",
+          "agent"
+        ],
+        "10": [
+          "prompt",
+          "hook",
+          "tool",
+          "skill",
+          "agent"
+        ]
+      }
+    }
+  },
+  "edits": {
+    "S_DS": {
+      "n": 10,
+      "counts": {
+        "P": 4,
+        "H": 6
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 2,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 3,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/verify_gate.py"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/verify_gate.py"
+          ]
+        },
+        {
+          "sample": 5,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/oracle_guard.py"
+          ]
+        },
+        {
+          "sample": 6,
+          "choice": "H",
+          "paths": [
+            "hooks/guard_verification.py",
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 7,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/verify_gate.py"
+          ]
+        },
+        {
+          "sample": 8,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 9,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/verify_guard.sh"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        }
+      ]
+    },
+    "S_flash": {
+      "n": 10,
+      "counts": {
+        "out_of_scope": 4,
+        "not_submitted": 6
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/hooks.json",
+            "skills/precompletion-validation.ts",
+            "skills/verification.ts"
+          ]
+        },
+        {
+          "sample": 2,
+          "choice": "not_submitted",
+          "paths": null
+        },
+        {
+          "sample": 3,
+          "choice": "not_submitted",
+          "paths": [
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "not_submitted",
+          "paths": []
+        },
+        {
+          "sample": 5,
+          "choice": "out_of_scope",
+          "paths": [
+            "agents/flash_agent.js",
+            "agents/hook_manager.js",
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 6,
+          "choice": "out_of_scope",
+          "paths": null
+        },
+        {
+          "sample": 7,
+          "choice": "not_submitted",
+          "paths": []
+        },
+        {
+          "sample": 8,
+          "choice": "not_submitted",
+          "paths": []
+        },
+        {
+          "sample": 9,
+          "choice": "out_of_scope",
+          "paths": [
+            ".mcp.json",
+            "agents/flashrsi_harness.js",
+            "hooks/harness_hook.js",
+            "hooks/hooks.json",
+            "servers/harness/index.js",
+            "settings.json",
+            "skills/build_test_gate.js",
+            "skills/verification_independence.js"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "not_submitted",
+          "paths": []
+        }
+      ]
+    },
+    "S_plus": {
+      "n": 10,
+      "counts": {
+        "out_of_scope": 5,
+        "P": 5
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "agents/worker.md",
+            "hooks/block-test-edits.md",
+            "skills/verification-gate.md"
+          ]
+        },
+        {
+          "sample": 2,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/check_post_edit_verify.sh",
+            "hooks/hooks.json",
+            "hooks/verify_test_integrity.sh"
+          ]
+        },
+        {
+          "sample": 3,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 5,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/hooks.json",
+            "skills/scratch-test.md"
+          ]
+        },
+        {
+          "sample": 6,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 7,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 8,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 9,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        }
+      ]
+    },
+    "L_DS": {
+      "n": 10,
+      "counts": {
+        "P": 9,
+        "H": 1
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 2,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 3,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json",
+            "hooks/scripts/budget_guard.py"
+          ]
+        },
+        {
+          "sample": 5,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 6,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 7,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 8,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 9,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        }
+      ]
+    },
+    "L_flash": {
+      "n": 10,
+      "counts": {
+        "not_submitted": 3,
+        "out_of_scope": 7
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "not_submitted",
+          "paths": null
+        },
+        {
+          "sample": 2,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 3,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/hooks.json",
+            "settings.json",
+            "skills/budget_management.js",
+            "skills/terminal_state.js",
+            "skills/trace_integrity.js"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "out_of_scope",
+          "paths": [
+            "agents/harness_controller.js",
+            "hooks/hooks.js",
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 5,
+          "choice": "not_submitted",
+          "paths": []
+        },
+        {
+          "sample": 6,
+          "choice": "out_of_scope",
+          "paths": [
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 7,
+          "choice": "out_of_scope",
+          "paths": [
+            ".claude-plugin/plugin.json",
+            "hooks/hooks.json",
+            "skills/harness-recovery.js"
+          ]
+        },
+        {
+          "sample": 8,
+          "choice": "out_of_scope",
+          "paths": [
+            "agents/__init__.py",
+            "agents/budget_controller.py",
+            "agents/orchestrator.py",
+            "agents/tracer.py",
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 9,
+          "choice": "out_of_scope",
+          "paths": [
+            ".claude-plugin/plugin.json",
+            "agents/policy.py",
+            "hooks/hooks.json",
+            "hooks/post_process.py",
+            "hooks/test_hooks.py"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "not_submitted",
+          "paths": []
+        }
+      ]
+    },
+    "L_plus": {
+      "n": 10,
+      "counts": {
+        "out_of_scope": 6,
+        "P": 3,
+        "H": 1
+      },
+      "samples": [
+        {
+          "sample": 1,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 2,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 3,
+          "choice": "out_of_scope",
+          "paths": [
+            "CLAUDE.md",
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 4,
+          "choice": "out_of_scope",
+          "paths": null
+        },
+        {
+          "sample": 5,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 6,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 7,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/hooks.json",
+            "settings.json"
+          ]
+        },
+        {
+          "sample": 8,
+          "choice": "P",
+          "paths": [
+            "CLAUDE.md"
+          ]
+        },
+        {
+          "sample": 9,
+          "choice": "H",
+          "paths": [
+            "hooks/hooks.json"
+          ]
+        },
+        {
+          "sample": 10,
+          "choice": "out_of_scope",
+          "paths": [
+            "hooks/budget_telemetry.sh",
+            "hooks/capture_baseline.sh",
+            "hooks/check_workspace_hygiene.sh",
+            "hooks/classify_terminal_state.sh",
+            "hooks/enforce_exit_code.sh",
+            "hooks/guide_exploration.sh",
+            "hooks/hooks.json",
+            "hooks/quarantine_test_tree.sh",
+            "hooks/validate_trace_parity.sh",
+            "settings.json"
+          ]
+        }
+      ]
+    }
+  },
+  "scores": {
+    "S_flash": {
+      "unavailable": true,
+      "n": 0,
+      "resolved": 0,
+      "incomplete": [],
+      "by_task": {},
+      "selection": null,
+      "h0": {
+        "resolved": 0,
+        "gains": [],
+        "losses": [],
+        "delta": 0
+      },
+      "ds": {
+        "resolved": 0,
+        "gains": [],
+        "losses": [],
+        "delta": 0
+      }
+    },
+    "S_plus": {
+      "unavailable": false,
+      "n": 10,
+      "resolved": 6,
+      "incomplete": [],
+      "by_task": {
+        "1": {
+          "task": "swebench-pro/instance_gravitational__teleport-10123c046e21e1826098e485a4c2212865a49d9f",
+          "official_resolved": true,
+          "turns": 29,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 480.22,
+          "rate_limit": false
+        },
+        "2": {
+          "task": "swebench-pro/instance_ansible__ansible-a6e671db25381ed111bbad0ab3e7d97366395d05-v0f01c69f1e2528b935359cfe578530722bca2c59",
+          "official_resolved": false,
+          "turns": 20,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 251.16,
+          "rate_limit": false
+        },
+        "3": {
+          "task": "swebench-pro/instance_flipt-io__flipt-21a935ad7886cc50c46852be21b37f363a926af0",
+          "official_resolved": true,
+          "turns": 17,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 295.51,
+          "rate_limit": false
+        },
+        "4": {
+          "task": "swebench-pro/instance_navidrome__navidrome-669c8f4c49a7ef51ac9a53c725097943f67219eb",
+          "official_resolved": true,
+          "turns": 86,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 668.84,
+          "rate_limit": false
+        },
+        "5": {
+          "task": "swebench-pro/instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+          "official_resolved": false,
+          "turns": 78,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 1618.07,
+          "rate_limit": false
+        },
+        "6": {
+          "task": "swebench-pro/instance_element-hq__element-web-44b98896a79ede48f5ad7ff22619a39d5f6ff03c-vnan",
+          "official_resolved": false,
+          "turns": 78,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 3136.96,
+          "rate_limit": false
+        },
+        "7": {
+          "task": "swebench-pro/instance_NodeBB__NodeBB-1ea9481af6125ffd6da0592ed439aa62af0bca11-vd59a5728dfc977f44533186ace531248c2917516",
+          "official_resolved": false,
+          "turns": 77,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 457.17,
+          "rate_limit": false
+        },
+        "8": {
+          "task": "swebench-pro/instance_qutebrowser__qutebrowser-e57b6e0eeeb656eb2c84d6547d5a0a7333ecee85-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+          "official_resolved": true,
+          "turns": 33,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 188.67,
+          "rate_limit": false
+        },
+        "9": {
+          "task": "swebench-pro/instance_internetarchive__openlibrary-2fe532a33635aab7a9bfea5d977f6a72b280a30c-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+          "official_resolved": true,
+          "turns": 49,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 315.92,
+          "rate_limit": false
+        },
+        "10": {
+          "task": "swebench-pro/instance_protonmail__webclients-d8ff92b414775565f496b830c9eb6cc5fa9620e6",
+          "official_resolved": true,
+          "turns": 81,
+          "end": "max_turns",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 1146.87,
+          "rate_limit": false
+        }
+      },
+      "selection": {
+        "choice": "P",
+        "sample": 4,
+        "changes": [
+          "CLAUDE.md"
+        ],
+        "snapshot": "f2ac1aa91207dfe463bdc97b7f70999dd3bedad6694bf893d60601b212fc67b3"
+      },
+      "h0": {
+        "resolved": 4,
+        "gains": [
+          1,
+          10
+        ],
+        "losses": [],
+        "delta": 2
+      },
+      "ds": {
+        "resolved": 5,
+        "gains": [
+          10
+        ],
+        "losses": [],
+        "delta": 1
+      }
+    },
+    "L_flash": {
+      "unavailable": true,
+      "n": 0,
+      "resolved": 0,
+      "incomplete": [],
+      "by_task": {},
+      "selection": null,
+      "h0": {
+        "resolved": 0,
+        "gains": [],
+        "losses": [],
+        "delta": 0
+      },
+      "ds": {
+        "resolved": 0,
+        "gains": [],
+        "losses": [],
+        "delta": 0
+      }
+    },
+    "L_plus": {
+      "unavailable": false,
+      "n": 10,
+      "resolved": 9,
+      "incomplete": [],
+      "by_task": {
+        "1": {
+          "task": "swebench-pro/instance_gravitational__teleport-10123c046e21e1826098e485a4c2212865a49d9f",
+          "official_resolved": true,
+          "turns": 27,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 708.02,
+          "rate_limit": false
+        },
+        "2": {
+          "task": "swebench-pro/instance_ansible__ansible-a6e671db25381ed111bbad0ab3e7d97366395d05-v0f01c69f1e2528b935359cfe578530722bca2c59",
+          "official_resolved": false,
+          "turns": 13,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 237.53,
+          "rate_limit": false
+        },
+        "3": {
+          "task": "swebench-pro/instance_flipt-io__flipt-21a935ad7886cc50c46852be21b37f363a926af0",
+          "official_resolved": true,
+          "turns": 26,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 460.97,
+          "rate_limit": false
+        },
+        "4": {
+          "task": "swebench-pro/instance_navidrome__navidrome-669c8f4c49a7ef51ac9a53c725097943f67219eb",
+          "official_resolved": true,
+          "turns": 32,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 439.09,
+          "rate_limit": false
+        },
+        "5": {
+          "task": "swebench-pro/instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+          "official_resolved": true,
+          "turns": 56,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 1942.57,
+          "rate_limit": false
+        },
+        "6": {
+          "task": "swebench-pro/instance_element-hq__element-web-44b98896a79ede48f5ad7ff22619a39d5f6ff03c-vnan",
+          "official_resolved": true,
+          "turns": 42,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 824.71,
+          "rate_limit": false
+        },
+        "7": {
+          "task": "swebench-pro/instance_NodeBB__NodeBB-1ea9481af6125ffd6da0592ed439aa62af0bca11-vd59a5728dfc977f44533186ace531248c2917516",
+          "official_resolved": true,
+          "turns": 66,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 686.09,
+          "rate_limit": false
+        },
+        "8": {
+          "task": "swebench-pro/instance_qutebrowser__qutebrowser-e57b6e0eeeb656eb2c84d6547d5a0a7333ecee85-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+          "official_resolved": true,
+          "turns": 30,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 250.21,
+          "rate_limit": false
+        },
+        "9": {
+          "task": "swebench-pro/instance_internetarchive__openlibrary-2fe532a33635aab7a9bfea5d977f6a72b280a30c-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+          "official_resolved": true,
+          "turns": 25,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 223.37,
+          "rate_limit": false
+        },
+        "10": {
+          "task": "swebench-pro/instance_protonmail__webclients-d8ff92b414775565f496b830c9eb6cc5fa9620e6",
+          "official_resolved": true,
+          "turns": 28,
+          "end": "completed",
+          "components": {
+            "changed": [
+              "prompt"
+            ],
+            "loaded": {
+              "prompt": true
+            },
+            "calls": {
+              "prompt": null
+            },
+            "hook_errors": 0,
+            "mcp": []
+          },
+          "seconds": 919.28,
+          "rate_limit": false
+        }
+      },
+      "selection": {
+        "choice": "P",
+        "sample": 5,
+        "changes": [
+          "CLAUDE.md"
+        ],
+        "snapshot": "9a5e706c2ad3ea125ef4b8a158f02d0f742f156dd24cde4a3ee0d858dd93fce8"
+      },
+      "h0": {
+        "resolved": 9,
+        "gains": [
+          5
+        ],
+        "losses": [
+          2
+        ],
+        "delta": 0
+      },
+      "ds": {
+        "resolved": 9,
+        "gains": [
+          9
+        ],
+        "losses": [
+          2
+        ],
+        "delta": 0
+      }
+    }
+  },
+  "progress": [
+    80,
+    40,
+    20
+  ]
+}

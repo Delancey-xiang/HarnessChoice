@@ -1,0 +1,114 @@
+{
+  "component_probe": {
+    "P": true,
+    "S": true,
+    "H": true,
+    "T": true,
+    "A": true
+  },
+  "h0_only": true,
+  "runs": [
+    {
+      "role": "L",
+      "model": "qwen3.8-flash",
+      "task": "swebench-pro/instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 114,
+        "total": 114
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 8012,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.8-flash": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 40,
+      "thinking_progress_events": 8029,
+      "tools": {
+        "Grep": 8,
+        "Read": 5,
+        "Bash": 19,
+        "Edit": 6,
+        "Write": 1
+      },
+      "tool_error_results": 3,
+      "seconds": 454.1,
+      "usage": {
+        "input_tokens": 1930930,
+        "output_tokens": 28468,
+        "cache_read_tokens": 1862779,
+        "cache_write_tokens": 66413,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 41327,
+      "estimated_api_cny": 0.347548,
+      "native_run": "pro/runs/L-pro/evaluation-claude_code-swe_bench_pro-20261218-160938-068339"
+    },
+    {
+      "role": "S",
+      "model": "qwen3.5-35b-a3b",
+      "task": "swebench-pro/instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 0.0,
+      "official_resolved": false,
+      "official_evaluation_performed": true,
+      "tests": {
+        "passed": 112,
+        "total": 114
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": 6164,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-35b-a3b": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 46,
+      "thinking_progress_events": 2637,
+      "tools": {
+        "Grep": 2,
+        "Read": 10,
+        "Edit": 12,
+        "Bash": 21
+      },
+      "tool_error_results": 1,
+      "seconds": 440.89,
+      "usage": {
+        "input_tokens": 2598398,
+        "output_tokens": 32791,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 19276,
+      "estimated_api_cny": 1.14429,
+      "native_run": "pro/runs/S-pro/evaluation-claude_code-swe_bench_pro-20261218-160938-091254"
+    }
+  ],
+  "completed": 2,
+  "official_verdicts": 2,
+  "estimated_api_cny": 1.491838
+}

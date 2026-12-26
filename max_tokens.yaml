@@ -1,0 +1,7 @@
+agent:
+  llm:
+    max_tokens: 131072
+algorithm:
+  worker:
+    llm:
+      max_tokens: 131072

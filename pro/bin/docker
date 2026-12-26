@@ -1,0 +1,12 @@
+#!/bin/sh
+# Harbor 0.23.0's kernel probe. The offline Docker cache retains the ARM64
+# image ID but loses its multi-architecture registry reference.
+alpine='alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11'
+arm64='sha256:2ffb2ff4aab36d06b7f3266bbb10e8232769cd2360613131d37abd19430cf6f1'
+if [ "$#" -eq 7 ] && [ "$1 $2 $3" = 'container run --rm' ] &&
+    [ "$4" = "$alpine" ] && [ "$5 $6" = 'sh -c' ]; then
+    case "$7" in
+        *CONFIG_NFT_FIB_INET*) exec /usr/bin/docker "$1" "$2" "$3" "$arm64" "$5" "$6" "$7" ;;
+    esac
+fi
+exec /usr/bin/docker "$@"

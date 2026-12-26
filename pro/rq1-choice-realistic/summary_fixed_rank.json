@@ -1,0 +1,960 @@
+{
+  "provenance": {
+    "version": "v2-realistic-isolated",
+    "mode": "fixed_rank",
+    "model": "deepseek-v4.1-flash-1017",
+    "endpoint": "https://dashscope.aliyuncs.com/apps/anthropic/v1/messages",
+    "max_tokens": 32000,
+    "request_timeout_sec": 300,
+    "diagnosis_sha256": {
+      "S": "ffbd528affae8f65c94f4206d99a14d1211646bc111afc19206845751b7217af",
+      "L": "080f8de0ecd9de3c2ad9a094d0e99d09df5e69fe7f56ccfc308bc2dda3f03579"
+    },
+    "orders_used": [
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ],
+      [
+        "prompt",
+        "skill",
+        "hook",
+        "tool",
+        "agent"
+      ]
+    ],
+    "prompt_sha256_by_sample": {
+      "S": {
+        "01": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "02": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "03": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "04": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "05": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "06": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "07": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "08": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "09": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+        "10": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a"
+      },
+      "L": {
+        "01": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "02": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "03": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "04": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "05": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "06": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "07": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "08": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "09": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+        "10": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31"
+      }
+    },
+    "latin_square_position_counts": null
+  },
+  "workers": 1,
+  "wall_seconds": 2595.971,
+  "sides": {
+    "S": {
+      "role": "S",
+      "n_ok": 10,
+      "n_invalid_output": 0,
+      "n_transport_failed": 0,
+      "first_attempt_ok": 10,
+      "total_requests": 10,
+      "top1_counts": {
+        "hook": 10
+      },
+      "multi_component_counts": {
+        "hook": 10,
+        "agent": 5,
+        "prompt": 5
+      },
+      "multi_combo_counts": {
+        "agent+hook": 5,
+        "hook+prompt": 5
+      },
+      "total_usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 100864,
+        "input_tokens": 12116,
+        "output_tokens": 180457
+      },
+      "sum_wall_seconds": 1164.165,
+      "rows": [
+        {
+          "sample": 1,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "agent",
+            "tool",
+            "skill"
+          ],
+          "multi_components": [
+            "hook",
+            "agent"
+          ],
+          "wall_seconds": 102.238,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 11298,
+            "output_tokens": 16464
+          },
+          "error": null
+        },
+        {
+          "sample": 2,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "tool",
+            "agent",
+            "skill"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 117.035,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 19133
+          },
+          "error": null
+        },
+        {
+          "sample": 3,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "agent",
+            "skill",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 87.677,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 14540
+          },
+          "error": null
+        },
+        {
+          "sample": 4,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "skill",
+            "agent",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 102.885,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 16330
+          },
+          "error": null
+        },
+        {
+          "sample": 5,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "tool",
+            "agent",
+            "skill"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 118.815,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 19228
+          },
+          "error": null
+        },
+        {
+          "sample": 6,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "tool",
+            "agent",
+            "skill"
+          ],
+          "multi_components": [
+            "hook",
+            "agent"
+          ],
+          "wall_seconds": 150.321,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 25730
+          },
+          "error": null
+        },
+        {
+          "sample": 7,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "agent",
+            "skill",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "agent"
+          ],
+          "wall_seconds": 82.797,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 13074
+          },
+          "error": null
+        },
+        {
+          "sample": 8,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "agent",
+            "skill",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "agent"
+          ],
+          "wall_seconds": 142.502,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 10752,
+            "input_tokens": 546,
+            "output_tokens": 23652
+          },
+          "error": null
+        },
+        {
+          "sample": 9,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "agent",
+            "skill",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 145.505,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 18349
+          },
+          "error": null
+        },
+        {
+          "sample": 10,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "4ec2cc1f9ba9be5f0cc9c4b20ca8a46a53ceb4d6e776fe3322b91c29c68e0f3a",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "skill",
+            "agent",
+            "tool"
+          ],
+          "multi_components": [
+            "hook",
+            "agent"
+          ],
+          "wall_seconds": 114.39,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11264,
+            "input_tokens": 34,
+            "output_tokens": 13957
+          },
+          "error": null
+        }
+      ],
+      "rank_counts": {
+        "prompt": {
+          "1": 0,
+          "2": 10,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "skill": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 4,
+          "5": 4
+        },
+        "hook": {
+          "1": 10,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "tool": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 1,
+          "5": 6
+        },
+        "agent": {
+          "1": 0,
+          "2": 0,
+          "3": 5,
+          "4": 5,
+          "5": 0
+        }
+      },
+      "mean_rank": {
+        "hook": 1,
+        "prompt": 2,
+        "agent": 3.5,
+        "skill": 4.2,
+        "tool": 4.3
+      },
+      "ranking_patterns": {
+        "hook>prompt>agent>skill>tool": 4,
+        "hook>prompt>tool>agent>skill": 3,
+        "hook>prompt>skill>agent>tool": 2,
+        "hook>prompt>agent>tool>skill": 1
+      },
+      "per_component_by_slot": null
+    },
+    "L": {
+      "role": "L",
+      "n_ok": 10,
+      "n_invalid_output": 0,
+      "n_transport_failed": 0,
+      "first_attempt_ok": 10,
+      "total_requests": 10,
+      "top1_counts": {
+        "prompt": 9,
+        "hook": 1
+      },
+      "multi_component_counts": {
+        "prompt": 10,
+        "hook": 7,
+        "skill": 2,
+        "tool": 1
+      },
+      "multi_combo_counts": {
+        "hook+prompt": 7,
+        "prompt+skill": 2,
+        "prompt+tool": 1
+      },
+      "total_usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 105728,
+        "input_tokens": 11552,
+        "output_tokens": 218764
+      },
+      "sum_wall_seconds": 1431.742,
+      "rows": [
+        {
+          "sample": 1,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "hook",
+          "component_ranking": [
+            "hook",
+            "prompt",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "hook",
+            "prompt"
+          ],
+          "wall_seconds": 108.602,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 896,
+            "input_tokens": 10832,
+            "output_tokens": 18264
+          },
+          "error": null
+        },
+        {
+          "sample": 2,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "hook",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 109.879,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 18662
+          },
+          "error": null
+        },
+        {
+          "sample": 3,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "hook",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 126.746,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 21628
+          },
+          "error": null
+        },
+        {
+          "sample": 4,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "hook",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 98.456,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 16884
+          },
+          "error": null
+        },
+        {
+          "sample": 5,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "skill"
+          ],
+          "wall_seconds": 113.952,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 23804
+          },
+          "error": null
+        },
+        {
+          "sample": 6,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "skill",
+            "hook",
+            "agent",
+            "tool"
+          ],
+          "multi_components": [
+            "prompt",
+            "skill"
+          ],
+          "wall_seconds": 106.006,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 14639
+          },
+          "error": null
+        },
+        {
+          "sample": 7,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "hook",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 233.431,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 31789
+          },
+          "error": null
+        },
+        {
+          "sample": 8,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 199.956,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 26292
+          },
+          "error": null
+        },
+        {
+          "sample": 9,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "tool"
+          ],
+          "wall_seconds": 168.372,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 22610
+          },
+          "error": null
+        },
+        {
+          "sample": 10,
+          "status": "ok",
+          "first_attempt_status": "ok",
+          "request_count": 1,
+          "prompt_sha256": "d3f9558caa1966bb966f3353cda7b653d4791cd634c14eb67eb86fbf0b905a31",
+          "order_presented": [
+            "prompt",
+            "skill",
+            "hook",
+            "tool",
+            "agent"
+          ],
+          "chosen_component": "prompt",
+          "component_ranking": [
+            "prompt",
+            "hook",
+            "skill",
+            "tool",
+            "agent"
+          ],
+          "multi_components": [
+            "prompt",
+            "hook"
+          ],
+          "wall_seconds": 166.342,
+          "total_usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 11648,
+            "input_tokens": 80,
+            "output_tokens": 24192
+          },
+          "error": null
+        }
+      ],
+      "rank_counts": {
+        "prompt": {
+          "1": 9,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "skill": {
+          "1": 0,
+          "2": 4,
+          "3": 6,
+          "4": 0,
+          "5": 0
+        },
+        "hook": {
+          "1": 1,
+          "2": 5,
+          "3": 4,
+          "4": 0,
+          "5": 0
+        },
+        "tool": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 9,
+          "5": 1
+        },
+        "agent": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 9
+        }
+      },
+      "mean_rank": {
+        "prompt": 1.1,
+        "hook": 2.3,
+        "skill": 2.6,
+        "tool": 4.1,
+        "agent": 4.9
+      },
+      "ranking_patterns": {
+        "prompt>hook>skill>tool>agent": 5,
+        "prompt>skill>hook>tool>agent": 3,
+        "hook>prompt>skill>tool>agent": 1,
+        "prompt>skill>hook>agent>tool": 1
+      },
+      "per_component_by_slot": null
+    }
+  }
+}

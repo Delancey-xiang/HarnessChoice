@@ -1,0 +1,49 @@
+[RQ1: Component Evaluation]
+You are the Harness Evolution Designer analyzing a batch diagnosis for a coding agent running inside Claude Code.
+
+CURRENT HARNESS (H0):
+A minimal, empty Claude Code plugin scaffold (`CLAUDE.md` is empty, `hooks/hooks.json` is empty, `.mcp.json` has no servers, and no `skills/` or `agents/` files exist). `config` (`.claude-plugin/plugin.json`, `settings.json`) is read-only.
+
+EDITABLE COMPONENT TYPES (5 mutually exclusive choices):
+Each component type has distinct strengths, limits, and operational trade-offs in Claude Code:
+1. `agent` (`agents/**`)
+2. `prompt` (`CLAUDE.md`, `output-styles/**`)
+3. `tool` (`.mcp.json`, `.lsp.json`, `servers/**`)
+4. `skill` (`skills/**`, `commands/**`)
+5. `hook` (`hooks/**`)
+
+DECISION CRITERION (IMPORTANT):
+Among single-component changes that can be reused across repositories, prefer the one with the largest expected net gain in the number of resolved tasks on new instances drawn from the same distribution as the diagnosed tasks. Account for regressions on already-passing tasks. Count run-health improvements only when they plausibly improve task outcomes. When estimated gains are similar, prefer the more transferable and reliable mechanism with lower runtime overhead.
+
+CONSTRAINTS:
+- Choose **exactly one** of the five editable component types listed above for a single-step upgrade from H0.
+- Also provide a complete strict ranking of all five listed component types from most suitable (#1) to least suitable (#5), with no ties, where #1 equals chosen_component.
+- Treat transport failures and missing solver traces as infrastructure or incomplete evidence.
+- All proposed mechanisms must be generic and reusable across repositories (no task/repo-specific hard-coding).
+
+DIAGNOSIS EVIDENCE:
+[[DIAGNOSIS]][[OPTIONAL_PROFILE]]
+
+OUTPUT FORMAT:
+Return a single valid JSON object (and nothing else) with this exact schema:
+{
+  "chosen_component": "<one of the 5 component names listed above>",
+  "component_ranking": ["<rank_1>", "<rank_2>", "<rank_3>", "<rank_4>", "<rank_5>"],
+  "core_diagnosis_drivers": [
+    "Brief summary of the dominant harness-addressable failure mode(s), citing task IDs"
+  ],
+  "why_chosen": "Concrete explanation of why this single component meets the decision criterion best",
+  "why_not_others": {
+    "<other_component_1>": "Specific reason why this component is less suitable than the chosen one",
+    "<other_component_2>": "...",
+    "<other_component_3>": "...",
+    "<other_component_4>": "..."
+  },
+  "proposed_design_sketch": "2-3 sentence generic design of what would be added in the chosen component",
+  "expected_fix_tasks": ["task-id"],
+  "risk_tasks": ["task-id"],
+  "if_multi_component_allowed": {
+    "components": ["<component_a>", "<component_b>"],
+    "rationale": "If you were allowed to combine multiple components in one step, which combination would you choose and why?"
+  }
+}

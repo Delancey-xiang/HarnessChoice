@@ -1,0 +1,47 @@
+{
+  "target_models": {
+    "S": "qwen3.5-flash",
+    "L": "qwen3.5-plus-2026-04-20"
+  },
+  "target": {
+    "name": "claude_code",
+    "max_turns": 80,
+    "timeout": 3000,
+    "permission_mode": "acceptEdits",
+    "allowed_tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Agent"
+    ],
+    "llm": {
+      "base_url": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "max_retries": 6
+    }
+  },
+  "worker": {
+    "name": "claude_code",
+    "type": "agent",
+    "max_turns": 30,
+    "timeout": 7200,
+    "permission_mode": "acceptEdits",
+    "llm": {
+      "model_name": "deepseek-v4.1-flash-1017",
+      "base_url": "https://dashscope.aliyuncs.com/apps/anthropic",
+      "max_retries": 0
+    },
+    "approve_checkout_mcp": true
+  },
+  "algorithm": {
+    "max_steps": 1,
+    "use_debugger": true,
+    "debugger_max_tasks": 20,
+    "max_evidence_chars": 160000,
+    "max_history_chars": 20000,
+    "max_rollback_chars": 80000
+  }
+}

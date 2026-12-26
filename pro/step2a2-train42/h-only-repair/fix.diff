@@ -1,0 +1,31 @@
+--- a/hooks/verify_gate.py
++++ b/hooks/verify_gate.py
+@@ -87,7 +87,6 @@
+ # ---------------------------------------------------------------------------
+ 
+ _VERIFY_RE = re.compile(r"""
+-    (?ix)
+     (?:
+         \bgo\s+(?:test|build|vet)\b
+       | \bcargo\s+(?:test|build|check)\b
+@@ -106,10 +105,9 @@
+       | \bruff\s+check\b
+       | \b(?:tox|nox)\b
+     )
+-""", re.I)
++""", re.I | re.X)
+ 
+ _NARROW_RE = re.compile(r"""
+-    (?ix)
+     (?:
+         (?<![A-Za-z0-9_-])(?:\.{0,2}/[\w./-]+)
+       | --testPathPattern
+@@ -122,7 +120,7 @@
+       | --package\b
+       | \b[\w./-]+\.(?:go|py|ts|tsx|js|jsx|mjs|cjs|rs|java|rb|cs|kt|php|exs)\b
+     )
+-""", re.I)
++""", re.I | re.X)
+ 
+ _WHOLE_REPO_RE = re.compile(r"(?:^|\s)(?:\./)?\.\.\.(?:\s|$)|--all\b")
+ 

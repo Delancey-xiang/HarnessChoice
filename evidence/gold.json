@@ -1,0 +1,44 @@
+[
+  {
+    "type": "SWEBenchVerifier",
+    "task_id": "sympy__sympy-22714",
+    "task_checksum": "284aae0530d08abd594a7b47e74a9ad870b0dfb7b91e94db7ec8eed443eb178a",
+    "snapshot_id": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "image_id": "swe-step0:sympy-22714-arm64",
+    "evaluator_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "official_evaluation_performed": true,
+    "resolved": true,
+    "patch_successfully_applied": true,
+    "tests": {
+      "FAIL_TO_PASS": {
+        "passed": 1,
+        "total": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": 11,
+        "total": 11
+      }
+    }
+  },
+  {
+    "type": "SWEBenchVerifier",
+    "task_id": "sympy__sympy-20590",
+    "task_checksum": "d99f1032db59f3b1198efbbf9f1bec59e6322532d03809ab50783d1040f59990",
+    "snapshot_id": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "image_id": "swe-step0:sympy-20590-arm64",
+    "evaluator_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "official_evaluation_performed": true,
+    "resolved": true,
+    "patch_successfully_applied": true,
+    "tests": {
+      "FAIL_TO_PASS": {
+        "passed": 1,
+        "total": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": 21,
+        "total": 21
+      }
+    }
+  }
+]

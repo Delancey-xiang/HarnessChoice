@@ -1,0 +1,10 @@
+H0 behavior summary over 40 runs (20 tasks, two additional runs per task).
+Limits per run were 80 turns and 3000 seconds. Tool counts include the main agent and subagents.
+Bash calls per run                             21.55
+Read, Glob and Grep calls per run              26.70
+Write and Edit calls per run                   11.10
+Runs using the built-in Agent at least once    32.50%
+Tool calls made by subagents                   10.22%
+Tool calls returning an SDK error result        6.82%
+Runs ending at the time limit                  17.50%
+Runs ending at the turn limit                  25.00%

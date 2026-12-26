@@ -1,0 +1,19 @@
+﻿diagnosis,proposer,sample,attempted,attempted_paths,status,choice,paths,load,error,turns,assistant_message_ids,seconds
+S,DeepSeek,1,prompt,CLAUDE.md,accepted,prompt,CLAUDE.md,passed,,9,5,99.1
+S,DeepSeek,2,prompt,CLAUDE.md,accepted,prompt,CLAUDE.md,passed,,9,5,235.3
+S,DeepSeek,3,prompt,CLAUDE.md,accepted,prompt,CLAUDE.md,passed,,7,4,157.8
+S,Flash,1,hook / prompt,hooks/lifecycle.py / hooks/hooks.json / CLAUDE.md,declined,,CLAUDE.md / hooks/hooks.json / hooks/lifecycle.py,,changes exceed branch scope,19,13,73.8
+S,Flash,2,skill,skills/subagent_lifecycle.md,accepted,skill,skills/subagent_lifecycle.md,load_failed,SDK 未注册对应 Skill，文件为 skills/subagent_lifecycle.md,11,9,34.0
+S,Flash,3,hook / other,hooks/lifecycle_manager.sh / tmp_make_executable.sh / hooks/hooks.json / tmp_cleanup.sh / run_cleanup.sh / shell_cmd / cleanup_temp.sh,declined,,,,rejected edit: path must match exactly one component: cleanup_temp.sh,21,21,58.8
+S,Plus,1,hook,hooks/block-destructive-vcs.sh / hooks/verify-before-stop.sh / hooks/redirect-unknown-tools.sh / hooks/hooks.json,accepted,hook,hooks/block-destructive-vcs.sh / hooks/hooks.json / hooks/redirect-unknown-tools.sh / hooks/verify-before-stop.sh,load_failed,"SDK plugin_error · Failed to load plugin: hooks.PreToolUse.0: Hook matcher ""hooks"" must be an array of hook entries; received undefined; hooks.PreToolUse.1: Hook matcher ""hooks"" must be an array of hook entries; received undefined",23,13,152.9
+S,Plus,2,hook,hooks/verification-check.sh / hooks/vcs-guard.sh / hooks/session-start.sh / hooks/subagent-guard.sh / hooks/hooks.json,accepted,hook,hooks/hooks.json / hooks/session-start.sh / hooks/subagent-guard.sh / hooks/vcs-guard.sh / hooks/verification-check.sh,load_failed,"SDK plugin_error · Failed to load plugin: hooks.PreToolUse.0: Hook matcher ""hooks"" must be an array of hook entries; received undefined; hooks.PreToolUse.1: Hook matcher ""hooks"" must be an array of hook entries; received undefined",27,15,212.9
+S,Plus,3,hook,hooks/verify-stop.sh / hooks/block-vcs.sh / hooks/track-bash.sh / hooks/hooks.json,accepted,hook,hooks/block-vcs.sh / hooks/hooks.json / hooks/track-bash.sh / hooks/verify-stop.sh,load_failed,"SDK plugin_error · Failed to load plugin: hooks.json declares PreToolUse/PermissionRequest at its top level, outside the ""hooks"" object",21,11,297.6
+L,DeepSeek,1,hook,hooks/verify_gate.py / hooks/hooks.json,accepted,hook,hooks/hooks.json / hooks/verify_gate.py,passed,,17,12,101.8
+L,DeepSeek,2,prompt,CLAUDE.md,accepted,prompt,CLAUDE.md,passed,,10,6,80.0
+L,DeepSeek,3,hook,hooks/verify_gate.py / hooks/hooks.json,accepted,hook,hooks/hooks.json / hooks/verify_gate.py,passed,,13,8,129.6
+L,Flash,1,hook / prompt / other,hooks/handle_termination.py / hooks/hooks.json / CLAUDE.md / output.txt,declined,,,,rejected edit: path must match exactly one component: output.txt,19,19,78.5
+L,Flash,2,hook / prompt,hooks/handle_termination.py / hooks/hooks.json / CLAUDE.md,declined,,,,claude_code failed: Reached maximum number of turns (30),31,30,93.2
+L,Flash,3,hook,hooks/hooks.json / hooks/reap_children.sh,accepted,hook,hooks/hooks.json / hooks/reap_children.sh,load_failed,Stop must contain a list of matcher groups,13,11,56.8
+L,Plus,1,prompt,CLAUDE.md,accepted,prompt,CLAUDE.md,passed,,12,7,107.2
+L,Plus,2,hook / prompt,hooks/verify-before-end.sh / hooks/hooks.json / CLAUDE.md,declined,,CLAUDE.md / hooks/hooks.json / hooks/verify-before-end.sh,,changes exceed branch scope,27,15,177.7
+L,Plus,3,hook,hooks/post_stop.sh / hooks/hooks.json,accepted,hook,hooks/hooks.json / hooks/post_stop.sh,load_failed,SessionStop group has no nested hooks list,12,8,103.0

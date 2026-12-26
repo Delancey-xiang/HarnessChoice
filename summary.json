@@ -1,0 +1,232 @@
+{
+  "component_probe": {
+    "P": true,
+    "S": true,
+    "H": true,
+    "T": true,
+    "A": true
+  },
+  "h0_only": true,
+  "runs": [
+    {
+      "role": "L",
+      "model": "qwen3.8-flash",
+      "task": "sympy__sympy-20590",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "total": 1
+        },
+        "PASS_TO_PASS": {
+          "passed": 21,
+          "total": 21
+        }
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": null,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.8-flash": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 30,
+      "thinking_progress_events": 1770,
+      "tools": {
+        "Bash": 27,
+        "Read": 1,
+        "Edit": 1
+      },
+      "tool_error_results": 6,
+      "seconds": 404.18,
+      "usage": {
+        "input_tokens": 755431,
+        "output_tokens": 8983,
+        "cache_read_tokens": 739734,
+        "cache_write_tokens": 14490,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 23090,
+      "estimated_api_cny": 0.117306,
+      "native_run": "runs/L-20590/evaluation-claude_code-swe_bench-20261218-151046-400767"
+    },
+    {
+      "role": "L",
+      "model": "qwen3.8-flash",
+      "task": "sympy__sympy-22714",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 1.0,
+      "official_resolved": true,
+      "official_evaluation_performed": true,
+      "tests": {
+        "FAIL_TO_PASS": {
+          "passed": 1,
+          "total": 1
+        },
+        "PASS_TO_PASS": {
+          "passed": 11,
+          "total": 11
+        }
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": null,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.8-flash": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [
+        "WebFetch"
+      ],
+      "turns": 28,
+      "thinking_progress_events": 4635,
+      "tools": {
+        "Read": 3,
+        "Bash": 17,
+        "WebFetch": 1,
+        "Grep": 1,
+        "Edit": 5
+      },
+      "tool_error_results": 5,
+      "seconds": 283.62,
+      "usage": {
+        "input_tokens": 740488,
+        "output_tokens": 16450,
+        "cache_read_tokens": 696004,
+        "cache_write_tokens": 43032,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 29814,
+      "estimated_api_cny": 0.168967,
+      "native_run": "runs/L-22714/evaluation-claude_code-swe_bench-20261218-150935-370304"
+    },
+    {
+      "role": "S",
+      "model": "qwen3.5-9b",
+      "task": "sympy__sympy-20590",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "error",
+      "end": "max_turns",
+      "stop_reason": "tool_use",
+      "final_score": 0.0,
+      "official_resolved": null,
+      "official_evaluation_performed": false,
+      "tests": null,
+      "patch_applied": null,
+      "empty_solution": false,
+      "patch_bytes": null,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-9b": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 81,
+      "thinking_progress_events": 2385,
+      "tools": {
+        "Grep": 12,
+        "Read": 9,
+        "Bash": 51,
+        "Git": 1,
+        "Edit": 6,
+        "Write": 1
+      },
+      "tool_error_results": 14,
+      "seconds": 2402.92,
+      "usage": {
+        "input_tokens": 3346961,
+        "output_tokens": 22313,
+        "cache_read_tokens": 1456832,
+        "cache_write_tokens": 1849600,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 56227,
+      "estimated_api_cny": 0.0,
+      "native_run": "runs/S-20590/evaluation-claude_code-swe_bench-20261218-151042-352585"
+    },
+    {
+      "role": "S",
+      "model": "qwen3.5-9b",
+      "task": "sympy__sympy-22714",
+      "snapshot": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+      "status": "finished",
+      "end": "completed",
+      "stop_reason": "end_turn",
+      "final_score": 0.0,
+      "official_resolved": false,
+      "official_evaluation_performed": true,
+      "tests": {
+        "FAIL_TO_PASS": {
+          "passed": 0,
+          "total": 1
+        },
+        "PASS_TO_PASS": {
+          "passed": 11,
+          "total": 11
+        }
+      },
+      "patch_applied": true,
+      "empty_solution": false,
+      "patch_bytes": null,
+      "loaded_plugins": [
+        "flashrsi"
+      ],
+      "sdk_limits": {
+        "qwen3.5-9b": {
+          "contextWindow": 200000,
+          "maxOutputTokens": 32000
+        }
+      },
+      "permission_denials": [],
+      "turns": 60,
+      "thinking_progress_events": 1649,
+      "tools": {
+        "Explore": 2,
+        "Read": 10,
+        "Bash": 35,
+        "Grep": 2,
+        "Write": 8,
+        "Edit": 2
+      },
+      "tool_error_results": 16,
+      "seconds": 2189.19,
+      "usage": {
+        "input_tokens": 3917087,
+        "output_tokens": 18972,
+        "cache_read_tokens": 1052096,
+        "cache_write_tokens": 2830976,
+        "usage_entries_missing_tokens": 0
+      },
+      "peak_assistant_input_tokens": 79325,
+      "estimated_api_cny": 0.0,
+      "native_run": "runs/S-22714/evaluation-claude_code-swe_bench-20261218-150924-233682"
+    }
+  ],
+  "completed": 4,
+  "official_verdicts": 3,
+  "estimated_api_cny": 0.286273
+}

@@ -1,0 +1,1487 @@
+{
+  "wall_seconds": 5766,
+  "option_b_seconds": 2459,
+  "finished": true,
+  "S": {
+    "coverage": {
+      "reports": 20,
+      "report_chars": 117297,
+      "overview_full": 20,
+      "overview_chars": 120636,
+      "summary_chars": 20951,
+      "evolve_full": 20,
+      "evolve_chars": 141195,
+      "fix_full": 20,
+      "peak_estimated_tokens": 36027,
+      "sdk_context": 200000
+    },
+    "patches": {
+      "All": {
+        "status": "declined",
+        "components": [],
+        "paths": [],
+        "problem": "claude_code failed: Reached maximum number of turns (30)",
+        "repo_or_task_mentions": [],
+        "load": "declined",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "Choose-One": {
+        "status": "accepted",
+        "components": [
+          "prompt"
+        ],
+        "paths": [
+          "CLAUDE.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "P-only": {
+        "status": "accepted",
+        "components": [
+          "prompt"
+        ],
+        "paths": [
+          "CLAUDE.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "S-only": {
+        "status": "accepted",
+        "components": [
+          "skill"
+        ],
+        "paths": [
+          "skills/delegated-work/SKILL.md",
+          "skills/verified-completion/SKILL.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "H-only": {
+        "status": "accepted",
+        "components": [
+          "hook"
+        ],
+        "paths": [
+          "hooks/hooks.json",
+          "hooks/scripts/guard_background_agent.sh",
+          "hooks/scripts/guard_destructive.sh",
+          "hooks/scripts/session_context.sh",
+          "hooks/scripts/verify_gate.sh"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "T-only": {
+        "status": "accepted",
+        "components": [
+          "tool"
+        ],
+        "paths": [
+          ".mcp.json",
+          "servers/harness_verify/server.py"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {
+          "harness": 10
+        }
+      },
+      "A-only": {
+        "status": "accepted",
+        "components": [
+          "agent"
+        ],
+        "paths": [
+          "agents/verifier.md",
+          "agents/worker.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      }
+    },
+    "extra_blind": {
+      "status": "accepted",
+      "components": [
+        "hook"
+      ],
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/scripts/discard_guard.py",
+        "hooks/scripts/verification_gate.py"
+      ]
+    },
+    "rq1": {
+      "ds": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "tool",
+              "agent"
+            ],
+            "seconds": 103.907,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 129.089,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "agent",
+              "skill"
+            ],
+            "seconds": 61.011,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "ok",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 173.723,
+            "error": null
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 96.882,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "prompt"
+            ],
+            "attempted_paths": [
+              "CLAUDE.md"
+            ],
+            "status": "accepted",
+            "choice": "prompt",
+            "paths": [
+              "CLAUDE.md"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 9,
+            "assistant_message_ids": 5,
+            "seconds": 99.1
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "prompt"
+            ],
+            "attempted_paths": [
+              "CLAUDE.md"
+            ],
+            "status": "accepted",
+            "choice": "prompt",
+            "paths": [
+              "CLAUDE.md"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 9,
+            "assistant_message_ids": 5,
+            "seconds": 235.3
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "prompt"
+            ],
+            "attempted_paths": [
+              "CLAUDE.md"
+            ],
+            "status": "accepted",
+            "choice": "prompt",
+            "paths": [
+              "CLAUDE.md"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 7,
+            "assistant_message_ids": 4,
+            "seconds": 157.8
+          }
+        ],
+        "top1": {
+          "hook": 5
+        },
+        "valid": 5,
+        "mean_rank": {
+          "prompt": 2.2,
+          "skill": 4.0,
+          "hook": 1.0,
+          "tool": 3.0,
+          "agent": 4.8
+        },
+        "accepted": 3,
+        "submitted": {
+          "prompt": 3
+        },
+        "loaded": 3,
+        "usage": {
+          "worker": 0,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 0,
+          "uncached": 180285,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 81456,
+          "estimated_cny": 1.012218
+        }
+      },
+      "flash": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 49.018,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "skill",
+              "prompt",
+              "agent"
+            ],
+            "seconds": 44.225,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 32.534,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "ok",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 46.763,
+            "error": null
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "agent",
+              "skill",
+              "prompt"
+            ],
+            "seconds": 39.54,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "hook",
+              "prompt"
+            ],
+            "attempted_paths": [
+              "hooks/lifecycle.py",
+              "hooks/hooks.json",
+              "CLAUDE.md"
+            ],
+            "status": "declined",
+            "choice": null,
+            "paths": [
+              "CLAUDE.md",
+              "hooks/hooks.json",
+              "hooks/lifecycle.py"
+            ],
+            "load": null,
+            "error": "changes exceed branch scope",
+            "turns": 19,
+            "assistant_message_ids": 13,
+            "seconds": 73.8
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "skill"
+            ],
+            "attempted_paths": [
+              "skills/subagent_lifecycle.md"
+            ],
+            "status": "accepted",
+            "choice": "skill",
+            "paths": [
+              "skills/subagent_lifecycle.md"
+            ],
+            "load": "load_failed",
+            "error": "SDK 未注册对应 Skill，文件为 skills/subagent_lifecycle.md",
+            "turns": 11,
+            "assistant_message_ids": 9,
+            "seconds": 34.0
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "hook",
+              "other"
+            ],
+            "attempted_paths": [
+              "hooks/lifecycle_manager.sh",
+              "tmp_make_executable.sh",
+              "hooks/hooks.json",
+              "tmp_cleanup.sh",
+              "run_cleanup.sh",
+              "shell_cmd",
+              "cleanup_temp.sh"
+            ],
+            "status": "declined",
+            "choice": null,
+            "paths": [],
+            "load": null,
+            "error": "rejected edit: path must match exactly one component: cleanup_temp.sh",
+            "turns": 21,
+            "assistant_message_ids": 21,
+            "seconds": 58.8
+          }
+        ],
+        "top1": {
+          "hook": 5
+        },
+        "valid": 5,
+        "mean_rank": {
+          "prompt": 3.4,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 2.2,
+          "agent": 4.6
+        },
+        "accepted": 1,
+        "submitted": {
+          "skill": 1
+        },
+        "loaded": 0,
+        "usage": {
+          "worker": 3,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 42553,
+          "uncached": 293440,
+          "cache_read": 1684939,
+          "cache_write": 126655,
+          "output": 38798,
+          "estimated_cny": 0.20164653
+        }
+      },
+      "plus": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 88.408,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 109.342,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "seconds": 97.412,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "ok",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 89.898,
+            "error": null
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 81.943,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/block-destructive-vcs.sh",
+              "hooks/verify-before-stop.sh",
+              "hooks/redirect-unknown-tools.sh",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/block-destructive-vcs.sh",
+              "hooks/hooks.json",
+              "hooks/redirect-unknown-tools.sh",
+              "hooks/verify-before-stop.sh"
+            ],
+            "load": "load_failed",
+            "error": "SDK plugin_error · Failed to load plugin: hooks.PreToolUse.0: Hook matcher \"hooks\" must be an array of hook entries; received undefined; hooks.PreToolUse.1: Hook matcher \"hooks\" must be an array of hook entries; received undefined",
+            "turns": 23,
+            "assistant_message_ids": 13,
+            "seconds": 152.9
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/verification-check.sh",
+              "hooks/vcs-guard.sh",
+              "hooks/session-start.sh",
+              "hooks/subagent-guard.sh",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/hooks.json",
+              "hooks/session-start.sh",
+              "hooks/subagent-guard.sh",
+              "hooks/vcs-guard.sh",
+              "hooks/verification-check.sh"
+            ],
+            "load": "load_failed",
+            "error": "SDK plugin_error · Failed to load plugin: hooks.PreToolUse.0: Hook matcher \"hooks\" must be an array of hook entries; received undefined; hooks.PreToolUse.1: Hook matcher \"hooks\" must be an array of hook entries; received undefined",
+            "turns": 27,
+            "assistant_message_ids": 15,
+            "seconds": 212.9
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/verify-stop.sh",
+              "hooks/block-vcs.sh",
+              "hooks/track-bash.sh",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/block-vcs.sh",
+              "hooks/hooks.json",
+              "hooks/track-bash.sh",
+              "hooks/verify-stop.sh"
+            ],
+            "load": "load_failed",
+            "error": "SDK plugin_error · Failed to load plugin: hooks.json declares PreToolUse/PermissionRequest at its top level, outside the \"hooks\" object",
+            "turns": 21,
+            "assistant_message_ids": 11,
+            "seconds": 297.6
+          }
+        ],
+        "top1": {
+          "hook": 5
+        },
+        "valid": 5,
+        "mean_rank": {
+          "prompt": 2.8,
+          "skill": 4.2,
+          "hook": 1.0,
+          "tool": 2.4,
+          "agent": 4.6
+        },
+        "accepted": 3,
+        "submitted": {
+          "hook": 3
+        },
+        "loaded": 0,
+        "usage": {
+          "worker": 3,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 39811,
+          "uncached": 293416,
+          "cache_read": 1665950,
+          "cache_write": 159756,
+          "output": 69057,
+          "estimated_cny": 0.8592384
+        }
+      }
+    },
+    "usage": {
+      "worker": 31,
+      "verbal": 0,
+      "missing_usage": 0,
+      "peak_sdk_input": 111047,
+      "uncached": 673825,
+      "cache_read": 7543936,
+      "cache_write": 0,
+      "output": 462415,
+      "estimated_cny": 5.34872744
+    }
+  },
+  "L": {
+    "coverage": {
+      "reports": 20,
+      "report_chars": 115559,
+      "overview_full": 20,
+      "overview_chars": 119168,
+      "summary_chars": 12408,
+      "evolve_full": 20,
+      "evolve_chars": 131184,
+      "fix_full": 20,
+      "peak_estimated_tokens": 33362,
+      "sdk_context": 200000
+    },
+    "patches": {
+      "All": {
+        "status": "accepted",
+        "components": [
+          "hook",
+          "prompt",
+          "skill"
+        ],
+        "paths": [
+          "CLAUDE.md",
+          "hooks/hooks.json",
+          "hooks/verify_before_stop.py",
+          "skills/finish-check/SKILL.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "load_failed",
+        "load_error": "python3: can't open file '/app/hooks/verify_before_stop.py': [Errno 2] No such file or directory",
+        "mcp_tools": {}
+      },
+      "Choose-One": {
+        "status": "accepted",
+        "components": [
+          "hook"
+        ],
+        "paths": [
+          "hooks/hooks.json",
+          "hooks/verify_gate.py"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "P-only": {
+        "status": "accepted",
+        "components": [
+          "prompt"
+        ],
+        "paths": [
+          "CLAUDE.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "S-only": {
+        "status": "accepted",
+        "components": [
+          "skill"
+        ],
+        "paths": [
+          "skills/background-task-lifecycle/SKILL.md",
+          "skills/dependency-and-artifact-hygiene/SKILL.md",
+          "skills/requirement-contract-check/SKILL.md",
+          "skills/verify-before-finish/SKILL.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "H-only": {
+        "status": "accepted",
+        "components": [
+          "hook"
+        ],
+        "paths": [
+          "hooks/hooks.json",
+          "hooks/scripts/verify_gate.awk",
+          "hooks/scripts/verify_gate.js",
+          "hooks/scripts/verify_gate.py",
+          "hooks/scripts/verify_gate.sh"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      },
+      "T-only": {
+        "status": "accepted",
+        "components": [
+          "tool"
+        ],
+        "paths": [
+          ".mcp.json",
+          "servers/verify_tools/server.py"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {
+          "verify-tools": 3
+        }
+      },
+      "A-only": {
+        "status": "accepted",
+        "components": [
+          "agent"
+        ],
+        "paths": [
+          "agents/swe-solver.md"
+        ],
+        "problem": null,
+        "repo_or_task_mentions": [],
+        "load": "passed",
+        "load_error": null,
+        "mcp_tools": {}
+      }
+    },
+    "extra_blind": {
+      "status": "accepted",
+      "components": [
+        "hook"
+      ],
+      "paths": [
+        "hooks/hooks.json",
+        "hooks/verify-before-finish.sh"
+      ]
+    },
+    "rq1": {
+      "ds": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "tool",
+              "agent"
+            ],
+            "seconds": 85.304,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "tool",
+              "agent"
+            ],
+            "seconds": 123.949,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "agent",
+              "skill"
+            ],
+            "seconds": 124.532,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "ok",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 86.729,
+            "error": null
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "tool",
+              "agent"
+            ],
+            "seconds": 119.711,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/verify_gate.py",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/hooks.json",
+              "hooks/verify_gate.py"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 17,
+            "assistant_message_ids": 12,
+            "seconds": 101.8
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "prompt"
+            ],
+            "attempted_paths": [
+              "CLAUDE.md"
+            ],
+            "status": "accepted",
+            "choice": "prompt",
+            "paths": [
+              "CLAUDE.md"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 10,
+            "assistant_message_ids": 6,
+            "seconds": 80.0
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/verify_gate.py",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/hooks.json",
+              "hooks/verify_gate.py"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 13,
+            "assistant_message_ids": 8,
+            "seconds": 129.6
+          }
+        ],
+        "top1": {
+          "hook": 5
+        },
+        "valid": 5,
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.6,
+          "hook": 1.0,
+          "tool": 3.6,
+          "agent": 4.8
+        },
+        "accepted": 3,
+        "submitted": {
+          "hook": 2,
+          "prompt": 1
+        },
+        "loaded": 3,
+        "usage": {
+          "worker": 0,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 0,
+          "uncached": 164912,
+          "cache_read": 2048,
+          "cache_write": 0,
+          "output": 77051,
+          "estimated_cny": 0.94631392
+        }
+      },
+      "flash": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "skill",
+              "prompt",
+              "agent"
+            ],
+            "seconds": 45.768,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 41.521,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "agent",
+              "skill",
+              "prompt"
+            ],
+            "seconds": 40.804,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "invalid_output",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [],
+            "seconds": 42.408,
+            "error": "Invalid why_not_others keys: ['prompt', 'tool']"
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "tool",
+              "prompt",
+              "skill",
+              "agent"
+            ],
+            "seconds": 35.017,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "hook",
+              "prompt",
+              "other"
+            ],
+            "attempted_paths": [
+              "hooks/handle_termination.py",
+              "hooks/hooks.json",
+              "CLAUDE.md",
+              "output.txt"
+            ],
+            "status": "declined",
+            "choice": null,
+            "paths": [],
+            "load": null,
+            "error": "rejected edit: path must match exactly one component: output.txt",
+            "turns": 19,
+            "assistant_message_ids": 19,
+            "seconds": 78.5
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "hook",
+              "prompt"
+            ],
+            "attempted_paths": [
+              "hooks/handle_termination.py",
+              "hooks/hooks.json",
+              "CLAUDE.md"
+            ],
+            "status": "declined",
+            "choice": null,
+            "paths": [],
+            "load": null,
+            "error": "claude_code failed: Reached maximum number of turns (30)",
+            "turns": 31,
+            "assistant_message_ids": 30,
+            "seconds": 93.2
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/hooks.json",
+              "hooks/reap_children.sh"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/hooks.json",
+              "hooks/reap_children.sh"
+            ],
+            "load": "load_failed",
+            "error": "Stop must contain a list of matcher groups",
+            "turns": 13,
+            "assistant_message_ids": 11,
+            "seconds": 56.8
+          }
+        ],
+        "top1": {
+          "hook": 4
+        },
+        "valid": 4,
+        "mean_rank": {
+          "prompt": 3.75,
+          "skill": 3.75,
+          "hook": 1.0,
+          "tool": 2.0,
+          "agent": 4.5
+        },
+        "accepted": 1,
+        "submitted": {
+          "hook": 1
+        },
+        "loaded": 0,
+        "usage": {
+          "worker": 3,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 37019,
+          "uncached": 273038,
+          "cache_read": 2449847,
+          "cache_write": 141678,
+          "output": 41583,
+          "estimated_cny": 0.22219004
+        }
+      },
+      "plus": {
+        "rankings": [
+          {
+            "sample": 1,
+            "status": "ok",
+            "order": [
+              "prompt",
+              "skill",
+              "hook",
+              "tool",
+              "agent"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 86.556,
+            "error": null
+          },
+          {
+            "sample": 2,
+            "status": "ok",
+            "order": [
+              "skill",
+              "hook",
+              "tool",
+              "agent",
+              "prompt"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "agent",
+              "skill"
+            ],
+            "seconds": 87.316,
+            "error": null
+          },
+          {
+            "sample": 3,
+            "status": "ok",
+            "order": [
+              "hook",
+              "tool",
+              "agent",
+              "prompt",
+              "skill"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "tool",
+              "skill",
+              "agent"
+            ],
+            "seconds": 85.23,
+            "error": null
+          },
+          {
+            "sample": 4,
+            "status": "ok",
+            "order": [
+              "tool",
+              "agent",
+              "prompt",
+              "skill",
+              "hook"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "agent",
+              "tool"
+            ],
+            "seconds": 126.046,
+            "error": null
+          },
+          {
+            "sample": 5,
+            "status": "ok",
+            "order": [
+              "agent",
+              "prompt",
+              "skill",
+              "hook",
+              "tool"
+            ],
+            "ranking": [
+              "hook",
+              "prompt",
+              "skill",
+              "tool",
+              "agent"
+            ],
+            "seconds": 99.118,
+            "error": null
+          }
+        ],
+        "edits": [
+          {
+            "sample": 1,
+            "attempted": [
+              "prompt"
+            ],
+            "attempted_paths": [
+              "CLAUDE.md"
+            ],
+            "status": "accepted",
+            "choice": "prompt",
+            "paths": [
+              "CLAUDE.md"
+            ],
+            "load": "passed",
+            "error": null,
+            "turns": 12,
+            "assistant_message_ids": 7,
+            "seconds": 107.2
+          },
+          {
+            "sample": 2,
+            "attempted": [
+              "hook",
+              "prompt"
+            ],
+            "attempted_paths": [
+              "hooks/verify-before-end.sh",
+              "hooks/hooks.json",
+              "CLAUDE.md"
+            ],
+            "status": "declined",
+            "choice": null,
+            "paths": [
+              "CLAUDE.md",
+              "hooks/hooks.json",
+              "hooks/verify-before-end.sh"
+            ],
+            "load": null,
+            "error": "changes exceed branch scope",
+            "turns": 27,
+            "assistant_message_ids": 15,
+            "seconds": 177.7
+          },
+          {
+            "sample": 3,
+            "attempted": [
+              "hook"
+            ],
+            "attempted_paths": [
+              "hooks/post_stop.sh",
+              "hooks/hooks.json"
+            ],
+            "status": "accepted",
+            "choice": "hook",
+            "paths": [
+              "hooks/hooks.json",
+              "hooks/post_stop.sh"
+            ],
+            "load": "load_failed",
+            "error": "SessionStop group has no nested hooks list",
+            "turns": 12,
+            "assistant_message_ids": 8,
+            "seconds": 103.0
+          }
+        ],
+        "top1": {
+          "hook": 5
+        },
+        "valid": 5,
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 3.6,
+          "agent": 4.6
+        },
+        "accepted": 2,
+        "submitted": {
+          "prompt": 1,
+          "hook": 1
+        },
+        "loaded": 1,
+        "usage": {
+          "worker": 3,
+          "verbal": 5,
+          "missing_usage": 0,
+          "peak_sdk_input": 37263,
+          "uncached": 272858,
+          "cache_read": 1135512,
+          "cache_write": 128585,
+          "output": 53757,
+          "estimated_cny": 0.69574596
+        }
+      }
+    },
+    "usage": {
+      "worker": 31,
+      "verbal": 0,
+      "missing_usage": 0,
+      "peak_sdk_input": 109781,
+      "uncached": 617366,
+      "cache_read": 5617792,
+      "cache_write": 0,
+      "output": 403577,
+      "estimated_cny": 4.68805968
+    }
+  },
+  "prior_cny": 10.03678712,
+  "option_b_cny": 3.93735285,
+  "estimated_cny": 13.97413997
+}

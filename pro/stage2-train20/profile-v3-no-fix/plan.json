@@ -1,0 +1,68 @@
+{
+  "condition": "drop_ranked_and_per_task_fixes_plus_orphan_references",
+  "parent_plan_sha256": "d8382d995690631854b1126ec5c63310042774cfea67a805972552345ff15207",
+  "diagnoses": {
+    "S": {
+      "masked_source_sha256": "696d5238766b7de2d325aecc9a1855e61e3a314be1704707b528697b696098f1",
+      "input_chars": 141195,
+      "sections_only_chars": 110268,
+      "cleaned_chars": 109886,
+      "cleaned_sha256": "2e4f816f9e0d2d238707cd5d63c06e5bcf984af3a471bdc0f9bb7372ef646e34",
+      "tasks": 20,
+      "task_fixes": 20,
+      "ranked_blocks": 1,
+      "orphan_references": 5
+    },
+    "L": {
+      "masked_source_sha256": "35707fbc815e933b5929f233916bebf23a106130c9f50ff5635193991933b66f",
+      "input_chars": 131172,
+      "sections_only_chars": 105810,
+      "cleaned_chars": 105511,
+      "cleaned_sha256": "d23f5abcc9833807c28ba5bc72fa21306254f8b69997da6a3a2a88bc16cc4046",
+      "tasks": 20,
+      "task_fixes": 20,
+      "ranked_blocks": 1,
+      "orphan_references": 3
+    }
+  },
+  "bodies": {
+    "R01": "54ed58054984746630c8a4f0d17fbfdd71f981bb5579d6ae68209c5e0a13e104",
+    "R02": "5fb45c9000ed366f01a42604fec71530f8bb9395fda7ea7d9887c736970b8a3e",
+    "R03": "c87d1a7c91c5ab8b2839afab9ee9477aa72e908d70b91727e5998fe1b75dd381",
+    "R04": "819526162405658d97c7083475d98372e7d492406cd15e4cb6841bde52b83569",
+    "R05": "05d19347d1bca9308068a762018fbef361138fe3e5158658be35bf8b5294d983",
+    "R06": "1237bb7cc9f566288aff01215951501de7c36a997f0de3f8c1d3177656939a98",
+    "R07": "d495173401da20aee5bd5710d850d6ef326cdc4c385a3920e8683d2c49686c9e",
+    "R08": "0281cb86c3edc10645526c8f03c775a72e01fa8d95c7adf92b22e3673096bd4f",
+    "R09": "c6cead58e5edf556ca579785c3ca7eb50177b6ce2db060f29ff930d46e9365b3",
+    "R10": "5c8fbbeb20d106b83570337f428a321e9b8feb7c1f3b36536ac5b84f250d21de",
+    "R11": "293ca2ca3dde62e645ed3a808b9d9e1f00c5223ba0659cff1f36869a00ab7d44",
+    "R12": "dd3e82e3676e35797d668a0172ac785637708576370c48cd6ff5bd3718085db7",
+    "R13": "7492f9615b9312e645d2452298829daf3e10b1f0c81277262e203a45719c137f",
+    "R14": "8acca4fef62880a78c335fed1a1088438fc2eff7c499a149ae88a5e64bd28a2d",
+    "R15": "2bf005042858ba839f3ab939805651911a300fb18d00d1864d4fd5902a71d8ec",
+    "R16": "5f1ccd8e875fcbbaf1c8bcf6889b718ea44d4aefd6d40dd3ed84936d95d6a96a",
+    "R17": "577c5ad92635705e5874869ed36117317874c30165de998fe6a93640e2bfbb82",
+    "R18": "76885d6cd2e4abd6bef33e9fc10492ad542940108d2a17d8864455be27b2d6cd",
+    "R19": "b4967a995d9241e6121bd46a8fbf9a43a13aedb55732dfd2a55a2a71ea40a7f7",
+    "R20": "b09a4d0c04332a5bc7317aa3cee154b5dceba4236283d44c7d75875d075525bc",
+    "R21": "e30483a6a40df7dc410e877881b8b1cbc21b0702600be60d5e3687420963ae68",
+    "R22": "ed41553d3be90a8d2f722a57d9390f3840279f8ef6d2d38b6f2464230152d412",
+    "R23": "060489aae91266ba7b2f709afc86c15924278718e3727b03c18cf6b002c0fbaf",
+    "R24": "92a3364ed6feb9298b3cde792612fc40d04900ce2091b39b9d804b3cf02f9699",
+    "R25": "c32968a80b4f36f194f1cb4fb124114cb9bb2ce1ae7a0cd8b1ee1412cd91d402",
+    "R26": "935fbb8c2535a58d12bd8eee928ee1fbc4cbbe2323536030ca62dc0c5452d109",
+    "R27": "b86875634cf705d6c350164c06f137e1e65ab1cd5af483f598a6eaa8aae99f68",
+    "R28": "516aa0f7c1d6bc9ae7b0cd5d0ba08afeb1ea2ae407fb4620d588ae8efc2ccfd0",
+    "R29": "78f0dafe7a655d8416bbb95849b3094a448ec708ea081272ba23fbc06d9f005d",
+    "R30": "e1ae8474343d11d08d5772f2e2f6c7351fced9417dbe615c3e12abe8ca6f4075"
+  },
+  "workers": {
+    "ds": "deepseek-v4.1-flash-1017",
+    "plus": "qwen3.5-plus-2026-04-20"
+  },
+  "endpoint": "https://dashscope.aliyuncs.com/apps/anthropic/v1/messages",
+  "output_cap": 32000,
+  "timeout": 300,
+  "retries": 0
+}

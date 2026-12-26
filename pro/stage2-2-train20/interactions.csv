@@ -1,0 +1,9 @@
+model,component,score_n,interaction_pp,usage_n,adoption_change_pp
+flash,T-S,0,,0,
+flash,T-L,0,,1,0
+flash,S-only,0,,0,
+flash,A-only,0,,0,
+plus,T-S,0,,0,
+plus,T-L,0,,0,
+plus,S-only,0,,0,
+plus,A-only,0,,0,

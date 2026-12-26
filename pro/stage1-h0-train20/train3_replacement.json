@@ -1,0 +1,10 @@
+{
+  "index": 10,
+  "split": "train3",
+  "old_task": "instance_NodeBB__NodeBB-04998908ba6721d64eba79ae3b65a351dcfbc5b5-vnan",
+  "new_task": "instance_NodeBB__NodeBB-3c85b944e30a0ba8b3ec9e1f441c74f383625a15-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed",
+  "reason": "Pre-baked untracked appendonlydir/ in pristine GHCR image causes git apply/patch apply_rc=1 on passing 291/291 runs, triggering FlashRSI strict reward validation error.",
+  "clean_git_status_verified": true,
+  "selection_rule": "first CLEAN unassigned non-Hard-51 NodeBB task in seed=42 order",
+  "archive_dir": "archive-nodebb-dirty-10"
+}

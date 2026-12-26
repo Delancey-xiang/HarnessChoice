@@ -1,0 +1,615 @@
+{
+  "wall_seconds": 1149,
+  "overall": {
+    "detailed": {
+      "valid": 30,
+      "top1": {
+        "hook": 23,
+        "prompt": 6,
+        "skill": 1
+      },
+      "second": {
+        "tool": 7,
+        "prompt": 17,
+        "skill": 3,
+        "hook": 3
+      },
+      "mean_rank": {
+        "prompt": 2.167,
+        "skill": 3.633,
+        "hook": 1.467,
+        "tool": 3.3,
+        "agent": 4.433
+      }
+    },
+    "paths": {
+      "valid": 30,
+      "top1": {
+        "hook": 26,
+        "tool": 1,
+        "skill": 1,
+        "prompt": 2
+      },
+      "second": {
+        "prompt": 21,
+        "skill": 3,
+        "tool": 2,
+        "hook": 3,
+        "agent": 1
+      },
+      "mean_rank": {
+        "prompt": 2.367,
+        "skill": 3.033,
+        "hook": 1.167,
+        "tool": 3.933,
+        "agent": 4.5
+      }
+    },
+    "paired": 30,
+    "paired_detailed": {
+      "valid": 30,
+      "top1": {
+        "hook": 23,
+        "prompt": 6,
+        "skill": 1
+      },
+      "second": {
+        "tool": 7,
+        "prompt": 17,
+        "skill": 3,
+        "hook": 3
+      },
+      "mean_rank": {
+        "prompt": 2.167,
+        "skill": 3.633,
+        "hook": 1.467,
+        "tool": 3.3,
+        "agent": 4.433
+      }
+    },
+    "paired_paths": {
+      "valid": 30,
+      "top1": {
+        "hook": 26,
+        "tool": 1,
+        "skill": 1,
+        "prompt": 2
+      },
+      "second": {
+        "prompt": 21,
+        "skill": 3,
+        "tool": 2,
+        "hook": 3,
+        "agent": 1
+      },
+      "mean_rank": {
+        "prompt": 2.367,
+        "skill": 3.033,
+        "hook": 1.167,
+        "tool": 3.933,
+        "agent": 4.5
+      }
+    },
+    "same_top1": 23,
+    "same_ranking": 3
+  },
+  "groups": {
+    "S DeepSeek": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "tool": 1,
+          "prompt": 4
+        },
+        "mean_rank": {
+          "prompt": 2.2,
+          "skill": 4.6,
+          "hook": 1.0,
+          "tool": 3.6,
+          "agent": 3.6
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 4,
+          "skill": 1
+        },
+        "mean_rank": {
+          "prompt": 2.4,
+          "skill": 2.8,
+          "hook": 1.0,
+          "tool": 5.0,
+          "agent": 3.8
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "tool": 1,
+          "prompt": 4
+        },
+        "mean_rank": {
+          "prompt": 2.2,
+          "skill": 4.6,
+          "hook": 1.0,
+          "tool": 3.6,
+          "agent": 3.6
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 4,
+          "skill": 1
+        },
+        "mean_rank": {
+          "prompt": 2.4,
+          "skill": 2.8,
+          "hook": 1.0,
+          "tool": 5.0,
+          "agent": 3.8
+        }
+      },
+      "same_top1": 5,
+      "same_ranking": 0,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 54040,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 69352,
+        "estimated_cny": 0.331448
+      }
+    },
+    "S Flash": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "tool": 5
+        },
+        "mean_rank": {
+          "prompt": 3.4,
+          "skill": 4.4,
+          "hook": 1.0,
+          "tool": 2.0,
+          "agent": 4.2
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 4,
+          "tool": 1
+        },
+        "second": {
+          "skill": 1,
+          "prompt": 2,
+          "tool": 1,
+          "hook": 1
+        },
+        "mean_rank": {
+          "prompt": 3.2,
+          "skill": 2.8,
+          "hook": 1.2,
+          "tool": 3.0,
+          "agent": 4.8
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "tool": 5
+        },
+        "mean_rank": {
+          "prompt": 3.4,
+          "skill": 4.4,
+          "hook": 1.0,
+          "tool": 2.0,
+          "agent": 4.2
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 4,
+          "tool": 1
+        },
+        "second": {
+          "skill": 1,
+          "prompt": 2,
+          "tool": 1,
+          "hook": 1
+        },
+        "mean_rank": {
+          "prompt": 3.2,
+          "skill": 2.8,
+          "hook": 1.2,
+          "tool": 3.0,
+          "agent": 4.8
+        }
+      },
+      "same_top1": 4,
+      "same_ranking": 0,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 53765,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 25565,
+        "estimated_cny": 0.061883
+      }
+    },
+    "S Plus": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 5
+        },
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 3.8,
+          "agent": 4.4
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "skill": 1,
+          "hook": 4
+        },
+        "second": {
+          "prompt": 4,
+          "skill": 1
+        },
+        "mean_rank": {
+          "prompt": 2.4,
+          "skill": 2.4,
+          "hook": 1.4,
+          "tool": 3.8,
+          "agent": 5.0
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 5
+        },
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 3.8,
+          "agent": 4.4
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "skill": 1,
+          "hook": 4
+        },
+        "second": {
+          "prompt": 4,
+          "skill": 1
+        },
+        "mean_rank": {
+          "prompt": 2.4,
+          "skill": 2.4,
+          "hook": 1.4,
+          "tool": 3.8,
+          "agent": 5.0
+        }
+      },
+      "same_top1": 4,
+      "same_ranking": 0,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 53765,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 24980,
+        "estimated_cny": 0.162916
+      }
+    },
+    "L DeepSeek": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "prompt": 3,
+          "skill": 1,
+          "hook": 1
+        },
+        "second": {
+          "skill": 3,
+          "prompt": 2
+        },
+        "mean_rank": {
+          "prompt": 1.4,
+          "skill": 2.0,
+          "hook": 3.2,
+          "tool": 3.6,
+          "agent": 4.8
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 5
+        },
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.0,
+          "hook": 1.0,
+          "tool": 4.2,
+          "agent": 4.8
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "prompt": 3,
+          "skill": 1,
+          "hook": 1
+        },
+        "second": {
+          "skill": 3,
+          "prompt": 2
+        },
+        "mean_rank": {
+          "prompt": 1.4,
+          "skill": 2.0,
+          "hook": 3.2,
+          "tool": 3.6,
+          "agent": 4.8
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 5
+        },
+        "mean_rank": {
+          "prompt": 2.0,
+          "skill": 3.0,
+          "hook": 1.0,
+          "tool": 4.2,
+          "agent": 4.8
+        }
+      },
+      "same_top1": 1,
+      "same_ranking": 0,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 56190,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 91678,
+        "estimated_cny": 0.422902
+      }
+    },
+    "L Flash": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 4,
+          "tool": 1
+        },
+        "mean_rank": {
+          "prompt": 2.6,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 3.0,
+          "agent": 4.6
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "agent": 1,
+          "tool": 1,
+          "prompt": 3
+        },
+        "mean_rank": {
+          "prompt": 2.6,
+          "skill": 3.6,
+          "hook": 1.0,
+          "tool": 4.0,
+          "agent": 3.8
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "prompt": 4,
+          "tool": 1
+        },
+        "mean_rank": {
+          "prompt": 2.6,
+          "skill": 3.8,
+          "hook": 1.0,
+          "tool": 3.0,
+          "agent": 4.6
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "hook": 5
+        },
+        "second": {
+          "agent": 1,
+          "tool": 1,
+          "prompt": 3
+        },
+        "mean_rank": {
+          "prompt": 2.6,
+          "skill": 3.6,
+          "hook": 1.0,
+          "tool": 4.0,
+          "agent": 3.8
+        }
+      },
+      "same_top1": 5,
+      "same_ranking": 1,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 55840,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 32375,
+        "estimated_cny": 0.075918
+      }
+    },
+    "L Plus": {
+      "detailed": {
+        "valid": 5,
+        "top1": {
+          "prompt": 3,
+          "hook": 2
+        },
+        "second": {
+          "hook": 3,
+          "prompt": 2
+        },
+        "mean_rank": {
+          "prompt": 1.4,
+          "skill": 3.2,
+          "hook": 1.6,
+          "tool": 3.8,
+          "agent": 5.0
+        }
+      },
+      "paths": {
+        "valid": 5,
+        "top1": {
+          "prompt": 2,
+          "hook": 3
+        },
+        "second": {
+          "hook": 2,
+          "prompt": 3
+        },
+        "mean_rank": {
+          "prompt": 1.6,
+          "skill": 3.6,
+          "hook": 1.4,
+          "tool": 3.6,
+          "agent": 4.8
+        }
+      },
+      "paired": 5,
+      "paired_detailed": {
+        "valid": 5,
+        "top1": {
+          "prompt": 3,
+          "hook": 2
+        },
+        "second": {
+          "hook": 3,
+          "prompt": 2
+        },
+        "mean_rank": {
+          "prompt": 1.4,
+          "skill": 3.2,
+          "hook": 1.6,
+          "tool": 3.8,
+          "agent": 5.0
+        }
+      },
+      "paired_paths": {
+        "valid": 5,
+        "top1": {
+          "prompt": 2,
+          "hook": 3
+        },
+        "second": {
+          "hook": 2,
+          "prompt": 3
+        },
+        "mean_rank": {
+          "prompt": 1.6,
+          "skill": 3.6,
+          "hook": 1.4,
+          "tool": 3.6,
+          "agent": 4.8
+        }
+      },
+      "same_top1": 4,
+      "same_ranking": 2,
+      "usage": {
+        "worker": 0,
+        "verbal": 5,
+        "missing_usage": 0,
+        "peak_sdk_input": 0,
+        "uncached": 55840,
+        "cache_read": 0,
+        "cache_write": 0,
+        "output": 24032,
+        "estimated_cny": 0.1600256
+      }
+    }
+  },
+  "estimated_cny": 1.215093
+}

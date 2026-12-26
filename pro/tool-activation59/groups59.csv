@@ -1,0 +1,9 @@
+﻿model,branch,n,new,resolved,final,delta_pp,delta_r23_pp,attempted_tasks,successful_tasks,verify_attempts_tasks,verify_returns_tasks,verify_executed_tasks,verify_pass_tasks,verify_fail_tasks,verify_incomplete_tasks,verify_after_first_tasks,verify_after_last_tasks,verify_calls,turns,timeouts,max_turns,minutes,new_cny,unpriced
+flash,T,8,5,2,2.0,-12.5,-12.5,2,2,1,1,1,1,1,0,1,1,5,54.62,1,3,16.83,0.653078,0
+flash,T+P,8,8,3,3.0,0.0,0.0,5,5,5,5,5,5,1,0,5,4,11,53.38,1,2,18.17,0.916725,0
+flash,P,8,8,5,5.0,25.0,25.0,0,0,0,0,0,0,0,0,0,0,0,50.75,2,2,21.56,1.049824,0
+flash,T+E,8,8,2,2.0,-12.5,-12.5,3,3,3,3,3,1,2,0,3,2,6,52.25,0,4,10.45,0.812932,0
+plus,T,8,6,5,5.0,-8.333,-6.25,1,1,0,0,0,0,0,0,0,0,0,37.62,5,1,37.87,2.278154,0
+plus,T+P,8,8,6,6.0,4.167,6.25,1,1,1,1,1,1,1,0,1,1,2,44.75,4,1,34.99,3.153653,0
+plus,P,8,8,7,7.0,16.667,18.75,0,0,0,0,0,0,0,0,0,0,0,48.62,7,0,47.1,2.855989,0
+plus,T+E,8,8,5,5.0,-8.333,-6.25,3,3,3,3,3,3,1,0,3,3,6,44.38,6,1,42.7,2.68365,0

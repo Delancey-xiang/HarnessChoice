@@ -1,0 +1,10 @@
+cobol-modernization
+modernize-scientific-stack
+hf-model-inference
+schemelike-metacircular-eval
+crack-7z-hash
+extract-elf
+git-leak-recovery
+make-doom-for-mips
+make-mips-interpreter
+sparql-university
