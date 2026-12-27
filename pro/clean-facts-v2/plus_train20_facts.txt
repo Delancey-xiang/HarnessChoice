@@ -1,0 +1,951 @@
+SWE-bench Pro V2 Train 20 H0 | 20 tasks | model identity withheld
+Official r1 passes: 15/20 | 3-rep passes: 49/60
+Fixed budget: 80 turns / 3000s
+Local timeline = r1 tool observations. @request->reply uses zero-based message indices.
+Pre/post refers to the last Write/Edit with a non-error reply. Shell changes are not inferred.
+Checks are recognized build/test/lint requests. Summaries can be filtered or incomplete. err counts SDK errors.
+Official results are from separate grading after execution. Local and official tests may differ.
+
+=== T01 | instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77 ===
+Task summary: Bitcoin payment experience feels overly complex and hard to follow
+Requirements:
+- The `Bitcoin` component must accept `amount`, `currency`, `type`, `awaitingPayment`, optional `enableValidation`, and optional `onTokenValidated`.
+- On mount, `Bitcoin` must request a Bitcoin payment token for the given `amount` and `currency` by calling `createToken` from `@proton/shared/lib/api/payments`.
+- While that token request is in flight, `Bitcoin` must render a loading indicator in place of the payment details.
+- On a successful token response, `Bitcoin` must persist the returned `Token` together with the `CoinAddress` and the `CoinAmount` carried in the response's `Data`.
+- `Bitcoin` must render the persisted Bitcoin address and the persisted Bitcoin amount as visible text inside its container.
+[... 11 requirement(s) omitted ...]
+- When the token becomes chargeable, `onTokenValidated` must be invoked exactly once, and no further polling or `onTokenValidated` calls must occur afterward.
+New Interfaces:
+  packages/testing/lib/flush-promises.ts
+    flush-promises [file]
+    flushPromises [function] out=Promise
+  packages/components/containers/payments/BitcoinInfoMessage.tsx
+    BitcoinInfoMessage [file]
+    BitcoinInfoMessage [function] in=rest: HTMLAttributes<HTMLDivElement> out=JSX.Element
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=60)
+Tools: Bash=6 (err=0), Read=26 (err=0), Glob=3 (err=0), Grep=15 (err=1), Write=3 (err=0), Edit=3 (err=0), Agent=1 (err=0), TaskStop=2 (err=0)
+Task notifications: Agent stopped=1, Bash completed=1, Bash stopped=1
+Write/Edit paths (5): /app/packages/testing/lib/flush-promises.ts, /app/packages/components/containers/payments/BitcoinInfoMessage.tsx, /app/packages/components/containers/payments/Bitcoin.tsx, /app/packages/testing/index.ts, /app/packages/components/containers/payments/index.ts
+Last confirmed Write/Edit: @3554->3555 main Edit /app/packages/components/containers/payments/index.ts
+Post-last-edit checks: 1 of 1 detected checks
+Local Bash timeline (showing 6 of 6):
+  @139->140 main pre-edit shell | ls /app/packages/ -> no recognized summary
+  @209->210 main pre-edit shell | ls /app/packages/components/containers/payments/Bitcoin* -> no recognized summary
+  @3730->3734 main post-edit check | npx tsc --noEmit --project packages/components/tsconfig.json 2>&1 | head -40 -> backgrounded, completed @4018
+  @4014->4021 main post-edit shell | node -e "const ts = require('typescript'); const pro...ageText(d.messageText, '\n')); } });" 2>&1 | head -30 -> backgrounded, stopped @4033
+  @4438->4439 main post-edit shell | git diff --stat -> no recognized summary
+  @4455->4456 main post-edit shell | git status -> no recognized summary
+
+Final patch (r1): 5 files changed, +159 added / -65 removed
+  packages/components/containers/payments/Bitcoin.tsx (+132 / -65)
+  packages/components/containers/payments/BitcoinInfoMessage.tsx (+24 / -0)
+  packages/components/containers/payments/index.ts (+1 / -0)
+  packages/testing/index.ts (+1 / -0)
+  packages/testing/lib/flush-promises.ts (+1 / -0)
+diff --git a/packages/components/containers/payments/Bitcoin.tsx b/packages/components/containers/payments/Bitcoin.tsx
+index 2a4e223d32..bcb242ef90 100644
+--- a/packages/components/containers/payments/Bitcoin.tsx
++++ b/packages/components/containers/payments/Bitcoin.tsx
+@@ -1,105 +1,172 @@
+-import { ReactNode, useEffect, useState } from 'react';
++import { useEffect, useRef, useState } from 'react';
+ 
+ import { c } from 'ttag';
+ 
+-import { Button, Href } from '@proton/atoms';
+-import { createBitcoinDonation, createBitcoinPayment } from '@proton/shared/lib/api/payments';
+-import { APPS, MIN_BITCOIN_AMOUNT } from '@proton/shared/lib/constants';
+-import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
++import { Button } from '@proton/atoms';
++import { CircleLoader } from '@proton/atoms';
++import { createToken, getTokenStatus } from '@proton/shared/lib/api/payments';
+ import { Currency } from '@proton/shared/lib/interfaces';
+ 
+-import { Alert, Bordered, Loader, Price } from '../../components';
+-import { useApi, useConfig, useLoading } from '../../hooks';
++import { Alert, Bordered } from '../../components';
++import { useApi } from '../../hooks';
+ import BitcoinDetails from './BitcoinDetails';
++import BitcoinInfoMessage from './BitcoinInfoMessage';
+ import BitcoinQRCode from './BitcoinQRCode';
++import { PAYMENT_TOKEN_STATUS } from '../../../payments/core';
+ 
+-interface Props {
++interface BitcoinProps {
+     amount: number;
+     currency: Currency;
+     type: string;
++
+... [truncated, total 11417 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 0/3 (r1=F, r2=F, r3=F)
+Required tests passed: 0/3 | Missing tests: 3
+  [no recorded result in output.json] containers/payments/Bitcoin.test.tsx | should render
+  [no recorded result in output.json] containers/payments/Bitcoin.test.tsx | should check the token every 10 seconds
+  [no recorded result in output.json] containers/payments/Bitcoin.test.tsx | should show loading during the initial fetching
+Run script stderr:
+  FAIL containers/payments/Bitcoin.test.tsx
+  Cannot find module '../../../payments/core' from 'containers/payments/Bitcoin.tsx'
+  Test Suites: 1 failed, 1 total
+
+=== T02 | instance_navidrome__navidrome-55bff343cdaad1f04496f724eda4b55d422d7f17 ===
+Task summary: Database access can stall during concurrent operations
+Requirements:
+- The package-level `db.Db` accessor must now return the new database abstraction (the `DB` interface described in New Interfaces below) instead of a raw `*sql.DB`. The single caller entry point `persistence.New` must correspondingly accept that same `DB` abstraction (instead of `*sql.DB`), and the data store it returns must be fully functional for reading and writing, and its transactional execution must let a block of operations see each other's changes consistently before the transaction completes.
+[... 1 requirement(s) omitted ...]
+- Data persisted through those repositories should be reliably retrievable afterwards, so a value written via one repository is reflected in later reads of the same data.
+New Interfaces:
+  /app/db/db.go
+    DB [interface]
+    Db [function] out=DB
+  /app/persistence/persistence.go
+    New [function] in=d db.DB out=model.DataStore
+  /app/db/db.go
+    DB.ReadDB [method] out=*sql.DB
+    DB.WriteDB [method] out=*sql.DB
+    DB.Close [method] out=void
+  /app/persistence/dbx_builder.go
+    dbx_builder.go [file]
+    NewDBXBuilder [function] in=d db.DB out=*dbxBuilder
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=54)
+Tools: Bash=10 (err=4), Read=18 (err=0), Glob=2 (err=0), Grep=4 (err=0), Write=3 (err=0), Edit=14 (err=0), Agent=1 (err=0), TaskStop=1 (err=0)
+Task notifications: Agent stopped=1, Bash completed=2
+Write/Edit paths (6): /app/db/db.go, /app/persistence/dbx_builder.go, /app/persistence/persistence.go, /app/cmd/pls.go, /app/cmd/wire_gen.go, /app/persistence/persistence_suite_test.go
+Last confirmed Write/Edit: @10169->10170 main Edit /app/persistence/persistence_suite_test.go
+Post-last-edit checks: 0 of 2 detected checks
+Local Bash timeline (showing 4 of 10):
+  @164->165 main pre-edit shell | cat /app/vendor/github.com/pocketbase/dbx/db.go 2>/dev/null -> exit 1
+  @196->200 main pre-edit shell | go doc github.com/pocketbase/dbx 2>/dev/null | head -40 -> no recognized summary
+  @10126->10129 main pre-edit check | go build ./... 2>&1 | head -60 -> no output
+  @10138->10141 main pre-edit check | go test ./persistence/... 2>&1 | tail -30 -> output: persistence/persistence_suite_test.go:33:23: can...DB) as *sql.DB value in argument to dbx.NewFromDB
+
+Final patch (r1): 6 files changed, +206 added / -42 removed
+  cmd/pls.go (+1 / -2)
+  cmd/wire_gen.go (+8 / -16)
+  db/db.go (+42 / -10)
+  persistence/dbx_builder.go (+144 / -0)
+  persistence/persistence.go (+10 / -13)
+  persistence/persistence_suite_test.go (+1 / -1)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 1/1
+
+=== T03 | instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12 ===
+Task summary: Cryptographic key operations in the auth service have no common key store abstraction
+Requirements:
+- When a raw key store is constructed from a configuration that carries an RSA key pair source, construction must return a usable, non-nil store.
+- The key pair source of that configuration must be a function that takes a passphrase string and returns PEM-encoded private key bytes, public key bytes and an error, so that the existing RSA key pair generator of the `native` package can be supplied unchanged.
+[... 16 requirement(s) omitted ...]
+- The keystore interface's RSA key-generation method must be named exactly `GenerateRSA()` (not `GenerateRSAKey`, `GenerateRSAKeyPair`, or variants); callers invoke it by that exact name.
+New Interfaces:
+  lib/auth/keystore/keystore.go
+    lib/auth/keystore/keystore.go [file]
+    KeyStore.GenerateRSA [method] out=(keyID []byte, signer crypto.Signer, err error)
+    KeyStore.GetSigner [method] in=keyID []byte out=(crypto.Signer, error)
+    KeyStore.GetTLSCertAndSigner [method] in=ca types.CertAuthority out=([]byte, crypto.Signer, error)
+    KeyStore.GetSSHSigner [method] in=ca types.CertAuthority out=(ssh.Signer, error)
+    KeyStore.GetJWTSigner [method] in=ca types.CertAuthority out=(crypto.Signer, error)
+    KeyStore.DeleteKey [method] in=keyID []byte out=error
+    KeyType [function] in=key []byte out=types.PrivateKeyType
+  lib/auth/keystore/raw.go
+    lib/auth/keystore/raw.go [file]
+    RawConfig [struct]
+    NewRawKeyStore [function] in=config *RawConfig out=KeyStore
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=56)
+Tools: Bash=9 (err=4), Read=15 (err=0), Glob=3 (err=1), Grep=33 (err=0), Write=3 (err=0), Edit=13 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=2, Bash failed=4
+Write/Edit paths (3): /app/lib/auth/keystore/keystore.go, /app/lib/auth/keystore/raw.go, /app/lib/auth/keystore/raw_test.go
+Last confirmed Write/Edit: @1542->1543 main Edit /app/lib/auth/keystore/raw_test.go
+Post-last-edit checks: 2 of 7 detected checks
+Local Bash timeline (showing 4 of 9):
+  @982->985 main pre-edit check | go test -v -run Test ./lib/auth/keystore/ 2>&1 -> exit 2: lib/auth/keystore/raw_test.go:204:13: undefined: types.NewCertAuthorityV2
+  @1363->1366 main pre-edit check | go test -v -run Test ./lib/auth/keystore/ 2>&1 -> exit 1: Error: Received unexpected error:
+  @1544->1547 main post-edit check | go test -v -run Test ./lib/auth/keystore/ 2>&1 -> PASS (local package)
+  @1753->1756 main post-edit check | go build ./lib/auth/keystore/ && go vet ./lib/auth/keystore/ -> no output
+
+Final patch (r1): 3 files changed, +840 added / -0 removed
+  lib/auth/keystore/keystore.go (+158 / -0)
+  lib/auth/keystore/raw.go (+163 / -0)
+  lib/auth/keystore/raw_test.go (+519 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 2/2
+
+=== T04 | instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86 ===
+Task summary: Introduce ansible_processor_nproc fact for usable CPU count
+Requirements:
+- `get_cpu_facts()` in `hardware/linux.py` must add a `processor_nproc` key to the CPU facts dictionary it returns.
+- The initial value of `processor_nproc` must be set from the processor count derived from `/proc/cpuinfo` parsing before any affinity or nproc override.
+- When `os.sched_getaffinity(0)` is available, `processor_nproc` must be updated to the length of the CPU affinity set it returns.
+- When `os.sched_getaffinity` raises `AttributeError`, `processor_nproc` must be updated using the integer output of the `nproc` command; the binary path must be resolved via `get_bin_path` from `ansible.module_utils.common.process`, imported as a module-level name in `hardware/linux.py` (not via `self.module.get_bin_path()`).
+- For the `nproc` fallback, the binary must be executed via `self.module.run_command`; when the return code is 0, `processor_nproc` must be set to the integer value of the command stdout.
+- Existing `get_cpu_facts` behavior when `collected_facts` lacks `ansible_architecture` must remain unchanged for the other processor fields; `processor_nproc` is added to the returned dict.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=11)
+Tools: Bash=2 (err=0), Read=4 (err=0), Glob=2 (err=0), Grep=0 (err=0), Write=0 (err=0), Edit=2 (err=0), Agent=0 (err=0)
+Write/Edit paths (1): /app/lib/ansible/module_utils/facts/hardware/linux.py
+Last confirmed Write/Edit: @303->304 main Edit /app/lib/ansible/module_utils/facts/hardware/linux.py
+Post-last-edit checks: 0 of 0 detected checks
+Local Bash timeline (showing 2 of 2):
+  @401->402 main post-edit shell | python -c "import ansible.module_utils.facts.hardware.linux" 2>&1 -> no output
+  @472->473 main post-edit shell | python -c " import inspect from ansible.module_utils...c, 'Missing run_command' print('All checks passed') " -> no recognized summary
+
+Final patch (r1): 1 file changed, +13 added / -0 removed
+  lib/ansible/module_utils/facts/hardware/linux.py (+13 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 3/3
+
+=== T05 | instance_internetarchive__openlibrary-d8162c226a9d576f094dc1830c4c1ffd0be2dd17-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c ===
+Task summary: Identification of non‑ISBN ASIN codes in import records.
+Requirements:
+- A function shall examine a record dictionary and return the first non‑ISBN ASIN code (a string beginning with “B”) found in the identifiers.amazon list. If none is found there, it shall search the source_records list for entries starting with “amazon:B” and extract the code. If no valid ASIN exists, the function returns None.
+
+-A function shall determine whether a record possesses only an ASIN and no ISBN numbers. The function must check for the absence of the isbn_10 and isbn_13 keys and, if they are missing, verify the presence of an ASIN beginning with “B” in the Amazon identifiers or in the source records. If only an ASIN is present and no ISBN, the function returns True; in all other cases it returns False.
+New Interfaces:
+  openlibrary/catalog/utils/__init__.py
+    utils.get_non_isbn_asin [function] in=rec: dict out=str | None
+    utils.is_asin_only [function] in=rec: dict out=bool
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=15)
+Tools: Bash=1 (err=0), Read=4 (err=0), Glob=3 (err=0), Grep=3 (err=0), Write=0 (err=0), Edit=3 (err=0), Agent=0 (err=0)
+Write/Edit paths (2): /app/openlibrary/catalog/utils/__init__.py, /app/openlibrary/tests/catalog/test_utils.py
+Last confirmed Write/Edit: @188->189 main Edit /app/openlibrary/tests/catalog/test_utils.py
+Post-last-edit checks: 1 of 1 detected checks
+Local Bash timeline (showing 1 of 1):
+  @195->196 main post-edit check | python -m pytest openlibrary/tests/catalog/test_utils.py -v 2>&1 -> 83 passed in 0.18s
+
+Final patch (r1): 2 files changed, +147 added / -0 removed
+  openlibrary/catalog/utils/__init__.py (+44 / -0)
+  openlibrary/tests/catalog/test_utils.py (+103 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 18/18
+
+=== T06 | instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171 ===
+Task summary: ‘:rl-rubout’ and ‘:rl-filename-rubout’ fail to delete the first character if input does not start with a delimiter
+Requirements:
+- The deletion logic must scan left from the cursor, first skipping any consecutive delimiters immediately to its left, then continuing over non-delimiter characters until the start of the text or the previous delimiter is reached.
+- If there is no delimiter to the left and the text does not start with one, deletion must cover the entire token up to the beginning, including its first character.
+- The number of characters to select backward for deletion must be computed as the cursor position minus the target position minus one.
+- The logic must honor the provided delimiter set to identify word boundaries, behaving equivalently when the delimiter is “/” or “\”.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=10)
+Tools: Bash=1 (err=1), Read=3 (err=0), Glob=0 (err=0), Grep=2 (err=0), Write=0 (err=0), Edit=3 (err=0), Agent=0 (err=0)
+Task notifications: Bash failed=1
+Write/Edit paths (2): /app/qutebrowser/components/readlinecommands.py, /app/tests/unit/components/test_readlinecommands.py
+Last confirmed Write/Edit: @412->413 main Edit /app/tests/unit/components/test_readlinecommands.py
+Post-last-edit checks: 1 of 1 detected checks
+Local Bash timeline (showing 1 of 1):
+  @420->423 main post-edit check | python -m pytest tests/unit/components/test_readlinecommands.py -v 2>&1 -> exit 1: 67 passed, 11 xfailed in 2.03s
+
+Final patch (r1): 2 files changed, +7 added / -4 removed
+  qutebrowser/components/readlinecommands.py (+5 / -0)
+  tests/unit/components/test_readlinecommands.py (+2 / -4)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 27/27
+
+=== T07 | instance_flipt-io__flipt-756f00f79ba8abf9fe53f3c6c818123b42eb7355 ===
+Task summary: Deprecated configuration settings do not always produce warnings
+Requirements:
+- Configuration loading must expose the loaded configuration and a list of warnings as separate outputs.
+- The public configuration loader must have the following signature `func Load(path string) (*Result, error)` where `Result` contains the loaded configuration `Config` and the list of warnings `Warnings`.
+- Deprecation warnings must be produced only when deprecated keys are explicitly present in the provided configuration file, evaluated before defaults are applied.
+- The `Warnings` field must be removed from the `Config` struct.
+- For the key `cache.memory.enabled` the loader must include this deprecation warning in the returned warnings list `"cache.memory.enabled" is deprecated and will be removed in a future version. Please use 'cache.backend' and 'cache.enabled' instead.`
+- The `cache.memory.expiration` key must contribute the warning `"cache.memory.expiration" is deprecated and will be removed in a future version. Please use 'cache.ttl' instead.` to the returned warnings list.
+[... 2 requirement(s) omitted ...]
+- Presence of any listed deprecated key in the YAML configuration file must trigger its warning, even when the assigned value is `false`, empty, or the same as the default.
+New Interfaces:
+  internal/config/config.go
+    Result [struct]
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=78)
+Tools: Bash=11 (err=0), Read=55 (err=0), Glob=2 (err=0), Grep=15 (err=0), Write=0 (err=0), Edit=23 (err=4), Agent=1 (err=0), TaskOutput=2 (err=0)
+Task notifications: Agent completed=1, Bash completed=4, Bash failed=1
+Write/Edit paths (7): /app/internal/config/config.go, /app/internal/config/cache.go, /app/internal/config/database.go, /app/internal/config/deprecations.go, /app/internal/config/ui.go, /app/cmd/flipt/main.go, /app/internal/config/config_test.go
+Last confirmed Write/Edit: @4981->4982 main Edit /app/internal/config/config_test.go
+Post-last-edit checks: 3 of 8 detected checks
+Local Bash timeline (showing 4 of 11):
+  @4803->4804 main pre-edit check | cd /app/internal/config && go test -v -run TestLoad 2>&1 -> output: config_test.go:458: field "server.cert_file": st...ssl_cert_not_exist.pem: no such file or directory
+  @4984->4987 main post-edit check | cd /app && go build ./internal/config/... 2>&1 && go test ./internal/config/... -v -run TestLoad 2>&1 -> output: config_test.go:461: field "server.cert_file": st...ssl_cert_not_exist.pem: no such file or directory
+  @5000->5001 main post-edit check | go test ./internal/config/... -count=1 2>&1 -> PASS (local package)
+  @5016->5019 main post-edit check | go build ./cmd/flipt/... 2>&1 -> no output
+
+Final patch (r1): 8 files changed, +123 added / -44 removed
+  cmd/flipt/main.go (+7 / -3)
+  flipt (binary)
+  internal/config/cache.go (+3 / -4)
+  internal/config/config.go (+55 / -12)
+  internal/config/config_test.go (+32 / -22)
+  internal/config/database.go (+9 / -2)
+  internal/config/deprecations.go (+5 / -1)
+  internal/config/ui.go (+12 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 6/6
+
+=== T08 | instance_future-architect__vuls-7e91f5ef7e5712b1a3d7d5066ad6607e9debc21c ===
+Task summary: contrib/trivy conversion leaves OS packages and source packages with incomplete metadata
+Requirements:
+- `Convert` must, for every Trivy result with `Class == os-pkgs`, emit a `models.Package` per item in `Packages` where `Name` equals the input package name, `Version` is composed from `Version` and `Release` using the format `version-release` (omit `-release` when `Release` is empty), and `Arch` equals the input architecture.
+- For every OS package item that has a non-empty `SrcName`, `Convert` must create or update a `models.SrcPackage` entry keyed by `SrcName`, set `SrcPackage.Name` to `SrcName`, and set `SrcPackage.Version` from `SrcVersion` and `SrcRelease` using the same `version-release` composition (omit `-release` when `SrcRelease` is empty).
+[... 4 requirement(s) omitted ...]
+- When processing vulnerabilities for language packages (`Class == lang-pkgs`), `Convert` must populate `LibraryFixedIns` entries with `Key` equal to the Trivy `Type`, `Name` equal to the vulnerable package name, `Path` equal to the Trivy `Target`, and `FixedIn` from Trivy; in parallel it must populate `LibraryScanners` using `Type` from Trivy and `LockfilePath` as the Trivy `Target`, and include libraries with `Name`, `Version`, and `FilePath` from Trivy's package list.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=34)
+Tools: Bash=12 (err=1), Read=18 (err=0), Glob=4 (err=0), Grep=11 (err=1), Write=0 (err=0), Edit=2 (err=0), Agent=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=3
+Write/Edit paths (2): /app/contrib/trivy/pkg/converter.go, /app/contrib/trivy/parser/v2/parser_test.go
+Last confirmed Write/Edit: @615->616 main Edit /app/contrib/trivy/parser/v2/parser_test.go
+Post-last-edit checks: 2 of 2 detected checks
+Local Bash timeline (showing 4 of 12):
+  @161->162 main pre-edit shell | go doc github.com/aquasecurity/trivy/pkg/types.Package 2>&1 | head -40 -> no recognized summary
+  @212->213 main pre-edit shell | find $(go env GOMODCACHE)/github.com/aquasecurity/tr...-exec grep -l "type Package struct" {} \; 2>/dev/null -> no recognized summary
+  @624->627 main post-edit check | go test ./contrib/trivy/parser/v2/... 2>&1 -> PASS (local package)
+  @638->641 main post-edit check | go test ./models/... ./contrib/trivy/... 2>&1 -> PASS (local package)
+
+Final patch (r1): 2 files changed, +23 added / -3 removed
+  contrib/trivy/parser/v2/parser_test.go (+10 / -0)
+  contrib/trivy/pkg/converter.go (+13 / -3)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 1/1
+
+=== T09 | instance_internetarchive__openlibrary-2abe28b472ffed563a87cfe83685b161b35263b0-v13642507b4fc1f8d234172bf8129942da2c2ca26 ===
+Task summary: Amazon imports are missing language metadata from editions
+Requirements:
+- The function `serialize(product)` in `openlibrary/core/vendors.py` must include a key `"languages"` in its output when Amazon metadata provides language information.
+- The values for `"languages"` must be taken from `ItemInfo.ContentInfo.Languages.DisplayValues[*].DisplayValue`.
+- Duplicate language values must be removed from the resulting list.
+- The language values must be passed through exactly as provided by Amazon (human-readable names), without converting them to codes or altering casing.
+- The function `clean_amazon_metadata_for_load(metadata)` must preserve the `"languages"` field by including it in the list of accepted metadata keys.
+- Include the `languages` key only when Amazon metadata provides language information; omit the key entirely (do not emit `None` or `[]`) when no languages are present.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=11)
+Tools: Bash=2 (err=0), Read=3 (err=0), Glob=2 (err=0), Grep=0 (err=0), Write=0 (err=0), Edit=3 (err=0), Agent=0 (err=0)
+Task notifications: Bash completed=1
+Write/Edit paths (1): /app/openlibrary/core/vendors.py
+Last confirmed Write/Edit: @678->679 main Edit /app/openlibrary/core/vendors.py
+Post-last-edit checks: 1 of 2 detected checks
+Local Bash timeline (showing 2 of 2):
+  @297->300 main pre-edit check | python -m pytest openlibrary/tests/core/test_vendors.py -v 2>&1 | tail -40 -> 1 failed, 32 passed, 3 warnings, 3 rerun in 0.32s
+  @709->710 main post-edit check | python -m pytest openlibrary/tests/core/test_vendors.py -v 2>&1 | tail -10 -> 33 passed, 3 warnings in 0.12s
+
+Final patch (r1): 1 file changed, +14 added / -0 removed
+  openlibrary/core/vendors.py (+14 / -0)
+diff --git a/openlibrary/core/vendors.py b/openlibrary/core/vendors.py
+index da5748e14..29f714658 100644
+--- a/openlibrary/core/vendors.py
++++ b/openlibrary/core/vendors.py
+@@ -316,6 +316,19 @@ class AmazonAPI:
+             ),
+         }
+ 
++        # Extract languages from edition metadata, omit key if none present
++        if (
++            edition_info
++            and getattr(edition_info, 'languages', None)
++        ):
++            languages = list({
++                lv.display_value
++                for lv in edition_info.languages
++                if getattr(lv, 'display_value', None)
++            })
++            if languages:
++                book['languages'] = languages
++
+         if is_dvd(book):
+             return {}
+         return book
+@@ -491,6 +504,7 @@ def clean_amazon_metadata_for_load(metadata: dict) -> dict:
+         'isbn_10',
+         'isbn_13',
+         'physical_format',
++        'languages',
+     ]
+     conforming_metadata = {}
+     for k in conforming_fields:
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 1/3 (r1=F, r2=P, r3=F)
+Required tests passed: 23/24 | Missing tests: 1
+  [FAILED] openlibrary/tests/core/test_vendors.py::test_serialize_sample_record
+
+=== T10 | instance_element-hq__element-web-a692fe21811f88d92e8f7047fc615e4f1f986b0f-vnan ===
+Task summary: Add `.well-known` config option to force disable encryption on room creation
+Requirements:
+- The `CreateRoomDialog` component should calls the shared helper `checkUserIsAllowedToChangeEncryption` to decide whether encryption is user-changeable for private rooms and whether an enforced value applies.
+- The helper’s outcome should be treated as the source of truth: the UI’s interactivity follows the “changeable” decision, and any enforced value becomes the effective encryption state.
+- While the decision is being determined, the encryption control should not appear interactable to avoid flicker or misleading affordances.
+- When creating a room, the dialog should submit the effective encryption state it is showing to the user; it should not substitute a local “safe” fallback.
+[... 15 requirement(s) omitted ...]
+- The helper must call `client.doesServerForceEncryptionForPreset(chatPreset)` with the preset as its sole argument, and must not call any other client method besides the well-known accessor.
+New Interfaces:
+  src/utils/room/shouldForceDisableEncryption.ts
+    shouldForceDisableEncryption.ts [file]
+    shouldForceDisableEncryption [function] in=client: MatrixClient out=boolean
+  src/createRoom.ts
+    checkUserIsAllowedToChangeEncryption [function] in=client: MatrixClient, chatPreset: Preset out=Promise<AllowedEncryptionSetting>
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=33)
+Tools: Bash=6 (err=0), Read=22 (err=1), Glob=5 (err=0), Grep=5 (err=0), Write=2 (err=0), Edit=9 (err=1), Agent=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=4
+Write/Edit paths (6): /app/src/utils/room/shouldForceDisableEncryption.ts, /app/src/utils/WellKnownUtils.ts, /app/src/utils/rooms.ts, /app/src/createRoom.ts, /app/src/utils/room/checkUserIsAllowedToChangeEncryption.ts, /app/src/components/views/dialogs/CreateRoomDialog.tsx
+Last confirmed Write/Edit: @966->967 main Edit /app/src/components/views/dialogs/CreateRoomDialog.tsx
+Post-last-edit checks: 4 of 4 detected checks
+Local Bash timeline (showing 4 of 6):
+  @1078->1081 main post-edit check | npx tsc --noEmit --skipLibCheck 2>&1 | head -50 -> output: src/Unread.ts(167,46): error TS2339: Property 'g...ceiptFor' does not exist on type 'Thread | Room'.
+  @1314->1317 main post-edit check | npx tsc --noEmit --skipLibCheck 2>&1 | grep -E "(createRoom|shouldForceDisable|checkUser|rooms\.ts|WellKnown)" | head -20 -> no output
+  @1337->1340 main post-edit check | npx jest --testPathPattern="createRoom|shouldForceDisable|checkUser|rooms\.ts|WellKnown|CreateRoomDialog" --passWithNoTests 2>&1 | tail -40 -> Tests:       20 passed, 20 total
+  @1412->1415 main post-edit check | npx jest --testPathPattern="createRoom|shouldForceDisable|checkUser|rooms\.ts|WellKnown|CreateRoomDialog" --passWithNoTests 2>&1 | tail -15 -> Tests:       20 passed, 20 total
+
+Final patch (r1): 6 files changed, +160 added / -6 removed
+  src/components/views/dialogs/CreateRoomDialog.tsx (+15 / -6)
+  src/createRoom.ts (+3 / -0)
+  src/utils/WellKnownUtils.ts (+11 / -0)
+  src/utils/room/checkUserIsAllowedToChangeEncryption.ts (+84 / -0)
+  src/utils/room/shouldForceDisableEncryption.ts (+40 / -0)
+  src/utils/rooms.ts (+7 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 117/117
+
+=== T11 | instance_flipt-io__flipt-ebb3f84c74d61eee4d8c6875140b990eee62e146 ===
+Task summary: Bootstrap configuration for token authentication is ignored in YAML.
+Requirements:
+- `AuthenticationMethodTokenConfig` should be updated to include a `Bootstrap` field of type `AuthenticationMethodTokenBootstrapConfig`.
+- A new struct `AuthenticationMethodTokenBootstrapConfig` should be introduced to configure the bootstrap process for the token authentication method.
+- `AuthenticationMethodTokenBootstrapConfig` should include a `Token string` field representing a static client token defined in configuration.
+- `AuthenticationMethodTokenBootstrapConfig` should include an `Expiration time.Duration` field representing the token validity duration.
+- The configuration loader should parse `authentication.methods.token.bootstrap` from YAML and populate `AuthenticationMethodTokenConfig.Bootstrap.Token` and `AuthenticationMethodTokenBootstrapConfig.Expiration`, preserving the provided `Token` value.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=35)
+Tools: Bash=7 (err=0), Read=25 (err=0), Glob=6 (err=0), Grep=8 (err=0), Write=1 (err=0), Edit=9 (err=0), Agent=1 (err=0), TaskOutput=2 (err=0)
+Task notifications: Agent completed=1, Bash completed=4
+Write/Edit paths (9): /app/internal/config/authentication.go, /app/internal/storage/auth/auth.go, /app/internal/storage/auth/memory/store.go, /app/internal/storage/auth/sql/store.go, /app/internal/storage/auth/bootstrap.go, /app/internal/cmd/auth.go, /app/config/flipt.schema.json, /app/internal/config/testdata/authentication/token_bootstrap.yml, /app/internal/config/config_test.go
+Last confirmed Write/Edit: @1069->1070 main Edit /app/internal/config/config_test.go
+Post-last-edit checks: 2 of 7 detected checks
+Local Bash timeline (showing 4 of 7):
+  @910->914 main pre-edit check | go build ./... -> backgrounded, completed @926
+  @1015->1018 main pre-edit check | go test ./internal/cleanup/... -v -count=1 2>&1 | tail -20 -> PASS (local package)
+  @1078->1079 main post-edit check | go test ./internal/config/... -run "TestLoad/token_bootstrap" -v -count=1 2>&1 -> PASS (local package)
+  @1096->1097 main post-edit check | go test ./internal/config/... -count=1 2>&1 -> PASS (local package)
+
+Final patch (r1): 9 files changed, +122 added / -6 removed
+  config/flipt.schema.json (+25 / -0)
+  internal/cmd/auth.go (+4 / -1)
+  internal/config/authentication.go (+15 / -1)
+  internal/config/config_test.go (+32 / -0)
+  internal/config/testdata/authentication/token_bootstrap.yml (+14 / -0)
+  internal/storage/auth/auth.go (+1 / -0)
+  internal/storage/auth/bootstrap.go (+21 / -2)
+  internal/storage/auth/memory/store.go (+5 / -1)
+  internal/storage/auth/sql/store.go (+5 / -1)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 2/3 (r1=P, r2=P, r3=F)
+Required tests passed: 2/2
+
+=== T12 | instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3 ===
+Task summary: Support multiple metrics exporters (Prometheus, OpenTelemetry)
+Requirements:
+- The top-level configuration must expose a `metrics` section that deserializes from YAML into a dedicated metrics configuration structure.
+- The metrics configuration must support a boolean `enabled` key that enables or disables metrics export, deserializing correctly from YAML.
+[... 8 requirement(s) omitted ...]
+- The `metrics` package must not create a Prometheus exporter or register Prometheus collectors during `init()`, since doing so would cause the construction function to fail with duplicate-registration errors when called with a Prometheus configuration. If an initial meter provider is needed at package load time, a no-op provider must be used instead.
+New Interfaces:
+  internal/metrics/metrics.go
+    GetExporter [function] in=ctx context.Context, cfg *config.MetricsConfig out=(sdkmetric.Reader, func(context.Context) error, error)
+  internal/config/metrics.go
+    MetricsConfig [struct] in=deserialized metrics configuration with Enabled (bool), Exporter (MetricsExporter), and OTLP (OTLPMetricsConfig) fields out=a configuration value consumed by GetExporter and the config loader
+    OTLPMetricsConfig [struct] in=deserialized OTLP metrics settings with Endpoint (string) and Headers (map[string]string) fields out=the nested OTLP configuration carried by MetricsConfig
+    MetricsExporter [struct] in=a string exporter identifier out=a typed exporter value exposing the MetricsPrometheus ("prometheus") and MetricsOTLP ("otlp") constants
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): max_turns (num_turns=81)
+Tools: Bash=73 (err=5), Read=40 (err=1), Glob=9 (err=0), Grep=18 (err=1), Write=2 (err=0), Edit=3 (err=1), Agent=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=3
+Write/Edit paths (4): /app/internal/config/metrics.go, /app/internal/config/config.go, /app/internal/metrics/metrics.go, /app/go.mod
+Last confirmed Write/Edit: @5272->5273 main Edit /app/go.mod
+Post-last-edit checks: 0 of 1 detected checks
+Local Bash timeline (showing 10 of 73):
+  @532->533 main pre-edit shell | go get go.opentelemetry.io/otel/exporters/otlp/otlpm...exporters/otlp/otlpmetric/otlpmetrichttp@v0.50.0 2>&1 -> exit 1
+  @777->778 main pre-edit shell | GOPROXY=direct go get go.opentelemetry.io/otel/expor...s/otlp/otlpmetric/otlpmetricgrpc@v0.46.0 2>&1 || true -> no recognized summary
+  @1008->1009 main pre-edit shell | ls -la /go/pkg/mod/cache/download/ 2>/dev/null || ls...cache/download/ 2>/dev/null || echo "no module cache" -> no recognized summary
+  @1486->1487 main pre-edit shell | git checkout go.mod go.sum 2>&1 -> no recognized summary
+  @1996->1997 main pre-edit shell | ls /go/pkg/mod/go.opentelemetry.io/otel@v1.25.0/expo...5.0/exporters/otlp/otlpmetric/ 2>/dev/null | head -20 -> no recognized summary
+  @2933->2934 main pre-edit shell | ls /go/pkg/mod/cache/download/go.opentelemetry.io/ot...o -path "*otlpmetric*" -type f 2>/dev/null | head -10 -> no recognized summary
+  @3529->3530 main pre-edit shell | cat /go/pkg/mod/go.opentelemetry.io/otel@v1.25.0/exp....25.0/exporters/prometheus/*.go 2>/dev/null | head -5 -> no recognized summary
+  @4134->4135 main pre-edit shell | ls /go/pkg/mod/go.opentelemetry.io/otel/exporters/ot...lp/internal/retry@v1.16.0/*.go 2>/dev/null | head -10 -> no recognized summary
+  @4909->4912 main pre-edit shell | find / -path "*otlpmetric*" -type f 2>/dev/null | he... -name "otlpmetrichttp" -type d 2>/dev/null | head -5 -> no recognized summary
+  @5118->5119 main pre-edit check | GONOSUMCHECK=* GOFLAGS=-mod=mod GOPROXY=https://proxy.golang.org,direct go build ./internal/config/ 2>&1 | head -20 -> no recognized summary
+
+Final patch (r1): 4 files changed, +161 added / -5 removed
+  go.mod (+2 / -0)
+  internal/config/config.go (+1 / -0)
+  internal/config/metrics.go (+44 / -0)
+  internal/metrics/metrics.go (+114 / -5)
+diff --git a/go.mod b/go.mod
+index 6e62ee78..6011300c 100644
+--- a/go.mod
++++ b/go.mod
+@@ -69,6 +69,8 @@ require (
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.25.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.24.0
+ 	go.opentelemetry.io/otel/exporters/prometheus v0.46.0
++	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v0.46.0
++	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v0.46.0
+ 	go.opentelemetry.io/otel/exporters/zipkin v1.24.0
+ 	go.opentelemetry.io/otel/metric v1.25.0
+ 	go.opentelemetry.io/otel/sdk v1.25.0
+diff --git a/internal/config/config.go b/internal/config/config.go
+index c613400e..4f01aa5e 100644
+--- a/internal/config/config.go
++++ b/internal/config/config.go
+@@ -58,6 +58,7 @@ type Config struct {
+ 	Experimental   ExperimentalConfig   `json:"experimental,omitempty" mapstructure:"experimental" yaml:"experimental,omitempty"`
+ 	Log            LogConfig            `json:"log,omitempty" mapstructure:"log" yaml:"log,omitempty"`
+ 	Meta           MetaConfig           `json:"meta,omitempty" mapstructure:"meta" yaml:"meta,omitempty"`
++	Metrics        MetricsConfig        `json:"metrics,omitempty" mapstructure:"metrics" yaml:"metrics,omitempty"`
+ 	Analytics      AnalyticsConfig      `json:"analytics,omitempty" mapstructure:"analytics" yaml:"analytics,omitempty"`
+ 	Server         ServerConfig         `json:"server,omitempty" mapstructure:"server" yaml:"server,omitempty"`
+ 	Storage        St
+... [truncated, total 8282 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 0/3 (r1=F, r2=F, r3=F)
+Required tests passed: 0/2 | Missing tests: 2
+  [no recorded result in output.json] TestLoad
+  [no recorded result in output.json] TestGetxporter
+Run script stderr:
+  internal/config/analytics.go:7:2: go.opentelemetry.io/otel/exporters/otlp/otlpmetric/ot...xporters/otlp/otlpmetric/otlpmetricgrpc/@v/v0.46.0.mod": net/http: TLS handshake timeout
+  internal/config/config.go:17:2: go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlp...xporters/otlp/otlpmetric/otlpmetricgrpc/@v/v0.46.0.mod": net/http: TLS handshake timeout
+  internal/config/analytics.go:8:2: go.opentelemetry.io/otel/exporters/otlp/otlpmetric/ot...xporters/otlp/otlpmetric/otlpmetricgrpc/@v/v0.46.0.mod": net/http: TLS handshake timeout
+  internal/oci/file.go:17:2: go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetri...xporters/otlp/otlpmetric/otlpmetricgrpc/@v/v0.46.0.mod": net/http: TLS handshake timeout
+  internal/oci/file.go:18:2: go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetri...xporters/otlp/otlpmetric/otlpmetricgrpc/@v/v0.46.0.mod": net/http: TLS handshake timeout
+
+=== T13 | instance_protonmail__webclients-944adbfe06644be0789f59b78395bdd8567d8547 ===
+Task summary: API error metrics
+Requirements:
+- A function named `observeApiError` should be included in the public API of the `@proton/metrics` package as the default export of its module file, so that it can be imported via a default import.
+- The `observeApiError` function should take two parameters: `error` of any type, and `metricObserver`, a function that accepts a single argument of type `MetricsApiStatusTypes`.
+- The `MetricsApiStatusTypes` type should accept the string values `'4xx'`, `'5xx'`, and `'failure'`.
+- The function should classify the error by inspecting the `status` property of the `error` parameter and interpreting it as an official HTTP status code.
+- If the `error` parameter is falsy (undefined, null, empty string, 0, false, etc.), the function should call `metricObserver` with `'failure'`.
+[... 2 requirement(s) omitted ...]
+- The `observeApiError` function should also be re-exported by name from the main entry point of the `@proton/metrics` package, so that it can be imported as `import { observeApiError } from '@proton/metrics'`.
+New Interfaces:
+  packages/metrics/lib/observeApiError.ts
+    observeApiError [file]
+    observeApiError.observeApiError [function] in=error (any), metricObserver (function accepting MetricsApiStatusTypes) out=void
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=16)
+Tools: Bash=6 (err=0), Read=25 (err=0), Glob=1 (err=0), Grep=0 (err=0), Write=2 (err=0), Edit=2 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=2, Bash failed=1
+Write/Edit paths (3): /app/packages/metrics/lib/observeApiError.ts, /app/packages/metrics/index.ts, /app/packages/metrics/tests/observeApiError.test.ts
+Last confirmed Write/Edit: @354->355 main Edit /app/packages/metrics/tests/observeApiError.test.ts
+Post-last-edit checks: 3 of 3 detected checks
+Local Bash timeline (showing 4 of 6):
+  @50->52 sub pre-edit shell | ls -la /app/packages/metrics/ -> no recognized summary
+  @371->378 main post-edit check | cd /app/packages/metrics && npx jest tests/observeApiError.test.ts --no-coverage 2>&1 -> Tests:       6 passed, 6 total
+  @395->399 main post-edit check | npx jest --no-coverage 2>&1 -> backgrounded, failed @408
+  @441->444 main post-edit check | npx tsc --noEmit 2>&1 -> no output
+
+Final patch (r1): 3 files changed, +112 added / -0 removed
+  packages/metrics/index.ts (+2 / -0)
+  packages/metrics/lib/observeApiError.ts (+26 / -0)
+  packages/metrics/tests/observeApiError.test.ts (+84 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 10/10
+
+=== T14 | instance_future-architect__vuls-edb324c3d9ec3b107bf947f00e38af99d05b3e16 ===
+Task summary: Port scan data structure refactoring for improved organization
+Requirements:
+- The detectScanDest function must return a map[string][]string where keys are IP addresses and values are slices of port numbers, replacing the current []string of "ip:port" entries.
+- Port slices for each IP must be deduplicated and maintain deterministic ordering.
+- The function must return an empty map[string][]string{} when no listening ports are discovered.
+- Functions consuming the detectScanDest output must be updated to handle the new map format instead of the previous slice format.
+- Only the direct consumer of the port-scan output changes; `updatePortStatus`/`findPortScanSuccessOn` keep their existing `[]string` "ip:port" signatures.
+New Interfaces:
+No new interfaces are introduced
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=18)
+Tools: Bash=2 (err=0), Read=4 (err=0), Glob=1 (err=0), Grep=4 (err=0), Write=0 (err=0), Edit=4 (err=0), Agent=0 (err=0), TaskOutput=2 (err=0)
+Task notifications: Bash completed=2
+Write/Edit paths (2): /app/scan/base.go, /app/scan/base_test.go
+Last confirmed Write/Edit: @491->492 main Edit /app/scan/base_test.go
+Post-last-edit checks: 2 of 2 detected checks
+Local Bash timeline (showing 2 of 2):
+  @544->548 main post-edit check | go test -v -run "Test_detectScanDest|Test_updatePortStatus|Test_matchListenPorts" ./scan/ -> backgrounded, completed @570
+  @581->584 main post-edit check | go build ./... -> no recognized summary
+
+Final patch (r1): 2 files changed, +35 added / -29 removed
+  scan/base.go (+29 / -23)
+  scan/base_test.go (+6 / -6)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 6/6
+
+=== T15 | instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d ===
+Task summary: Address Bar Incorrectly Handles Search Terms with Special Characters and Spaces
+Requirements:
+- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.
+- When constructing a search URL, use the engine's template only if a query term is provided. Format the configured engine template with the URL-quoted term and do not replace the result with the base URL of the term even when the term itself is a searchengine key.
+- When `url.open_base_url` is `True` and the input is a single-word string equal to a key in `url.searchengines`, `is_url` must return `False`, including when `url.auto_search` is `never`.
+- `is_url` must return `False` for inputs whose username or host contains a literal space under both `dns` and `naive` autosearch modes.
+[... 8 requirement(s) omitted ...]
+- Under `url.auto_search='naive'`, `is_url` must accept internationalized hostnames: both the punycode form `xn--fiqs8s.xn--fiqs8s` and its Unicode form `\u4E2D\u56FD.\u4E2D\u56FD` (a Chinese TLD) must return `True`, as must `existing-tld.domains`, while `example.search_string` and `example_search.string` still return `False`.
+New Interfaces:
+No new interfaces are introduced
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=32)
+Tools: Bash=20 (err=1), Read=26 (err=0), Glob=5 (err=0), Grep=17 (err=0), Write=0 (err=0), Edit=7 (err=0), Agent=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=4
+Write/Edit paths (2): /app/qutebrowser/utils/urlutils.py, /app/tests/unit/utils/test_urlutils.py
+Last confirmed Write/Edit: @14918->14919 main Edit /app/tests/unit/utils/test_urlutils.py
+Post-last-edit checks: 3 of 7 detected checks
+Local Bash timeline (showing 10 of 20):
+  @151->154 sub pre-edit shell | ls -la /app/qutebrowser/utils/ -> no recognized summary
+  @1202->1205 sub pre-edit shell | grep -n 'def open' /app/qutebrowser/browser/commands.py -> no recognized summary
+  @8399->8400 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v 2>&1 | head -120 -> no recognized summary
+  @8410->8413 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2>&1 | head -150 -> 1 failed, 10 passed, 3 rerun in 0.57s
+  @8522->8523 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2>&1 | tail -80 -> 1 failed, 44 passed, 3 rerun in 0.70s
+  @14115->14116 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2>&1 | tail -60 -> 1 failed, 44 passed, 3 rerun in 0.71s
+  @14947->14950 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2>&1 | tail -80 -> ABORTED
+  @14964->14967 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning --ignore-glob='*proxy*' -k "not proxy and not pac" 2>&1 | tail -120 -> 202 passed, 1 skipped, 13 deselected in 1.78s
+  @15655->15658 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning -k "not proxy and not pac" 2>&1 | tail -20 -> 202 passed, 1 skipped, 13 deselected in 1.92s
+  @15838->15839 main post-edit shell | git diff -> no recognized summary
+
+Final patch (r1): 2 files changed, +51 added / -35 removed
+  qutebrowser/utils/urlutils.py (+50 / -14)
+  tests/unit/utils/test_urlutils.py (+1 / -21)
+diff --git a/qutebrowser/utils/urlutils.py b/qutebrowser/utils/urlutils.py
+index 0f06d0b15..2bbf7cc82 100644
+--- a/qutebrowser/utils/urlutils.py
++++ b/qutebrowser/utils/urlutils.py
+@@ -115,12 +115,6 @@ def _get_search_url(txt: str) -> QUrl:
+     template = config.val.url.searchengines[engine]
+     quoted_term = urllib.parse.quote(term, safe='')
+     url = qurl_from_user_input(template.format(quoted_term))
+-
+-    if config.val.url.open_base_url and term in config.val.url.searchengines:
+-        url = qurl_from_user_input(config.val.url.searchengines[term])
+-        url.setPath(None)  # type: ignore
+-        url.setFragment(None)  # type: ignore
+-        url.setQuery(None)  # type: ignore
+     qtutils.ensure_valid(url)
+     return url
+ 
+@@ -148,7 +142,32 @@ def _is_url_naive(urlstr: str) -> bool:
+         return False
+ 
+     host = url.host()
+-    return '.' in host and not host.endswith('.')
++    if not host or not host.rstrip('.') or host.endswith('.'):
++        return False
++
++    # Check for invalid TLDs and forbidden characters in host parts
++    # Each label must be non-empty and contain only valid characters
++    # (no underscores, dashes only within labels, etc.)
++    # Strip port if present for TLD validation
++    host_labels = host.rstrip('.').split('.')
++    if len(host_labels) < 2:
++        return False
++
++    tld = host_labels[-1]
++    # TLD must not contain underscores or other invalid characters
++    if '_' in tld:
++        return False
++    # TLD must not be pur
+... [truncated, total 5688 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 2/3 (r1=F, r2=P, r3=P)
+Required tests passed: 245/247 | Missing tests: 2
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-with-dash-www.example.org]
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-www.qutebrowser.org]
+
+=== T16 | instance_gravitational__teleport-1b08e7d0dbe68fe530a0f08ad408ec198b7c53fc-vee9b09fb20c43af7e520f57e9239bbcf46b7113d ===
+Task summary: X11 forwarding fails on macOS with XQuartz
+Requirements:
+- `unixSocket()` must resolve the path `<x11SockDir>/X<display_number>` as the unix socket address when `HostName` is `"unix"` or empty.
+- When `HostName` begins with `/`, `unixSocket()` must check whether the path `<HostName>:<display_number>` exists on the filesystem and if it does, must return it as the resolved unix socket address.
+- `tcpSocket()` must return an error when `HostName` begins with `/`.
+New Interfaces:
+No new interfaces are introduced
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=24)
+Tools: Bash=7 (err=1), Read=21 (err=0), Glob=2 (err=0), Grep=24 (err=0), Write=1 (err=0), Edit=3 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=1
+Write/Edit paths (2): /app/lib/sshutils/x11/display.go, /app/lib/sshutils/x11/display_test.go
+Last confirmed Write/Edit: @3478->3479 main Write /app/lib/sshutils/x11/display_test.go
+Post-last-edit checks: 3 of 3 detected checks
+Local Bash timeline (showing 4 of 7):
+  @3481->3484 main post-edit check | go test ./lib/sshutils/x11/ -v -run "TestParseDisplay|TestDisplaySocket|TestXQuartz" -count=1 2>&1 -> PASS (local package)
+  @3494->3495 main post-edit check | go test ./lib/sshutils/x11/ -v -count=1 2>&1 -> exit 1: panic: Fail in goroutine after TestForward has completed
+  @3514->3515 main post-edit check | go test ./lib/sshutils/x11/ -v -run "TestParseDisplay|TestDisplaySocket|TestXQuartz|TestReadAndRewriteXAuthPacket" -count=1 2>&1 -> PASS (local package)
+  @3696->3697 main post-edit shell | git diff --stat -> no recognized summary
+
+Final patch (r1): 2 files changed, +68 added / -0 removed
+  lib/sshutils/x11/display.go (+17 / -0)
+  lib/sshutils/x11/display_test.go (+51 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 15/15
+
+=== T17 | instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5 ===
+Task summary: `ansible-galaxy collection install` fails in offline environments due to attempted network connection
+Requirements:
+- The `ansible-galaxy collection install` subcommand must accept a boolean `--offline` flag registered with argparse as a `store_true` action whose `dest` is `offline`, whose `default` is `False` and whose `const` is `True`. The flag's help string must be exactly, character-for-character (including punctuation and internal spacing): `Install collection artifacts (tarballs) without contacting any distribution servers. This does not apply to collections in remote Git repositories or URLs to remote tarballs.`
+[... 3 requirement(s) omitted ...]
+- When `offline` is `True`, dependency resolution and installation must not make any network access and must operate exclusively with locally installed collections and/or local tarballs. Concretely, `MultiGalaxyAPIProxy` must expose a read-only boolean property named exactly `is_offline_mode_requested` that returns the offline value the proxy was constructed with (so a proxy built with `offline=True` reports `is_offline_mode_requested is True`). While offline, calling `get_collection_versions` on the proxy for a non-file/non-URL requirement must return an empty set of remote candidates without invoking any underlying Galaxy API (i.e. no `GalaxyAPI.get_collection_versions` call is made), while file/dir requirements continue to resolve locally through the concrete-artifact path. Calling either `get_collection_version_metadata` or `get_signatures` on the proxy while offline must raise `NotImplementedError` instead of contacting any distribution server.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=67)
+Tools: Bash=9 (err=2), Read=47 (err=0), Glob=4 (err=0), Grep=7 (err=0), Write=1 (err=0), Edit=12 (err=2), Agent=1 (err=0), TaskOutput=2 (err=0)
+Task notifications: Agent completed=1
+Write/Edit paths (4): /app/lib/ansible/cli/galaxy.py, /app/lib/ansible/galaxy/collection/__init__.py, /app/lib/ansible/galaxy/dependency_resolution/__init__.py, /app/lib/ansible/galaxy/collection/galaxy_api_proxy.py
+Last confirmed Write/Edit: @817->818 main Write /app/lib/ansible/galaxy/collection/galaxy_api_proxy.py
+Post-last-edit checks: 0 of 0 detected checks
+Local Bash timeline (showing 4 of 9):
+  @1045->1046 main post-edit shell | python -c "from ansible.galaxy.dependency_resolution...t('build_collection_dependency_resolver imports OK')" -> no recognized summary
+  @1065->1066 main post-edit shell | python -c " from ansible.galaxy.collection.galaxy_ap...int('MultiGalaxyAPIProxy offline mode test passed') " -> no recognized summary
+  @1725->1726 main post-edit shell | python -c " import inspect from ansible.galaxy.colle...atures offline raises NotImplementedError: passed') " -> exit 1: AttributeError: 'NoneType' object has no attribute 'fqcn'
+  @1756->1757 main post-edit shell | git diff -> no recognized summary
+
+Final patch (r1): 4 files changed, +36 added / -3 removed
+  lib/ansible/cli/galaxy.py (+4 / -0)
+  lib/ansible/galaxy/collection/__init__.py (+6 / -0)
+  lib/ansible/galaxy/collection/galaxy_api_proxy.py (+24 / -2)
+  lib/ansible/galaxy/dependency_resolution/__init__.py (+2 / -1)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 63/63
+
+=== T18 | instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f ===
+Task summary: `get_distribution()` and `get_distribution_version()` return None on non-Linux platforms
+Requirements:
+- Maintain a cross-platform way to report the operating system distribution name on all supported platforms (Linux, macOS, Solaris/Illumos, BSD families), not just Linux.
+- Ensure a distribution version string is available on all supported platforms; when the version cannot be determined, return an empty string rather than failing.
+- Maintain Linux-specific fallback semantics when the distribution cannot be identified (e.g., a stable "OtherLinux" label) to avoid breaking existing consumers.
+- Ensure naming is normalized to a consistent canonical form (including capitalization and common aliases such as SunOS→Solaris) and is independent of locale.
+- Provide for graceful degradation with minimal dependencies when standard data sources are incomplete, without impacting unrelated system information collection.
+- Maintain backward compatibility for existing consumers in terms of return types and value shapes.
+[... 1 requirement(s) omitted ...]
+- `get_distribution_version()` must obtain the version string from `distro.version()` on every platform, not only on Linux. The Linux-specific best-version refinements for CentOS and Debian apply only when `platform.system()` returns `'Linux'`.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=16)
+Tools: Bash=2 (err=0), Read=6 (err=0), Glob=2 (err=0), Grep=0 (err=0), Write=0 (err=0), Edit=5 (err=0), Agent=0 (err=0)
+Write/Edit paths (2): /app/lib/ansible/module_utils/common/sys_info.py, /app/test/units/module_utils/common/test_sys_info.py
+Last confirmed Write/Edit: @6140->6141 main Edit /app/lib/ansible/module_utils/common/sys_info.py
+Post-last-edit checks: 1 of 1 detected checks
+Local Bash timeline (showing 2 of 2):
+  @5509->5510 main pre-edit shell | python -c "from ansible.module_utils import distro; ...ro.id())); print('version:', repr(distro.version()))" -> no recognized summary
+  @6189->6190 main post-edit check | python -m pytest test/units/module_utils/common/test_sys_info.py -v 2>&1 -> 12 passed in 0.07s
+
+Final patch (r1): 2 files changed, +56 added / -20 removed
+  lib/ansible/module_utils/common/sys_info.py (+18 / -14)
+  test/units/module_utils/common/test_sys_info.py (+38 / -6)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 14/14
+
+=== T19 | instance_internetarchive__openlibrary-3c48b4bb782189e0858e6c3fc7956046cf3e1cfb-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59 ===
+Task summary: MARC import misses languages when a record has more than one
+Requirements:
+- When field `041` is present in a MARC record, every language code present in its `$a` subfields must appear in the edition's `languages` field.
+- A single `$a` subfield in field `041` may hold either one 3-character MARC language code or several 3-character codes concatenated with no separator (an obsolete cataloging convention, for example, a single `$a` value of `gerlat` encodes both `ger` and `lat`, and a single `$a` value of `engwel` encodes both `eng` and `wel`). When a `$a` value's length is a positive multiple of 3, the parser must split it into consecutive 3-character groups and treat each group as an independent language code in the edition's `languages` field.
+- When a MARC record has language information in both field `008` and field `041`, the parsed edition's `languages` field must include all languages from the record, not only the language from `008`.
+New Interfaces:
+No new interfaces are introduced.
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=27)
+Tools: Bash=5 (err=0), Read=26 (err=0), Glob=4 (err=0), Grep=8 (err=0), Write=0 (err=0), Edit=7 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=1
+Write/Edit paths (2): /app/openlibrary/catalog/marc/parse.py, /app/openlibrary/catalog/marc/tests/test_parse.py
+Last confirmed Write/Edit: @1023->1024 main Edit /app/openlibrary/catalog/marc/tests/test_parse.py
+Post-last-edit checks: 3 of 5 detected checks
+Local Bash timeline (showing 5 of 5):
+  @509->510 main pre-edit check | python -m pytest openlibrary/catalog/marc/tests/test_parse.py -v 2>&1 | tail -50 -> 54 passed, 1 warning in 0.25s
+  @938->939 main pre-edit check | python -m pytest openlibrary/catalog/marc/tests/test_parse.py -v 2>&1 | tail -80 -> 16 failed, 54 passed, 1 warning, 48 rerun in 1.75s
+  @1076->1077 main post-edit check | python -m pytest openlibrary/catalog/marc/tests/test_parse.py -v 2>&1 | tail -80 -> 70 passed, 1 warning in 0.24s
+  @1095->1096 main post-edit check | python -m pytest openlibrary/catalog/marc/tests/ -v 2>&1 | tail -20 -> 131 passed, 21 warnings in 0.44s
+  @1108->1111 main post-edit check | python -m pytest openlibrary/catalog/add_book/tests/ -v 2>&1 | tail -20 -> 48 passed, 1 xfailed, 1 warning in 2.45s
+
+Final patch (r1): 2 files changed, +122 added / -1 removed
+  openlibrary/catalog/marc/parse.py (+21 / -1)
+  openlibrary/catalog/marc/tests/test_parse.py (+101 / -0)
+diff --git a/openlibrary/catalog/marc/parse.py b/openlibrary/catalog/marc/parse.py
+index f68c275c4..3d5604013 100644
+--- a/openlibrary/catalog/marc/parse.py
++++ b/openlibrary/catalog/marc/parse.py
+@@ -293,7 +293,15 @@ def read_languages(rec):
+         return
+     found = []
+     for f in fields:
+-        found += [i.lower() for i in f.get_subfield_values('a') if i and len(i) == 3]
++        for val in f.get_subfield_values('a'):
++            if not val:
++                continue
++            val = val.lower()
++            if len(val) > 0 and len(val) % 3 == 0:
++                # Split into consecutive 3-char groups (handles both single and
++                # concatenated codes like 'gerlat' -> 'ger', 'lat')
++                for i in range(0, len(val), 3):
++                    found.append(val[i:i+3])
+     return [lang_map.get(i, i) for i in found if i != 'zxx']
+ 
+ 
+@@ -664,6 +672,18 @@ def read_edition(rec):
+         lang = f[35:38].lower()
+         if lang not in ('   ', '|||', '', '???', 'zxx', 'n/a'):
+             edition['languages'] = [lang_map.get(lang, lang)]
++
++        # Merge languages from field 041 (may include more than 008)
++        lang_041 = read_languages(rec)
++        if lang_041:
++            if 'languages' in edition:
++                merged = list(edition['languages'])
++                for l in lang_041:
++                    if l not in merged:
++                        merged.append(l)
++                edition['languages'] = merged
++            else:
++
+... [truncated, total 6406 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 2/3 (r1=F, r2=P, r3=P)
+Required tests passed: 51/54 | Missing tests: 3
+  [FAILED] openlibrary/catalog/marc/tests/test_parse_multilingual.py::TestParseMultilingual::test_xml_zweibchersatir_multilingual
+  [FAILED] openlibrary/catalog/marc/tests/test_parse_multilingual.py::TestParseMultilingual::test_binary_zweibchersatir_multilingual
+  [FAILED] openlibrary/catalog/marc/tests/test_parse_multilingual.py::TestParseMultilingual::test_binary_equalsign_title_multilingual
+
+=== T20 | instance_NodeBB__NodeBB-3c85b944e30a0ba8b3ec9e1f441c74f383625a15-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed ===
+Task summary: Allow Non-Admins Forum Access while in Maintenance Mode
+Requirements:
+- The platform must introduce a configurable list named groupsExemptFromMaintenanceMode that defines which groups are allowed to access the forum while Maintenance Mode is enabled. This list must exist as an array in the meta configuration so that group names can be added to or removed from it.
+- While Maintenance Mode is enabled, any request from a user who is a member of a group listed in groupsExemptFromMaintenanceMode must proceed normally instead of being redirected to the maintenance holding page.
+- Unauthenticated visitors must be treated as members of the guests group; if guests appears in groupsExemptFromMaintenanceMode, unauthenticated requests must be allowed to proceed during Maintenance Mode and receive a normal (200) response.
+- When Maintenance Mode is disabled, forum behavior must remain unchanged for all users regardless of the groupsExemptFromMaintenanceMode configuration.
+New Interfaces:
+  src/controllers/admin/settings.js
+    advanced [function] in=(req: Request, res: Response) out=Promise<void>
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=34)
+Tools: Bash=3 (err=0), Read=65 (err=0), Glob=6 (err=0), Grep=22 (err=0), Write=0 (err=0), Edit=9 (err=1), Agent=3 (err=0), TaskOutput=3 (err=0)
+Task notifications: Agent completed=3
+Write/Edit paths (8): /app/install/data/defaults.json, /app/src/middleware/maintenance.js, /app/src/socket.io/index.js, /app/src/controllers/admin/settings.js, /app/src/views/admin/settings/advanced.tpl, /app/public/language/en-US/admin/settings/advanced.json, /app/src/groups/update.js, /app/src/routes/admin.js
+Last confirmed Write/Edit: @831->832 main Edit /app/src/routes/admin.js
+Post-last-edit checks: 0 of 0 detected checks
+Local Bash timeline (showing 3 of 3):
+  @179->181 sub pre-edit shell | ls -la /app/src/ 2>/dev/null || echo "No src/ directory" -> no recognized summary
+  @211->213 sub pre-edit shell | ls -la /app/src/groups/ -> no recognized summary
+  @653->654 main pre-edit shell | cat -A /app/src/views/admin/settings/advanced.tpl | head -30 -> no recognized summary
+
+Final patch (r1): 8 files changed, +43 added / -0 removed
+  install/data/defaults.json (+1 / -0)
+  public/language/en-US/admin/settings/advanced.json (+2 / -0)
+  src/controllers/admin/settings.js (+7 / -0)
+  src/groups/update.js (+4 / -0)
+  src/middleware/maintenance.js (+9 / -0)
+  src/routes/admin.js (+1 / -0)
+  src/socket.io/index.js (+8 / -0)
+  src/views/admin/settings/advanced.tpl (+11 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 176/176

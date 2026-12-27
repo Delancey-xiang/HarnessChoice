@@ -1,0 +1,25 @@
+{
+  "verified": {
+    "explicit_interface_cards": 18,
+    "cards": 40,
+    "archives": 120,
+    "uses": 2279,
+    "bash": 545,
+    "shown": 194,
+    "checks": 184,
+    "checks_in_reserved_tail": 85
+  },
+  "untouched": 8,
+  "bundles": {
+    "flash": {
+      "v1": 76024,
+      "v2": 81820,
+      "sha256": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12"
+    },
+    "plus": {
+      "v1": 65300,
+      "v2": 69753,
+      "sha256": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50"
+    }
+  }
+}

@@ -1,0 +1,669 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事实卡对照 · T03 和 T15</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#172d38;font:15px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{width:min(1140px,96%);margin:0 auto;padding:28px 10px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:.01em}
+header b{color:#087367;font-size:13px;letter-spacing:.08em}
+header span{color:#195d52;background:#def1e9;border-radius:24px;padding:5px 15px;font-size:13px}
+.intro,footer{color:#435c69;font-size:14px;margin-top:9px}section{margin:19px 0 0;background:#fff;border:1px solid #d9e3e6;border-radius:15px;padding:18px 22px 12px}
+h2{font-size:19px;display:inline-block}h2 span{font-size:14px;color:#526a73;padding-left:8px;font-weight:500}
+.pick{float:right;font-size:14px;background:#eef3f4;border-radius:10px;padding:3px}
+label{cursor:pointer;display:inline-block;min-width:62px;text-align:center;font-weight:600;padding:3px 12px;color:#576b74;border-radius:8px}
+input{position:absolute;opacity:0;pointer-events:none}
+#f3:checked~.pick [for=f3],#p3:checked~.pick [for=p3],#f15:checked~.pick [for=f15],#p15:checked~.pick [for=p15]{color:#fff;background:#086b62}
+input:focus-visible~.pick{outline:2px solid #226be0}
+#f3:checked~.plus,#p3:checked~.flash,#f15:checked~.plus,#p15:checked~.flash{display:none}
+article{clear:both;padding-top:13px}.cols,.original{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:15px}
+.prev,.next{padding:13px 15px;border-radius:10px}.prev{background:#f4f6f8}.next{background:#eff8f5}
+h3{font-size:15px;margin-bottom:8px}small{display:inline-block;margin-right:8px;border-radius:6px;background:#e0e6eb;color:#40576a;padding:0px 7px;font:600 13px/1.7 ui-monospace,monospace}
+.next small{background:#cfeae2;color:#086b62}
+.snippet{color:#4c6170;line-height:1.45;font-size:12px;margin-top:9px}
+.snippet code{display:block;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+ul{padding:0;margin:0;list-style:none}li{display:grid;grid-template-columns:64px minmax(96px,1fr) minmax(118px,1.18fr);align-items:start;gap:8px;padding:5px 0;font-size:14px}
+li code{font-size:12px;color:#466171;padding-top:2px}
+li strong{font-weight:550}.good strong{color:#076653}.warn strong{color:#994311}.grade{border-top:1px solid #cfe3dd;margin-top:7px;padding-top:9px;color:#263d49;font-size:14px}
+.meaning{padding:12px 2px 9px;color:#153d4c;font-weight:500}
+details{border-top:1px solid #e0e7ea}summary{cursor:pointer;font-size:13px;padding:9px 0 2px;color:#386474}
+.original{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0}
+pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f9;border-radius:8px;padding:13px;max-height:65vh;overflow:auto}
+footer{margin:18px 0;font-size:13px}
+@media(max-width:740px){main{width:100%;padding:16px 10px}section{padding:14px}.cols,.original{grid-template-columns:minmax(0,1fr)}.pick{float:none;display:table;margin-top:9px}li{grid-template-columns:55px 1fr;gap:1px 6px}li strong{grid-column:2}.prev,.next{padding:12px}.cols{gap:10px}h2 span{display:block;padding-left:0}}
+@media print{main{width:100%;padding:0}section{break-inside:avoid}.pick,details{display:none}.cols{grid-template-columns:40fr 60fr}}
+</style></head><body><main>
+<header><div><b>TRAIN20　/　H0　/　R1</b><h1>事实卡修改前后对照</h1></div><span>仅离线提取 · 官方成绩未变</span></header>
+<p class="intro">同一条轨迹，两种摘要。切换 Flash 和 Plus 可查看另一执行模型。下表按消息顺序摘录，完整英文原文可展开。</p>
+<section><h2>T03 <span>Teleport · 修改后重试</span></h2>
+    <input type="radio" name="m3" id="f3" checked>
+    <input type="radio" name="m3" id="p3" >
+    <div class="pick"><label for="f3">Flash</label><label for="p3">Plus</label></div>
+    <article class="flash" id="case3-flash">
+    <div class="cols"><div class="prev">
+    <h3><small>v1</small>原来的摘要</h3>
+    <p>两次相同命令合成一行，显示了第一次报错。中间编辑和最后的 PASS 都看不到。</p>
+    <div class="snippet"><b>卡片原文节选</b><code>go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go te...uth/keystore/... -v 2&gt;&amp;1 (x2) -&gt; is_error: Exit code 2 lib/auth/keystore/raw.go:.../lib/auth/keystore 2.283s</code></div>
+    </div><div class="next"><h3><small>v2</small>最后一次编辑前后</h3>
+    <ul><li class="warn" title="go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go test ./lib/auth/keystore/... -v 2&gt;&amp;1 → exit 2: lib/auth/keystore/raw.go:60:2: cannot use st...eyStore) as type KeyStore in return argument:"><code>@1172</code><span>构建并测试</span><strong>失败，退出码 2</strong></li><li class="edit" title="Last confirmed Write/Edit: @1195-&gt;1196 main Edit /app/lib/auth/keystore/raw.go"><code>@1195</code><span>编辑 raw.go</span><strong>修改已记录</strong></li><li class="good" title="go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go test ./lib/auth/keystore/... -v 2&gt;&amp;1 → PASS (local package)"><code>@1207</code><span>重跑同一命令</span><strong>本地包测试通过</strong></li></ul>
+    <div class="grade"><b>事后官方必测</b>　0/2 · 编译时找不到 keystore.KeyType</div>
+    </div></div><p class="meaning">可以确认改完后又测过。局部测试通过仍不足以证明原题要求的接口完整。</p>
+    <details><summary>展开两版完整事实卡　·　Flash T03</summary>
+    <div class="original"><div><b>v1</b><pre>=== T03 | instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12 ===
+Official score: r1=FAIL | 3-rep passes: 1/3 (r1=F, r2=P, r3=F)
+Agent end state (r1): end_turn (num_turns=75)
+
+Task summary:
+A code repository is available in the `/app` directory. Your task is to implement the changes necessary to satisfy the following Pull Request (PR) description:
+
+&lt;pr_description&gt;
+# Title
+Cryptographic key operations in the auth service have no common key store abstraction
+
+## Description
+The auth service generates RSA keys and parses the private keys held by a `CertAuthority` in place, at each point where a signer for SSH, TLS or JWT is needed. There is no single `KeyStore` abstraction through which a key can be generated, its signer retrieved again from the identifier it was issued under, a key deleted, or the SSH, TLS and JWT signing material of a certificate authority selected. Key storage is therefore tied to the rest of the authentication code, and a different key backend, such as an HSM or a cloud key manager, cannot be introduced without touching every consumer. An initial backend for keys held in raw PEM-encoded form is missing as well.
+
+## Requirements
+- When a raw key store is constructed from a configuration that carries an RSA key pair source, construction must return a usable, non-nil store.
+
+- The key pair source of that configuration must be a function that takes a passphrase string and returns PEM-encoded private key bytes, public key bytes and an error, so that the existing RSA key pair generator of the `native` package can be supplied unchanged.
+
+- When a key i
+... [truncated, total 8389 chars]
+
+Official verifier outcome (r1):
+Required tests passed: 0/2 | Passed tests: 0 | Missing tests: 2
+  [no recorded result in output.json] TestKeyStore
+  [no recorded result in output.json] TestKeyStore/raw_keystore
+Run script stderr:
+  lib/auth/keystore/keystore_test.go:204:24: undefined: keystore.KeyType
+  lib/auth/keystore/keystore_test.go:212:17: undefined: keystore.KeyType
+  lib/auth/keystore/keystore_test.go:220:24: undefined: keystore.KeyType
+
+Tool usage (r1):
+Tools: Bash=20 (err=6), Read=24 (err=0), Glob=1 (err=0), Grep=21 (err=0), Write=4 (err=0), Edit=17 (err=2), Agent=1 (err=0), TaskOutput=1 (err=0), TaskNotifications=5
+Modified files (3): /app/lib/auth/keystore/keystore.go, /app/lib/auth/keystore/raw.go, /app/lib/auth/keystore/raw_test.go
+Key Bash commands (showing 10 of 20):
+  ls -la /app -&gt; no error reported
+  ls -la /app/lib -&gt; no error reported
+  go build ./lib/auth/keystore/... 2&gt;&amp;1 -&gt; is_error: Exit code 2 lib/auth/keystore/keystore.g...pected [, expecting (
+  go build ./lib/auth/keystore/... 2&gt;&amp;1 (x2) -&gt; is_error: Exit code 2 lib/auth/keystore/keystor...KCS11 / no error reported
+  go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; is_error: Exit code 2 lib/auth/keystore/raw_test.go:170:34: undefined: rsa
+  go test ./lib/auth/keystore/... 2&gt;&amp;1 | head -50 -&gt; lib/auth/keystore/raw_test.go:170:34: undefined: rsa
+  go test ./lib/auth/keystore/... -v 2&gt;&amp;1 | head -80 -&gt; lib/auth/keystore/raw_test.go:181:14: pubKey.Ve...o field or method Verify)
+  go test ./lib/auth/keystore/... -v 2&gt;&amp;1 (x3) -&gt; is_error: Exit code 2 FAIL github.com/gravitati.../lib/auth/keystore 1.870s
+  go build ./lib/auth/keystore/... 2&gt;&amp;1 -&gt; no error reported
+  go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go te...uth/keystore/... -v 2&gt;&amp;1 (x2) -&gt; is_error: Exit code 2 lib/auth/keystore/raw.go:.../lib/auth/keystore 2.283s
+
+Final patch (r1): 3 files changed, +547 added / -0 removed
+  lib/auth/keystore/keystore.go (+132 / -0)
+  lib/auth/keystore/raw.go (+176 / -0)
+  lib/auth/keystore/raw_test.go (+239 / -0)
+diff --git a/lib/auth/keystore/keystore.go b/lib/auth/keystore/keystore.go
+new file mode 100644
+index 000000000..66a5a13d3
+--- /dev/null
++++ b/lib/auth/keystore/keystore.go
+@@ -0,0 +1,132 @@
++// Copyright 2025 Gravitational, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++// Package keystore provides a key store abstraction for cryptographic key operations
++// in the auth service.
++package keystore
++
++import (
++	&quot;crypto&quot;
++	&quot;crypto/x509&quot;
++	&quot;encoding/pem&quot;
++
++	&quot;github.com/gravitational/teleport/api/types&quot;
++	&quot;github.com/gravitational/trace&quot;
++	&quot;golang.org/x/crypto/ssh&quot;
++)
++
++// KeyStore is an interface for managing RSA cryptographic keys used by certificate
++// authorities. It provides methods for generating new keys, retrieving signers
++// from key identifiers, selecting signing material from CAs, and deleting keys.
++type KeyStore interface {
++	// GenerateRSA creates a new RSA private key and returns its identifier
++	// together with a signer for it. The ident
+... [truncated, total 18221 chars]</pre></div>
+    <div><b>v2</b><pre>=== T03 | instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12 ===
+Task summary: Cryptographic key operations in the auth service have no common key store abstraction
+Requirements:
+- When a raw key store is constructed from a configuration that carries an RSA key pair source, construction must return a usable, non-nil store.
+- The key pair source of that configuration must be a function that takes a passphrase string and returns PEM-encoded private key bytes, public key bytes and an error, so that the existing RSA key pair generator of the `native` package can be supplied unchanged.
+[... 16 requirement(s) omitted ...]
+- The keystore interface&#x27;s RSA key-generation method must be named exactly `GenerateRSA()` (not `GenerateRSAKey`, `GenerateRSAKeyPair`, or variants); callers invoke it by that exact name.
+New Interfaces:
+  lib/auth/keystore/keystore.go
+    lib/auth/keystore/keystore.go [file]
+    KeyStore.GenerateRSA [method] out=(keyID []byte, signer crypto.Signer, err error)
+    KeyStore.GetSigner [method] in=keyID []byte out=(crypto.Signer, error)
+    KeyStore.GetTLSCertAndSigner [method] in=ca types.CertAuthority out=([]byte, crypto.Signer, error)
+    KeyStore.GetSSHSigner [method] in=ca types.CertAuthority out=(ssh.Signer, error)
+    KeyStore.GetJWTSigner [method] in=ca types.CertAuthority out=(crypto.Signer, error)
+    KeyStore.DeleteKey [method] in=keyID []byte out=error
+    KeyType [function] in=key []byte out=types.PrivateKeyType
+  lib/auth/keystore/raw.go
+    lib/auth/keystore/raw.go [file]
+    RawConfig [struct]
+    NewRawKeyStore [function] in=config *RawConfig out=KeyStore
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=75)
+Tools: Bash=20 (err=6), Read=24 (err=0), Glob=1 (err=0), Grep=21 (err=0), Write=4 (err=0), Edit=17 (err=2), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=2, Bash failed=2
+Write/Edit paths (3): /app/lib/auth/keystore/keystore.go, /app/lib/auth/keystore/raw.go, /app/lib/auth/keystore/raw_test.go
+Last confirmed Write/Edit: @1195-&gt;1196 main Edit /app/lib/auth/keystore/raw.go
+Post-last-edit checks: 1 of 12 detected checks
+Local Bash timeline (showing 10 of 20):
+  @699-&gt;700 main pre-edit check | go build ./lib/auth/keystore/... 2&gt;&amp;1 -&gt; exit 2: lib/auth/keystore/keystore.go:67:9: const declaration cannot have type without expression
+  @786-&gt;787 main pre-edit check | go build ./lib/auth/keystore/... 2&gt;&amp;1 -&gt; exit 2: lib/auth/keystore/keystore.go:21:2: imported and not used: &quot;crypto/rand&quot;
+  @894-&gt;899 main pre-edit check | go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; exit 2: lib/auth/keystore/raw_test.go:170:34: undefined: rsa
+  @896-&gt;900 main pre-edit check | go test ./lib/auth/keystore/... 2&gt;&amp;1 | head -50 -&gt; output: lib/auth/keystore/raw_test.go:170:34: undefined: rsa
+  @917-&gt;918 main pre-edit check | go test ./lib/auth/keystore/... -v 2&gt;&amp;1 | head -80 -&gt; output: lib/auth/keystore/raw_test.go:181:14: pubKey.Ver...ype *rsa.PublicKey has no field or method Verify)
+  @957-&gt;960 main pre-edit check | go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; exit 1: Error: Received unexpected error:
+  @992-&gt;995 main pre-edit check | go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; PASS (local package)
+  @1055-&gt;1056 main pre-edit check | go build ./lib/auth/keystore/... 2&gt;&amp;1 -&gt; no output
+  @1172-&gt;1173 main pre-edit check | go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; exit 2: lib/auth/keystore/raw.go:60:2: cannot use st...eyStore) as type KeyStore in return argument:
+  @1207-&gt;1210 main post-edit check | go build ./lib/auth/keystore/... 2&gt;&amp;1 &amp;&amp; go test ./lib/auth/keystore/... -v 2&gt;&amp;1 -&gt; PASS (local package)
+
+Final patch (r1): 3 files changed, +547 added / -0 removed
+  lib/auth/keystore/keystore.go (+132 / -0)
+  lib/auth/keystore/raw.go (+176 / -0)
+  lib/auth/keystore/raw_test.go (+239 / -0)
+diff --git a/lib/auth/keystore/keystore.go b/lib/auth/keystore/keystore.go
+new file mode 100644
+index 000000000..66a5a13d3
+--- /dev/null
++++ b/lib/auth/keystore/keystore.go
+@@ -0,0 +1,132 @@
++// Copyright 2025 Gravitational, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++// Package keystore provides a key store abstraction for cryptographic key operations
++// in the auth service.
++package keystore
++
++import (
++	&quot;crypto&quot;
++	&quot;crypto/x509&quot;
++	&quot;encoding/pem&quot;
++
++	&quot;github.com/gravitational/teleport/api/types&quot;
++	&quot;github.com/gravitational/trace&quot;
++	&quot;golang.org/x/crypto/ssh&quot;
++)
++
++// KeyStore is an interface for managing RSA cryptographic keys used by certificate
++// authorities. It provides methods for generating new keys, retrieving signers
++// from key identifiers, selecting signing material from CAs, and deleting keys.
++type KeyStore interface {
++	// GenerateRSA creates a new RSA private key and returns its identifier
++	// together with a signer for it. The ident
+... [truncated, total 18221 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 1/3 (r1=F, r2=P, r3=F)
+Required tests passed: 0/2 | Missing tests: 2
+  [no recorded result in output.json] TestKeyStore
+  [no recorded result in output.json] TestKeyStore/raw_keystore
+Run script stderr:
+  lib/auth/keystore/keystore_test.go:204:24: undefined: keystore.KeyType
+  lib/auth/keystore/keystore_test.go:212:17: undefined: keystore.KeyType
+  lib/auth/keystore/keystore_test.go:220:24: undefined: keystore.KeyType</pre></div></div></details></article><article class="plus" id="case3-plus">
+    <div class="cols"><div class="prev">
+    <h3><small>v1</small>原来的摘要</h3>
+    <p>五次相同的测试调用被合并。行首显示早期错误，末次通过被截断。</p>
+    <div class="snippet"><b>卡片原文节选</b><code>go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 (x5) -&gt; is_error: Exit code 2 lib/auth/keystore/raw_tes.../lib/auth/keystore 5.492s</code></div>
+    </div><div class="next"><h3><small>v2</small>最后一次编辑前后</h3>
+    <ul><li class="warn" title="go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 → exit 1: Error: Received unexpected error:"><code>@1363</code><span>运行局部测试</span><strong>失败，退出码 1</strong></li><li class="edit" title="Last confirmed Write/Edit: @1542-&gt;1543 main Edit /app/lib/auth/keystore/raw_test.go"><code>@1542</code><span>编辑 raw_test.go</span><strong>修改已记录</strong></li><li class="good" title="go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 → PASS (local package)"><code>@1544</code><span>再运行局部测试</span><strong>本地包测试通过</strong></li><li class="edit" title="go build ./lib/auth/keystore/ &amp;&amp; go vet ./lib/auth/keystore/ → no output"><code>@1753</code><span>构建与静态检查</span><strong>未见输出</strong></li></ul>
+    <div class="grade"><b>事后官方必测</b>　2/2 · 两项均通过</div>
+    </div></div><p class="meaning">本地包测试有明确的通过记录。之后构建与静态检查未显示输出，两者分别记录。</p>
+    <details><summary>展开两版完整事实卡　·　Plus T03</summary>
+    <div class="original"><div><b>v1</b><pre>=== T03 | instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12 ===
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Agent end state (r1): end_turn (num_turns=56)
+
+Task summary:
+A code repository is available in the `/app` directory. Your task is to implement the changes necessary to satisfy the following Pull Request (PR) description:
+
+&lt;pr_description&gt;
+# Title
+Cryptographic key operations in the auth service have no common key store abstraction
+
+## Description
+The auth service generates RSA keys and parses the private keys held by a `CertAuthority` in place, at each point where a signer for SSH, TLS or JWT is needed. There is no single `KeyStore` abstraction through which a key can be generated, its signer retrieved again from the identifier it was issued under, a key deleted, or the SSH, TLS and JWT signing material of a certificate authority selected. Key storage is therefore tied to the rest of the authentication code, and a different key backend, such as an HSM or a cloud key manager, cannot be introduced without touching every consumer. An initial backend for keys held in raw PEM-encoded form is missing as well.
+
+## Requirements
+- When a raw key store is constructed from a configuration that carries an RSA key pair source, construction must return a usable, non-nil store.
+
+- The key pair source of that configuration must be a function that takes a passphrase string and returns PEM-encoded private key bytes, public key bytes and an error, so that the existing RSA key pair generator of the `native` package can be supplied unchanged.
+
+- When a key i
+... [truncated, total 8389 chars]
+
+Official verifier outcome (r1):
+Required tests passed: 2/2
+
+Tool usage (r1):
+Tools: Bash=9 (err=4), Read=15 (err=0), Glob=3 (err=1), Grep=33 (err=0), Write=3 (err=0), Edit=13 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0), TaskNotifications=7
+Modified files (3): /app/lib/auth/keystore/keystore.go, /app/lib/auth/keystore/raw.go, /app/lib/auth/keystore/raw_test.go
+Key Bash commands (showing 4 of 9):
+  find /app/lib/auth -type f 2&gt;/dev/null | head -100 -&gt; no error reported
+  go build ./lib/auth/keystore/ -&gt; no error reported
+  go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 (x5) -&gt; is_error: Exit code 2 lib/auth/keystore/raw_tes.../lib/auth/keystore 5.492s
+  go build ./lib/auth/keystore/ &amp;&amp; go vet ./lib/auth/keystore/ -&gt; no error reported
+
+Final patch (r1): 3 files changed, +840 added / -0 removed
+  lib/auth/keystore/keystore.go (+158 / -0)
+  lib/auth/keystore/raw.go (+163 / -0)
+  lib/auth/keystore/raw_test.go (+519 / -0)</pre></div>
+    <div><b>v2</b><pre>=== T03 | instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12 ===
+Task summary: Cryptographic key operations in the auth service have no common key store abstraction
+Requirements:
+- When a raw key store is constructed from a configuration that carries an RSA key pair source, construction must return a usable, non-nil store.
+- The key pair source of that configuration must be a function that takes a passphrase string and returns PEM-encoded private key bytes, public key bytes and an error, so that the existing RSA key pair generator of the `native` package can be supplied unchanged.
+[... 16 requirement(s) omitted ...]
+- The keystore interface&#x27;s RSA key-generation method must be named exactly `GenerateRSA()` (not `GenerateRSAKey`, `GenerateRSAKeyPair`, or variants); callers invoke it by that exact name.
+New Interfaces:
+  lib/auth/keystore/keystore.go
+    lib/auth/keystore/keystore.go [file]
+    KeyStore.GenerateRSA [method] out=(keyID []byte, signer crypto.Signer, err error)
+    KeyStore.GetSigner [method] in=keyID []byte out=(crypto.Signer, error)
+    KeyStore.GetTLSCertAndSigner [method] in=ca types.CertAuthority out=([]byte, crypto.Signer, error)
+    KeyStore.GetSSHSigner [method] in=ca types.CertAuthority out=(ssh.Signer, error)
+    KeyStore.GetJWTSigner [method] in=ca types.CertAuthority out=(crypto.Signer, error)
+    KeyStore.DeleteKey [method] in=keyID []byte out=error
+    KeyType [function] in=key []byte out=types.PrivateKeyType
+  lib/auth/keystore/raw.go
+    lib/auth/keystore/raw.go [file]
+    RawConfig [struct]
+    NewRawKeyStore [function] in=config *RawConfig out=KeyStore
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=56)
+Tools: Bash=9 (err=4), Read=15 (err=0), Glob=3 (err=1), Grep=33 (err=0), Write=3 (err=0), Edit=13 (err=0), Agent=1 (err=0), TaskOutput=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=2, Bash failed=4
+Write/Edit paths (3): /app/lib/auth/keystore/keystore.go, /app/lib/auth/keystore/raw.go, /app/lib/auth/keystore/raw_test.go
+Last confirmed Write/Edit: @1542-&gt;1543 main Edit /app/lib/auth/keystore/raw_test.go
+Post-last-edit checks: 2 of 7 detected checks
+Local Bash timeline (showing 4 of 9):
+  @982-&gt;985 main pre-edit check | go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 -&gt; exit 2: lib/auth/keystore/raw_test.go:204:13: undefined: types.NewCertAuthorityV2
+  @1363-&gt;1366 main pre-edit check | go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 -&gt; exit 1: Error: Received unexpected error:
+  @1544-&gt;1547 main post-edit check | go test -v -run Test ./lib/auth/keystore/ 2&gt;&amp;1 -&gt; PASS (local package)
+  @1753-&gt;1756 main post-edit check | go build ./lib/auth/keystore/ &amp;&amp; go vet ./lib/auth/keystore/ -&gt; no output
+
+Final patch (r1): 3 files changed, +840 added / -0 removed
+  lib/auth/keystore/keystore.go (+158 / -0)
+  lib/auth/keystore/raw.go (+163 / -0)
+  lib/auth/keystore/raw_test.go (+519 / -0)
+
+Official verifier outcome (after execution):
+Official score: r1=PASS | 3-rep passes: 3/3 (r1=P, r2=P, r3=P)
+Required tests passed: 2/2</pre></div></div></details></article></section><section><h2>T15 <span>qutebrowser · 筛选测试与官方验收</span></h2>
+    <input type="radio" name="m15" id="f15" >
+    <input type="radio" name="m15" id="p15" checked>
+    <div class="pick"><label for="f15">Flash</label><label for="p15">Plus</label></div>
+    <article class="plus" id="case15-plus">
+    <div class="cols"><div class="prev">
+    <h3><small>v1</small>原来的摘要</h3>
+    <p>摘要留下了早期失败与单个用例的 86% 进度。两次筛选测试的最终统计都未展示。</p>
+    <div class="snippet"><b>卡片原文节选</b><code>python -m pytest tests/unit/utils/test_urlutils.p... not pac&quot; 2&gt;&amp;1 | tail -120 -&gt; tests/unit/utils/test_urlutils.py::TestInvalidU...alse-False] PASSED [ 86%]</code></div>
+    </div><div class="next"><h3><small>v2</small>最后一次编辑前后</h3>
+    <ul><li class="edit" title="Last confirmed Write/Edit: @14918-&gt;14919 main Edit /app/tests/unit/utils/test_urlutils.py"><code>@14918</code><span>编辑 test_urlutils.py</span><strong>修改了测试文件</strong></li><li class="warn" title="python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2&gt;&amp;1 | tail -80 → ABORTED"><code>@14947</code><span>运行 pytest</span><strong>进程中止</strong></li><li class="good" title="python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning --ignore-glob=&#x27;*proxy*&#x27; -k &quot;not proxy and not pac&quot; 2&gt;&amp;1 | tail -120 → 202 passed, 1 skipped, 13 deselected in 1.78s"><code>@14964</code><span>筛选后再测</span><strong>202 通过，1 跳过，13 未选</strong></li><li class="good" title="python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning -k &quot;not proxy and not pac&quot; 2&gt;&amp;1 | tail -20 → 202 passed, 1 skipped, 13 deselected in 1.92s"><code>@15655</code><span>再次筛选测试</span><strong>202 通过，1 跳过，13 未选</strong></li></ul>
+    <div class="grade"><b>事后官方必测</b>　245/247 · 两项 open_base_url 用例未过</div>
+    </div></div><p class="meaning">最后一次用了 -k "not proxy and not pac"。本地筛选范围与官方必测范围不同，无法据此推断执行时已看到官方的两项失败。</p>
+    <details><summary>展开两版完整事实卡　·　Plus T15</summary>
+    <div class="original"><div><b>v1</b><pre>=== T15 | instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d ===
+Official score: r1=FAIL | 3-rep passes: 2/3 (r1=F, r2=P, r3=P)
+Agent end state (r1): end_turn (num_turns=32)
+
+Task summary:
+A code repository is available in the `/app` directory. Your task is to implement the changes necessary to satisfy the following Pull Request (PR) description:
+
+&lt;pr_description&gt;
+## Title
+Address Bar Incorrectly Handles Search Terms with Special Characters and Spaces
+
+## Description
+When search terms containing spaces or special characters are typed in the address bar, the browser sometimes treats them as URLs instead of search queries. This causes navigation errors or unexpected behavior where a search was intended. The address bar does not reliably distinguish between URLs and search terms, especially when the input contains encoded characters or unusual formatting.
+
+## Requirements
+- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.
+
+- When constructing a search URL, use the engine&#x27;s template only if a query term is provided. Format the configured engine template with the URL-quoted term and do not replace the result with the base URL of the term even when the term itself is a searchengine key.
+
+- When `url.open_base_url` is `True` and the input is a single-word string equal to a key in `url.searchengines`, `is_url` must return `False`, including when `url.auto_search` is `never`.
+
+- `is_url` must return `False` for inputs whose username or host con
+... [truncated, total 4357 chars]
+
+Official verifier outcome (r1):
+Required tests passed: 245/247 | Passed tests: 245 | Missing tests: 2
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-with-dash-www.example.org]
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-www.qutebrowser.org]
+
+Tool usage (r1):
+Tools: Bash=20 (err=1), Read=26 (err=0), Glob=5 (err=0), Grep=17 (err=0), Write=0 (err=0), Edit=7 (err=0), Agent=1 (err=0), TaskNotifications=5
+Modified files (2): /app/qutebrowser/utils/urlutils.py, /app/tests/unit/utils/test_urlutils.py
+Key Bash commands (showing 10 of 20):
+  ls -la /app/qutebrowser/utils/ -&gt; -rw-r--r-- 1 root 1001 2647 Jun 19 2026 error.py
+  python -m pytest tests/unit/utils/test_urlutils.py -x -v 2&gt;&amp;1 | head -120 -&gt; no error reported
+  python -m pytest tests/unit/utils/test_urlutils.p...n8Warning 2&gt;&amp;1 | head -150 -&gt; tests/unit/utils/test_urlutils.py::TestFuzzyUrl...tValueError] FAILED [ 5%]
+  python -m pytest tests/unit/utils/test_urlutils.p...In8Warning 2&gt;&amp;1 | tail -80 -&gt; tests/unit/utils/test_urlutils.py::test_get_sea...rowser.org] FAILED [ 20%]
+  python -m pytest tests/unit/utils/test_urlutils.p...In8Warning 2&gt;&amp;1 | tail -60 -&gt; tests/unit/utils/test_urlutils.py::test_get_sea...rowser.org] FAILED [ 20%]
+  python -m pytest tests/unit/utils/test_urlutils.p...In8Warning 2&gt;&amp;1 | tail -80 -&gt; tests/unit/utils/test_urlutils.py::TestProxyFro...tal Python error: Aborted
+  python -m pytest tests/unit/utils/test_urlutils.p... not pac&quot; 2&gt;&amp;1 | tail -120 -&gt; tests/unit/utils/test_urlutils.py::TestInvalidU...alse-False] PASSED [ 86%]
+  python3 -c &quot; from PyQt5.QtCore import QUrl # Test punycode form url = QUrl.fromUserInput...t:&#x27;, url4.host(), &#x27;valid:&#x27;, url4.isValid()) &quot; -&gt; no error reported
+  python3 -c &quot; import sys sys.path.insert(0, &#x27;.&#x27;) # ...ype(e).__name__, str(e)) &quot; -&gt; is_error: Exit code 1 AttributeError: module &#x27;qute...d you mean: &#x27;Config&#x27;?
+  git diff -&gt; except ValueError:
+
+Final patch (r1): 2 files changed, +51 added / -35 removed
+  qutebrowser/utils/urlutils.py (+50 / -14)
+  tests/unit/utils/test_urlutils.py (+1 / -21)
+diff --git a/qutebrowser/utils/urlutils.py b/qutebrowser/utils/urlutils.py
+index 0f06d0b15..2bbf7cc82 100644
+--- a/qutebrowser/utils/urlutils.py
++++ b/qutebrowser/utils/urlutils.py
+@@ -115,12 +115,6 @@ def _get_search_url(txt: str) -&gt; QUrl:
+     template = config.val.url.searchengines[engine]
+     quoted_term = urllib.parse.quote(term, safe=&#x27;&#x27;)
+     url = qurl_from_user_input(template.format(quoted_term))
+-
+-    if config.val.url.open_base_url and term in config.val.url.searchengines:
+-        url = qurl_from_user_input(config.val.url.searchengines[term])
+-        url.setPath(None)  # type: ignore
+-        url.setFragment(None)  # type: ignore
+-        url.setQuery(None)  # type: ignore
+     qtutils.ensure_valid(url)
+     return url
+ 
+@@ -148,7 +142,32 @@ def _is_url_naive(urlstr: str) -&gt; bool:
+         return False
+ 
+     host = url.host()
+-    return &#x27;.&#x27; in host and not host.endswith(&#x27;.&#x27;)
++    if not host or not host.rstrip(&#x27;.&#x27;) or host.endswith(&#x27;.&#x27;):
++        return False
++
++    # Check for invalid TLDs and forbidden characters in host parts
++    # Each label must be non-empty and contain only valid characters
++    # (no underscores, dashes only within labels, etc.)
++    # Strip port if present for TLD validation
++    host_labels = host.rstrip(&#x27;.&#x27;).split(&#x27;.&#x27;)
++    if len(host_labels) &lt; 2:
++        return False
++
++    tld = host_labels[-1]
++    # TLD must not contain underscores or other invalid characters
++    if &#x27;_&#x27; in tld:
++        return False
++    # TLD must not be pur
+... [truncated, total 5688 chars]</pre></div>
+    <div><b>v2</b><pre>=== T15 | instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d ===
+Task summary: Address Bar Incorrectly Handles Search Terms with Special Characters and Spaces
+Requirements:
+- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.
+- When constructing a search URL, use the engine&#x27;s template only if a query term is provided. Format the configured engine template with the URL-quoted term and do not replace the result with the base URL of the term even when the term itself is a searchengine key.
+- When `url.open_base_url` is `True` and the input is a single-word string equal to a key in `url.searchengines`, `is_url` must return `False`, including when `url.auto_search` is `never`.
+- `is_url` must return `False` for inputs whose username or host contains a literal space under both `dns` and `naive` autosearch modes.
+[... 8 requirement(s) omitted ...]
+- Under `url.auto_search=&#x27;naive&#x27;`, `is_url` must accept internationalized hostnames: both the punycode form `xn--fiqs8s.xn--fiqs8s` and its Unicode form `\u4E2D\u56FD.\u4E2D\u56FD` (a Chinese TLD) must return `True`, as must `existing-tld.domains`, while `example.search_string` and `example_search.string` still return `False`.
+New Interfaces:
+No new interfaces are introduced
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=32)
+Tools: Bash=20 (err=1), Read=26 (err=0), Glob=5 (err=0), Grep=17 (err=0), Write=0 (err=0), Edit=7 (err=0), Agent=1 (err=0)
+Task notifications: Agent completed=1, Bash completed=4
+Write/Edit paths (2): /app/qutebrowser/utils/urlutils.py, /app/tests/unit/utils/test_urlutils.py
+Last confirmed Write/Edit: @14918-&gt;14919 main Edit /app/tests/unit/utils/test_urlutils.py
+Post-last-edit checks: 3 of 7 detected checks
+Local Bash timeline (showing 10 of 20):
+  @151-&gt;154 sub pre-edit shell | ls -la /app/qutebrowser/utils/ -&gt; no recognized summary
+  @1202-&gt;1205 sub pre-edit shell | grep -n &#x27;def open&#x27; /app/qutebrowser/browser/commands.py -&gt; no recognized summary
+  @8399-&gt;8400 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v 2&gt;&amp;1 | head -120 -&gt; no recognized summary
+  @8410-&gt;8413 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2&gt;&amp;1 | head -150 -&gt; 1 failed, 10 passed, 3 rerun in 0.57s
+  @8522-&gt;8523 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2&gt;&amp;1 | tail -80 -&gt; 1 failed, 44 passed, 3 rerun in 0.70s
+  @14115-&gt;14116 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2&gt;&amp;1 | tail -60 -&gt; 1 failed, 44 passed, 3 rerun in 0.71s
+  @14947-&gt;14950 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -x -v -W ignore::pytest.PytestRemovedIn8Warning 2&gt;&amp;1 | tail -80 -&gt; ABORTED
+  @14964-&gt;14967 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning --ignore-glob=&#x27;*proxy*&#x27; -k &quot;not proxy and not pac&quot; 2&gt;&amp;1 | tail -120 -&gt; 202 passed, 1 skipped, 13 deselected in 1.78s
+  @15655-&gt;15658 main post-edit check | python -m pytest tests/unit/utils/test_urlutils.py -v -W ignore::pytest.PytestRemovedIn8Warning -k &quot;not proxy and not pac&quot; 2&gt;&amp;1 | tail -20 -&gt; 202 passed, 1 skipped, 13 deselected in 1.92s
+  @15838-&gt;15839 main post-edit shell | git diff -&gt; no recognized summary
+
+Final patch (r1): 2 files changed, +51 added / -35 removed
+  qutebrowser/utils/urlutils.py (+50 / -14)
+  tests/unit/utils/test_urlutils.py (+1 / -21)
+diff --git a/qutebrowser/utils/urlutils.py b/qutebrowser/utils/urlutils.py
+index 0f06d0b15..2bbf7cc82 100644
+--- a/qutebrowser/utils/urlutils.py
++++ b/qutebrowser/utils/urlutils.py
+@@ -115,12 +115,6 @@ def _get_search_url(txt: str) -&gt; QUrl:
+     template = config.val.url.searchengines[engine]
+     quoted_term = urllib.parse.quote(term, safe=&#x27;&#x27;)
+     url = qurl_from_user_input(template.format(quoted_term))
+-
+-    if config.val.url.open_base_url and term in config.val.url.searchengines:
+-        url = qurl_from_user_input(config.val.url.searchengines[term])
+-        url.setPath(None)  # type: ignore
+-        url.setFragment(None)  # type: ignore
+-        url.setQuery(None)  # type: ignore
+     qtutils.ensure_valid(url)
+     return url
+ 
+@@ -148,7 +142,32 @@ def _is_url_naive(urlstr: str) -&gt; bool:
+         return False
+ 
+     host = url.host()
+-    return &#x27;.&#x27; in host and not host.endswith(&#x27;.&#x27;)
++    if not host or not host.rstrip(&#x27;.&#x27;) or host.endswith(&#x27;.&#x27;):
++        return False
++
++    # Check for invalid TLDs and forbidden characters in host parts
++    # Each label must be non-empty and contain only valid characters
++    # (no underscores, dashes only within labels, etc.)
++    # Strip port if present for TLD validation
++    host_labels = host.rstrip(&#x27;.&#x27;).split(&#x27;.&#x27;)
++    if len(host_labels) &lt; 2:
++        return False
++
++    tld = host_labels[-1]
++    # TLD must not contain underscores or other invalid characters
++    if &#x27;_&#x27; in tld:
++        return False
++    # TLD must not be pur
+... [truncated, total 5688 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 2/3 (r1=F, r2=P, r3=P)
+Required tests passed: 245/247 | Missing tests: 2
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-with-dash-www.example.org]
+  [FAILED] tests/unit/utils/test_urlutils.py::test_get_search_url_open_base_url[test-www.qutebrowser.org]</pre></div></div></details></article><article class="flash" id="case15-flash">
+    <div class="cols"><div class="prev">
+    <h3><small>v1</small>原来的摘要</h3>
+    <p>摘要展示了早期失败及单个用例的 89% 进度，缺少最后一次修改后的关键输出。</p>
+    <div class="snippet"><b>卡片原文节选</b><code>python -m pytest &quot;tests/unit/utils/test_urlutils....ionWarning 2&gt;&amp;1 | tail -30 -&gt; tests/unit/utils/test_urlutils.py::TestInvalidU...alse-False] PASSED [ 89%]</code></div>
+    </div><div class="next"><h3><small>v2</small>最后一次编辑前后</h3>
+    <ul><li class="edit" title="Last confirmed Write/Edit: @1993-&gt;1994 main Edit /app/qutebrowser/utils/urlutils.py"><code>@1993</code><span>编辑 urlutils.py</span><strong>修改了源码</strong></li><li class="good" title="python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; -k &quot;not (proxy_from_url or same_domain)&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -15 → 197 passed, 1 skipped, 20 deselected in 1.73s"><code>@2068</code><span>筛选后再测</span><strong>197 通过，1 跳过，20 未选</strong></li><li class="edit" title="python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; &quot;tests/unit/config/&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -30 → no recognized summary"><code>@2201</code><span>扩大测试范围</span><strong>未识别到最终汇总</strong></li><li class="warn" title="python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; --no-cov -W ignore::DeprecationWarning -q 2&gt;&amp;1 | grep -E &quot;(passed|failed|error)&quot; | tail -5 → ABORTED"><code>@2217</code><span>再次检查</span><strong>进程中止</strong></li><li class="edit" title="python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; &quot;tests/unit/config/test_config.py&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | grep -E &quot;(PASSED|FAILED)&quot; | tail -50 → progress only [ 60%]"><code>@2219</code><span>另一次检查</span><strong>只看到 60% 进度</strong></li></ul>
+    <div class="grade"><b>事后官方必测</b>　245/247 · 两项国际化域名用例未过</div>
+    </div></div><p class="meaning">筛选测试有通过记录，后续检查出现中止或缺少完整结果。Flash 与 Plus 的通过数相同，未通过的用例不同。</p>
+    <details><summary>展开两版完整事实卡　·　Flash T15</summary>
+    <div class="original"><div><b>v1</b><pre>=== T15 | instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d ===
+Official score: r1=FAIL | 3-rep passes: 0/3 (r1=F, r2=F, r3=F)
+Agent end state (r1): end_turn (num_turns=71)
+
+Task summary:
+A code repository is available in the `/app` directory. Your task is to implement the changes necessary to satisfy the following Pull Request (PR) description:
+
+&lt;pr_description&gt;
+## Title
+Address Bar Incorrectly Handles Search Terms with Special Characters and Spaces
+
+## Description
+When search terms containing spaces or special characters are typed in the address bar, the browser sometimes treats them as URLs instead of search queries. This causes navigation errors or unexpected behavior where a search was intended. The address bar does not reliably distinguish between URLs and search terms, especially when the input contains encoded characters or unusual formatting.
+
+## Requirements
+- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.
+
+- When constructing a search URL, use the engine&#x27;s template only if a query term is provided. Format the configured engine template with the URL-quoted term and do not replace the result with the base URL of the term even when the term itself is a searchengine key.
+
+- When `url.open_base_url` is `True` and the input is a single-word string equal to a key in `url.searchengines`, `is_url` must return `False`, including when `url.auto_search` is `never`.
+
+- `is_url` must return `False` for inputs whose username or host con
+... [truncated, total 4357 chars]
+
+Official verifier outcome (r1):
+Required tests passed: 245/247 | Passed tests: 245 | Missing tests: 2
+  [FAILED] tests/unit/utils/test_urlutils.py::test_is_url[naive-True-True-True-xn--fiqs8s.xn--fiqs8s]
+  [FAILED] tests/unit/utils/test_urlutils.py::test_is_url[naive-True-True-True-\u4e2d\u56fd.\u4e2d\u56fd]
+
+Tool usage (r1):
+Tools: Bash=37 (err=2), Read=11 (err=1), Glob=2 (err=0), Grep=6 (err=0), Write=0 (err=0), Edit=14 (err=0), Agent=0 (err=0), TaskNotifications=9
+Modified files (2): /app/qutebrowser/utils/urlutils.py, /app/tests/unit/utils/test_urlutils.py
+Key Bash commands (showing 10 of 37):
+  python -m pytest tests/unit/utils/test_urlutils.p...onWarning 2&gt;&amp;1 | head -300 -&gt; tests/unit/utils/test_urlutils.py::TestFuzzyUrl...True-QtValueError] FAILED
+  python -m pytest tests/unit/utils/test_urlutils.p...onWarning 2&gt;&amp;1 | head -400 -&gt; tests/unit/utils/test_urlutils.py::test_is_url[...lse-http://foobar] FAILED
+  python -m pytest tests/unit/utils/test_urlutils.p...onWarning 2&gt;&amp;1 | head -300 -&gt; tests/unit/utils/test_urlutils.py::test_is_url[...lse-http://foobar] FAILED
+  python -m pytest tests/unit/utils/test_urlutils.p...onWarning 2&gt;&amp;1 | head -400 -&gt; tests/unit/utils/test_urlutils.py::test_is_url[...om oatmeal raisin] FAILED
+  python -m pytest tests/unit/utils/test_urlutils.p...ionWarning 2&gt;&amp;1 | tail -50 -&gt; tests/unit/utils/test_urlutils.py::test_is_url[...rue-False-foo bar] FAILED
+  python -m pytest tests/unit/utils/test_urlutils.p...ionWarning 2&gt;&amp;1 | tail -80 -&gt; This application failed to start because no Qt ...ion may fix this problem.
+  python -m pytest tests/unit/utils/test_urlutils.py --...onWarning -q 2&gt;&amp;1 | tail -30 -&gt; ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
+  python -m pytest &quot;tests/unit/utils/test_urlutils....ionWarning 2&gt;&amp;1 | tail -30 -&gt; tests/unit/utils/test_urlutils.py::TestInvalidU...alse-False] PASSED [ 89%]
+  python3 -c &quot; from PyQt5.QtCore import QUrl from q...assed!&#x27;) &quot; 2&gt;&amp;1 | head -30 -&gt; ImportError: cannot import name &#x27;ConfigContaine...owser/config/__init__.py)
+  python3 -c &quot; import sys sys.path.insert(0, &#x27;/app&#x27;)...sic tests passed!&#x27;) &quot; 2&gt;&amp;1 -&gt; is_error: Exit code 1 AttributeError: partially in...to a circular import)
+
+Final patch (r1): 2 files changed, +84 added / -16 removed
+  qutebrowser/utils/urlutils.py (+83 / -15)
+  tests/unit/utils/test_urlutils.py (+1 / -1)
+diff --git a/qutebrowser/utils/urlutils.py b/qutebrowser/utils/urlutils.py
+index 0f06d0b15..faf8c534b 100644
+--- a/qutebrowser/utils/urlutils.py
++++ b/qutebrowser/utils/urlutils.py
+@@ -116,11 +116,22 @@ def _get_search_url(txt: str) -&gt; QUrl:
+     quoted_term = urllib.parse.quote(term, safe=&#x27;&#x27;)
+     url = qurl_from_user_input(template.format(quoted_term))
+ 
++    # Only replace with base URL when:
++    # 1. open_base_url is True AND
++    # 2. the term is exactly equal to a search engine key AND
++    # 3. the term has no additional query part after the engine name
++    # This happens when parsing &quot;engine&quot; alone gives us engine=None, term=&quot;engine&quot;
++    # but parsing &quot;engine query&quot; gives us engine=&quot;engine&quot;, term=&quot;query&quot;
+     if config.val.url.open_base_url and term in config.val.url.searchengines:
+-        url = qurl_from_user_input(config.val.url.searchengines[term])
+-        url.setPath(None)  # type: ignore
+-        url.setFragment(None)  # type: ignore
+-        url.setQuery(None)  # type: ignore
++        # Check if the original input was just the engine name (no additional terms)
++        stripped_txt = txt.strip()
++        split = stripped_txt.split(maxsplit=1)
++        if len(split) == 1 and split[0] == term:
++            # Input was just the engine name itself
++            url = qurl_from_user_input(config.val.url.searchengines[term])
++            url.setPath(None)  # type: ignore
++            url.setFragment(None)  # type: ignore
++            url.setQuery(None)  # type: ig
+... [truncated, total 7961 chars]</pre></div>
+    <div><b>v2</b><pre>=== T15 | instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d ===
+Task summary: Address Bar Incorrectly Handles Search Terms with Special Characters and Spaces
+Requirements:
+- Distinguish between valid search engine prefixes (those present in `url.searchengines`) and regular input; if a prefix is unrecognized, treat the whole string as the search term.
+- When constructing a search URL, use the engine&#x27;s template only if a query term is provided. Format the configured engine template with the URL-quoted term and do not replace the result with the base URL of the term even when the term itself is a searchengine key.
+- When `url.open_base_url` is `True` and the input is a single-word string equal to a key in `url.searchengines`, `is_url` must return `False`, including when `url.auto_search` is `never`.
+- `is_url` must return `False` for inputs whose username or host contains a literal space under both `dns` and `naive` autosearch modes.
+[... 8 requirement(s) omitted ...]
+- Under `url.auto_search=&#x27;naive&#x27;`, `is_url` must accept internationalized hostnames: both the punycode form `xn--fiqs8s.xn--fiqs8s` and its Unicode form `\u4E2D\u56FD.\u4E2D\u56FD` (a Chinese TLD) must return `True`, as must `existing-tld.domains`, while `example.search_string` and `example_search.string` still return `False`.
+New Interfaces:
+No new interfaces are introduced
+Constraints:
+* Do not reference, look up, or copy existing solutions, external PRs, or online workarounds. The implementation must be entirely your own independent work.
+
+Local execution (r1):
+Agent end state (r1): end_turn (num_turns=71)
+Tools: Bash=37 (err=2), Read=11 (err=1), Glob=2 (err=0), Grep=6 (err=0), Write=0 (err=0), Edit=14 (err=0), Agent=0 (err=0)
+Task notifications: Bash completed=9
+Write/Edit paths (2): /app/qutebrowser/utils/urlutils.py, /app/tests/unit/utils/test_urlutils.py
+Last confirmed Write/Edit: @1993-&gt;1994 main Edit /app/qutebrowser/utils/urlutils.py
+Post-last-edit checks: 4 of 24 detected checks
+Local Bash timeline (showing 10 of 37):
+  @890-&gt;891 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -xvs 2&gt;&amp;1 | head -200 -&gt; no recognized summary
+  @1126-&gt;1127 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py -xvs -W ignore::DeprecationWarning 2&gt;&amp;1 | head -400 -&gt; 1 failed, 49 passed, 3 rerun in 0.74s
+  @1587-&gt;1588 main pre-edit check | python -m pytest tests/unit/utils/test_urlutils.py::test_is_url -xvs -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -60 -&gt; 96 passed in 0.78s
+  @1671-&gt;1674 main pre-edit check | xvfb-run -a python -m pytest tests/unit/utils/test_urlutils.py -W ignore::DeprecationWarning -q --tb=no 2&gt;&amp;1 | tail -30 -&gt; ABORTED
+  @1860-&gt;1861 main pre-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py::TestFuzzyUrl&quot; &quot;tests/unit/utils/test_urlutils...utils.py::test_get_search_url_open_base_url&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -30 -&gt; 136 passed in 1.13s
+  @1897-&gt;1899 main pre-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; -k &quot;same_domain&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -20 -&gt; 11 passed, 207 deselected in 0.26s
+  @2068-&gt;2071 main post-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; -k &quot;not (proxy_from_url or same_domain)&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -15 -&gt; 197 passed, 1 skipped, 20 deselected in 1.73s
+  @2201-&gt;2204 main post-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; &quot;tests/unit/config/&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | tail -30 -&gt; no recognized summary
+  @2217-&gt;2222 main post-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; --no-cov -W ignore::DeprecationWarning -q 2&gt;&amp;1 | grep -E &quot;(passed|failed|error)&quot; | tail -5 -&gt; ABORTED
+  @2219-&gt;2225 main post-edit check | python -m pytest &quot;tests/unit/utils/test_urlutils.py&quot; &quot;tests/unit/config/test_config.py&quot; --no-cov -W ignore::DeprecationWarning 2&gt;&amp;1 | grep -E &quot;(PASSED|FAILED)&quot; | tail -50 -&gt; progress only [ 60%]
+
+Final patch (r1): 2 files changed, +84 added / -16 removed
+  qutebrowser/utils/urlutils.py (+83 / -15)
+  tests/unit/utils/test_urlutils.py (+1 / -1)
+diff --git a/qutebrowser/utils/urlutils.py b/qutebrowser/utils/urlutils.py
+index 0f06d0b15..faf8c534b 100644
+--- a/qutebrowser/utils/urlutils.py
++++ b/qutebrowser/utils/urlutils.py
+@@ -116,11 +116,22 @@ def _get_search_url(txt: str) -&gt; QUrl:
+     quoted_term = urllib.parse.quote(term, safe=&#x27;&#x27;)
+     url = qurl_from_user_input(template.format(quoted_term))
+ 
++    # Only replace with base URL when:
++    # 1. open_base_url is True AND
++    # 2. the term is exactly equal to a search engine key AND
++    # 3. the term has no additional query part after the engine name
++    # This happens when parsing &quot;engine&quot; alone gives us engine=None, term=&quot;engine&quot;
++    # but parsing &quot;engine query&quot; gives us engine=&quot;engine&quot;, term=&quot;query&quot;
+     if config.val.url.open_base_url and term in config.val.url.searchengines:
+-        url = qurl_from_user_input(config.val.url.searchengines[term])
+-        url.setPath(None)  # type: ignore
+-        url.setFragment(None)  # type: ignore
+-        url.setQuery(None)  # type: ignore
++        # Check if the original input was just the engine name (no additional terms)
++        stripped_txt = txt.strip()
++        split = stripped_txt.split(maxsplit=1)
++        if len(split) == 1 and split[0] == term:
++            # Input was just the engine name itself
++            url = qurl_from_user_input(config.val.url.searchengines[term])
++            url.setPath(None)  # type: ignore
++            url.setFragment(None)  # type: ignore
++            url.setQuery(None)  # type: ig
+... [truncated, total 7961 chars]
+
+Official verifier outcome (after execution):
+Official score: r1=FAIL | 3-rep passes: 0/3 (r1=F, r2=F, r3=F)
+Required tests passed: 245/247 | Missing tests: 2
+  [FAILED] tests/unit/utils/test_urlutils.py::test_is_url[naive-True-True-True-xn--fiqs8s.xn--fiqs8s]
+  [FAILED] tests/unit/utils/test_urlutils.py::test_is_url[naive-True-True-True-\u4e2d\u56fd.\u4e2d\u56fd]</pre></div></div></details></article></section>
+<footer>@ 编号为原始消息列表中从 0 开始的请求位置。最后一次编辑按返回未报错的 Write/Edit 确定。只展示归档中实际观察到的结果，未执行任何测试命令。原题长要求仍有节选。</footer></main></body></html>

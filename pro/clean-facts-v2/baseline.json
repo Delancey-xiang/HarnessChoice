@@ -1,0 +1,42 @@
+{
+  "clean-edit-v1/REPORT.md": {
+    "sha256": "4b4e3bf9e229b9333bdf47b816a937de24aad0a98b6f5d25e7655a1d1ebcbd35",
+    "bytes": 544,
+    "mtime_ns": 1798296804917567229
+  },
+  "clean-edit-v1/edits.csv": {
+    "sha256": "ec8e6cbfa26840484b5b7344150361eece65ebe130bc2a9727517f291fe3e75f",
+    "bytes": 4678,
+    "mtime_ns": 1798296804917567229
+  },
+  "clean-edit-v1/run.py": {
+    "sha256": "f2f579697ee4f395651b07a3cd19486d06341c82ccaea25a3d7a2243f2efbaf2",
+    "bytes": 16672,
+    "mtime_ns": 1798296196413825339
+  },
+  "clean-facts-v1/__pycache__/extract_facts.cpython-310.pyc": {
+    "sha256": "3fae06678bc2bf5c1a934efeeab56fb43af3ca391f155e6ee0491b1df843af28",
+    "bytes": 11649,
+    "mtime_ns": 1798361781860500360
+  },
+  "clean-facts-v1/extract_facts.py": {
+    "sha256": "25f5b9e8d8257f032aa4a7d2e1bc9ceefe15e5cbebc7dbed2715040c60b5aed8",
+    "bytes": 10638,
+    "mtime_ns": 1798277349041546408
+  },
+  "clean-facts-v1/flash_train20_facts.txt": {
+    "sha256": "13afa78bb08c3ef8a57c1592041376fff1f0d7aa1c5812337b01bf7b3081dd39",
+    "bytes": 76070,
+    "mtime_ns": 1798277350117626537
+  },
+  "clean-facts-v1/plus_train20_facts.txt": {
+    "sha256": "4890f67f203f8716341020371d326d9bb50aaa84f6115201b9ed6523a4371fe0",
+    "bytes": 65346,
+    "mtime_ns": 1798277351717745377
+  },
+  "clean-facts-v1/test_extract_facts.py": {
+    "sha256": "e24098aa40cbd8bf0808cd13993ff33136b19724ace271da1ded4a7fbe5c8246",
+    "bytes": 6379,
+    "mtime_ns": 1798277349041546408
+  }
+}
