@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import shlex
 import sys
 from collections.abc import Mapping
 from dataclasses import replace
@@ -48,16 +49,24 @@ _PROXY_ENV = (
 
 def _native_tooling():
     root = _upstream() / "v2/tooling"
-    modules = []
-    for name in ("patch_replay", "locked_claude_code"):
-        key = f"_flashrsi_pro_{name}_{_REVISION}"
-        if key not in sys.modules:
-            spec = importlib.util.spec_from_file_location(key, root / f"{name}.py")
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            sys.modules[key] = module
-        modules.append(sys.modules[key])
-    return modules[0].__name__ + ":PatchReplayAgent", modules[1]._CAPTURE
+    key = f"_flashrsi_pro_patch_replay_{_REVISION}"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, root / "patch_replay.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        sys.modules[key] = module
+    return sys.modules[key].__name__ + ":PatchReplayAgent"
+
+
+def _capture_command(base_commit: str, logs_dir: str = "/logs/agent") -> str:
+    base = shlex.quote(base_commit)
+    out = shlex.quote(logs_dir)
+    return (
+        f"mkdir -p {out} && "
+        "git add -A && "
+        f"git diff --cached {base} -- > {out}/model.patch.tmp && "
+        f"mv {out}/model.patch.tmp {out}/model.patch"
+    )
 
 
 def _runtime(agent):
@@ -127,9 +136,8 @@ def bind(agent, benchmark):
 
 
 class _CaptureAgent(_SnapshotAgent):
-    def __init__(self, *args, capture_command, budget, **kwargs):
+    def __init__(self, *args, budget, **kwargs):
         super().__init__(*args, **kwargs)
-        self.capture_command = capture_command
         self._command_prefix = f"timeout -k 5 {budget:g} "
 
     async def setup(self, environment):
@@ -141,6 +149,14 @@ class _CaptureAgent(_SnapshotAgent):
         if result.return_code or result.stdout.strip() not in ("/app", "/testbed"):
             raise ValueError("SWE-bench Pro image must contain /app or /testbed")
         self.working_dir = result.stdout.strip()
+        result = await environment.exec(
+            "git rev-parse --verify HEAD",
+            cwd=self.working_dir,
+            timeout_sec=30,
+        )
+        if result.return_code:
+            raise RuntimeError("Cannot determine SWE-bench Pro base commit")
+        self.base_commit = result.stdout.strip()
 
     async def run(self, instruction, environment, context):
         try:
@@ -151,7 +167,11 @@ class _CaptureAgent(_SnapshotAgent):
             ):
                 await super().run(instruction, environment, context)
         finally:
-            result = await environment.exec(self.capture_command, timeout_sec=60)
+            result = await environment.exec(
+                _capture_command(self.base_commit),
+                cwd=self.working_dir,
+                timeout_sec=60,
+            )
             if result.return_code:
                 raise RuntimeError("SWE-bench Pro patch capture failed")
             await environment.download_file(
@@ -199,7 +219,7 @@ async def _run(agent, task, verifier_env):
         _stage(payload, agent, config, task.question)
         solve = replay = None
         try:
-            replay_path, capture = _native_tooling()
+            replay_path = _native_tooling()
             environment = {
                 "type": "docker",
                 "delete": True,
@@ -226,7 +246,6 @@ async def _run(agent, task, verifier_env):
                         extra_allowed_hosts=hosts,
                         kwargs={
                             "payload_dir": str(payload),
-                            "capture_command": capture,
                             "budget": config["timeout"],
                             "uv_installer_url": installers[installer],
                         },
