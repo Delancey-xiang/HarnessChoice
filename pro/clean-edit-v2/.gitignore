@@ -1,0 +1,7 @@
+# 本次运行的时间戳、锁文件和一次性镜像恢复工具
+/*.utc
+/run.lock
+/run.exit.tmp
+/setup-only/
+/restore_image.py
+/restore-*/

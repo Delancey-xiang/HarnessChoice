@@ -1,0 +1,12 @@
+{
+  "tag": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_ansible__ansible-34db57a47f875d11c4068567b9ec7ace174ec4cf-v1055803c3a812189a1133297f7f5468579283f86",
+  "source": "ghcr.io/scaleapi (crane digest, crane manifest, linux/amd64)",
+  "official_index": "sha256:4105eaaf0d03d1dfd98bb81e8e703c09c73e8f5928e05316d80f8dba59884597",
+  "official_amd64_manifest": "sha256:90940e921f7d3035aacf03b8c5536fb3b150214156e348d1f0368c072a2b1924",
+  "official_config": "sha256:4f942699548d9939ff049bf5b6236ae140d4611d1c0fad1dca5a5001a3c1049c",
+  "docker_id": "sha256:90940e921f7d3035aacf03b8c5536fb3b150214156e348d1f0368c072a2b1924",
+  "os": "linux",
+  "arch": "amd64",
+  "layer_count": 18,
+  "all_layers_match": true
+}

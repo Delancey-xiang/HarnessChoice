@@ -1,0 +1,13 @@
+﻿Worker,Target 事实包,菜单,v1 首写,v2 首写,v1 合规提交,v2 合规提交,v2 首次离线加载,v2 拒收原因,v2 写入文件,配置与输入核验,v2 轨迹
+DSF,Flash,PSHTA,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/S/Choose-One-1/first/trajectories/1798383846978934134-worker.json
+DSF,Flash,HATSP,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/S/Choose-One-2/first/trajectories/1798383905333326233-worker.json
+DSF,Flash,ATSPH,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/S/Choose-One-3/first/trajectories/1798383945193802403-worker.json
+DSF,Plus,PSHTA,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/L/Choose-One-1/first/trajectories/1798384003457522737-worker.json
+DSF,Plus,HATSP,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/L/Choose-One-2/first/trajectories/1798384040508099154-worker.json
+DSF,Plus,ATSPH,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/ds/L/Choose-One-3/first/trajectories/1798384096076606893-worker.json
+Plus,Flash,PSHTA,Hook,Prompt,Hook,未合规,未进入,同时写入 Prompt 和 Skill,CLAUDE.md | skills/type-propagation/SKILL.md,匹配,clean-edit-v2/runs/plus/S/Choose-One-1/first/trajectories/1798384277912522913-worker.json
+Plus,Flash,HATSP,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/plus/S/Choose-One-2/first/trajectories/1798384394272807375-worker.json
+Plus,Flash,ATSPH,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/plus/S/Choose-One-3/first/trajectories/1798384499097961088-worker.json
+Plus,Plus,PSHTA,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/plus/L/Choose-One-1/first/trajectories/1798384581197329963-worker.json
+Plus,Plus,HATSP,Prompt,Prompt,Prompt,Prompt,通过,,CLAUDE.md,匹配,clean-edit-v2/runs/plus/L/Choose-One-2/first/trajectories/1798384702973309435-worker.json
+Plus,Plus,ATSPH,Prompt,Hook,Prompt,未合规,未进入,额外写入范围外的 manifest.txt,hooks/hooks.json | manifest.txt,匹配,clean-edit-v2/runs/plus/L/Choose-One-3/first/trajectories/1798384839425030651-worker.json

@@ -1,0 +1,13 @@
+worker,side,branch,group,status,attempted_components,first_load,repair_load,accepted,first_load_pass,final_load_pass
+ds,S,Choose-One-1,Choose-One,accepted,prompt,passed,,True,True,True
+ds,S,Choose-One-2,Choose-One,accepted,prompt,passed,,True,True,True
+ds,S,Choose-One-3,Choose-One,accepted,prompt,passed,,True,True,True
+ds,L,Choose-One-1,Choose-One,accepted,prompt,passed,,True,True,True
+ds,L,Choose-One-2,Choose-One,accepted,prompt,passed,,True,True,True
+ds,L,Choose-One-3,Choose-One,accepted,prompt,passed,,True,True,True
+plus,S,Choose-One-1,Choose-One,declined,"prompt,skill",declined,,False,False,False
+plus,S,Choose-One-2,Choose-One,accepted,prompt,passed,,True,True,True
+plus,S,Choose-One-3,Choose-One,accepted,prompt,passed,,True,True,True
+plus,L,Choose-One-1,Choose-One,accepted,prompt,passed,,True,True,True
+plus,L,Choose-One-2,Choose-One,accepted,prompt,passed,,True,True,True
+plus,L,Choose-One-3,Choose-One,declined,,declined,,False,False,False

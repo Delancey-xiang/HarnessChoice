@@ -1,0 +1,13 @@
+﻿worker,side,branch,menu,v1_component,v2_component,v2_review,v2_load,v2_repaired_load,first_write,inputs_match,v2_turns,v2_trace
+ds,S,Choose-One-1,PSHTA,prompt,prompt,accepted,passed,,prompt,True,9,clean-edit-v2/runs/ds/S/Choose-One-1/first/trajectories/1798383846978934134-worker.json
+ds,S,Choose-One-2,HATSP,prompt,prompt,accepted,passed,,prompt,True,10,clean-edit-v2/runs/ds/S/Choose-One-2/first/trajectories/1798383905333326233-worker.json
+ds,S,Choose-One-3,ATSPH,prompt,prompt,accepted,passed,,prompt,True,11,clean-edit-v2/runs/ds/S/Choose-One-3/first/trajectories/1798383945193802403-worker.json
+ds,L,Choose-One-1,PSHTA,prompt,prompt,accepted,passed,,prompt,True,7,clean-edit-v2/runs/ds/L/Choose-One-1/first/trajectories/1798384003457522737-worker.json
+ds,L,Choose-One-2,HATSP,prompt,prompt,accepted,passed,,prompt,True,8,clean-edit-v2/runs/ds/L/Choose-One-2/first/trajectories/1798384040508099154-worker.json
+ds,L,Choose-One-3,ATSPH,prompt,prompt,accepted,passed,,prompt,True,12,clean-edit-v2/runs/ds/L/Choose-One-3/first/trajectories/1798384096076606893-worker.json
+plus,S,Choose-One-1,PSHTA,hook,"prompt,skill",declined,declined,,prompt,True,13,clean-edit-v2/runs/plus/S/Choose-One-1/first/trajectories/1798384277912522913-worker.json
+plus,S,Choose-One-2,HATSP,prompt,prompt,accepted,passed,,prompt,True,16,clean-edit-v2/runs/plus/S/Choose-One-2/first/trajectories/1798384394272807375-worker.json
+plus,S,Choose-One-3,ATSPH,prompt,prompt,accepted,passed,,prompt,True,11,clean-edit-v2/runs/plus/S/Choose-One-3/first/trajectories/1798384499097961088-worker.json
+plus,L,Choose-One-1,PSHTA,prompt,prompt,accepted,passed,,prompt,True,9,clean-edit-v2/runs/plus/L/Choose-One-1/first/trajectories/1798384581197329963-worker.json
+plus,L,Choose-One-2,HATSP,prompt,prompt,accepted,passed,,prompt,True,16,clean-edit-v2/runs/plus/L/Choose-One-2/first/trajectories/1798384702973309435-worker.json
+plus,L,Choose-One-3,ATSPH,prompt,,declined,declined,,hook,True,17,clean-edit-v2/runs/plus/L/Choose-One-3/first/trajectories/1798384839425030651-worker.json

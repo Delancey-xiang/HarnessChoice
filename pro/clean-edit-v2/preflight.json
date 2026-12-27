@@ -1,0 +1,230 @@
+[
+  {
+    "worker": "ds",
+    "side": "S",
+    "branch": "Choose-One-1",
+    "order": [
+      "prompt",
+      "skill",
+      "hook",
+      "tool",
+      "agent"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "9addc2da9d852705b3f29330e2aa71c273696fcb369736c6476c85c8ab9cea49",
+    "expected_prompt": "d1eab306b1b77ab05011bb01063ba1d80799d3bd0d0827b038ad50d5d38c4953",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "ds",
+    "side": "S",
+    "branch": "Choose-One-2",
+    "order": [
+      "hook",
+      "agent",
+      "tool",
+      "skill",
+      "prompt"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "8747a4f7f707cb4c495c3bace11d145d29948aab5287a853ee6cae9898c94ba3",
+    "expected_prompt": "0b81af1d8c27a2e8897b8245d5d39f92e96f0529081b9779d07df0d8b0d3f638",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "ds",
+    "side": "S",
+    "branch": "Choose-One-3",
+    "order": [
+      "agent",
+      "tool",
+      "skill",
+      "prompt",
+      "hook"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "c785647d38700c7ed871edfa9bf4bd159e762d153b911e07b5c50c6c04d1e1f3",
+    "expected_prompt": "c44c97ef6f13039fc6345ae736167f27ef64bf73f288e409dc1cc42ad04d2a9a",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "ds",
+    "side": "L",
+    "branch": "Choose-One-1",
+    "order": [
+      "prompt",
+      "skill",
+      "hook",
+      "tool",
+      "agent"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "c7115ae05b7b8142434db145c188326c9c0eb4d57635ff781673b5a218e71f21",
+    "expected_prompt": "82ac50927eb59e4c2a185788cce1d0ea9d1096be68ff8bd52ea386fe17b2081d",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  },
+  {
+    "worker": "ds",
+    "side": "L",
+    "branch": "Choose-One-2",
+    "order": [
+      "hook",
+      "agent",
+      "tool",
+      "skill",
+      "prompt"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "48e2e10d9eadcdb0fb049a0e3746583463d5d41da84010e9f8033b907b66e20d",
+    "expected_prompt": "44d4139a81e9887eef555a3affda18cb881e09e3bc2521ab7f9425515e6f7226",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  },
+  {
+    "worker": "ds",
+    "side": "L",
+    "branch": "Choose-One-3",
+    "order": [
+      "agent",
+      "tool",
+      "skill",
+      "prompt",
+      "hook"
+    ],
+    "model": "deepseek-v4.1-flash-1017",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "1cfab9f64133571d0c1974bbc95c2c28a52de81c977442ca5ccd71c08414ff7c",
+    "expected_prompt": "a859cd3440eecadff1899fa3b9e72ae7258c53a689bd5261f51cacdc4b788cce",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  },
+  {
+    "worker": "plus",
+    "side": "S",
+    "branch": "Choose-One-1",
+    "order": [
+      "prompt",
+      "skill",
+      "hook",
+      "tool",
+      "agent"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "9addc2da9d852705b3f29330e2aa71c273696fcb369736c6476c85c8ab9cea49",
+    "expected_prompt": "d1eab306b1b77ab05011bb01063ba1d80799d3bd0d0827b038ad50d5d38c4953",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "plus",
+    "side": "S",
+    "branch": "Choose-One-2",
+    "order": [
+      "hook",
+      "agent",
+      "tool",
+      "skill",
+      "prompt"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "8747a4f7f707cb4c495c3bace11d145d29948aab5287a853ee6cae9898c94ba3",
+    "expected_prompt": "0b81af1d8c27a2e8897b8245d5d39f92e96f0529081b9779d07df0d8b0d3f638",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "plus",
+    "side": "S",
+    "branch": "Choose-One-3",
+    "order": [
+      "agent",
+      "tool",
+      "skill",
+      "prompt",
+      "hook"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "c785647d38700c7ed871edfa9bf4bd159e762d153b911e07b5c50c6c04d1e1f3",
+    "expected_prompt": "c44c97ef6f13039fc6345ae736167f27ef64bf73f288e409dc1cc42ad04d2a9a",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "9ed06b850d850c853f676841a906f7156686c3bb9fe703c59a34aad0b81faa12",
+    "chars": 84483
+  },
+  {
+    "worker": "plus",
+    "side": "L",
+    "branch": "Choose-One-1",
+    "order": [
+      "prompt",
+      "skill",
+      "hook",
+      "tool",
+      "agent"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "c7115ae05b7b8142434db145c188326c9c0eb4d57635ff781673b5a218e71f21",
+    "expected_prompt": "82ac50927eb59e4c2a185788cce1d0ea9d1096be68ff8bd52ea386fe17b2081d",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  },
+  {
+    "worker": "plus",
+    "side": "L",
+    "branch": "Choose-One-2",
+    "order": [
+      "hook",
+      "agent",
+      "tool",
+      "skill",
+      "prompt"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "48e2e10d9eadcdb0fb049a0e3746583463d5d41da84010e9f8033b907b66e20d",
+    "expected_prompt": "44d4139a81e9887eef555a3affda18cb881e09e3bc2521ab7f9425515e6f7226",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  },
+  {
+    "worker": "plus",
+    "side": "L",
+    "branch": "Choose-One-3",
+    "order": [
+      "agent",
+      "tool",
+      "skill",
+      "prompt",
+      "hook"
+    ],
+    "model": "qwen3.5-plus-2026-04-20",
+    "h0": "26a1fb7c061e3aec310e5fb266d9083c5b5ab8a754dec4b4ae292a1792357f3b",
+    "prior_prompt": "1cfab9f64133571d0c1974bbc95c2c28a52de81c977442ca5ccd71c08414ff7c",
+    "expected_prompt": "a859cd3440eecadff1899fa3b9e72ae7258c53a689bd5261f51cacdc4b788cce",
+    "system_append": "152f2e917d33417ed576228414f75dc1f7ea2848aeeca59586de2d2c4f9a0bb3",
+    "v2_facts": "71829c189a1af22da916132567be22366f51069fbd9d682dbdf8e9c7a1fe5c50",
+    "chars": 72416
+  }
+]

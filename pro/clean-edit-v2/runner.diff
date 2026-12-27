@@ -1,0 +1,30 @@
+--- clean-edit-v1/run.py
++++ clean-edit-v2/run.py
+@@ -36,3 +36,3 @@
+ BRANCHES.update({f"{c}-only": (name,) for c, name in LETTERS.items()})
+-JOBS = list(itertools.product(MODELS, SIDES, BRANCHES))
++JOBS = list(itertools.product(("ds", "plus"), SIDES, ("Choose-One-1", "Choose-One-2", "Choose-One-3")))
+ RUNTIME = """Runtime environment (fixed, shared across all tasks):
+@@ -48,3 +48,3 @@
+ def facts(side):
+-    return (PRO / f"clean-facts-v1/{SIDES[side]}_train20_facts.txt").read_text()
++    return (Path(__file__).resolve().parent / f"inputs/{SIDES[side]}_train20_facts.txt").read_text()
+ 
+@@ -224,3 +224,3 @@
+     divider = "|---|---:|---:|---:|---:|"
+-    lines = ["# clean-edit-v1", "", "| branch" + header, divider]
++    lines = ["# clean-edit-v2", "", "| branch" + header, divider]
+ 
+@@ -241,5 +241,5 @@
+ def check(h0):
+-    if h0.id != ClaudeCode().snapshot.id or len(set(JOBS)) != 66:
++    if h0.id != ClaudeCode().snapshot.id or len(set(JOBS)) != 12:
+         raise ValueError("Unexpected H0 or schedule")
+-    print("H0 OK | 3 workers × 2 sides × 11 branches = 66 first edits")
++    print("H0 OK | 2 workers × 2 sides × 3 Choose-One menus = 12 first edits")
+     for group in ("All", "Choose-One"):
+@@ -302,3 +302,3 @@
+     parser.add_argument("--limit", type=int)
+-    parser.add_argument("--out-dir", type=Path, default=PRO / "clean-edit-v1")
++    parser.add_argument("--out-dir", type=Path, default=PRO / "clean-edit-v2")
+     args = parser.parse_args()
